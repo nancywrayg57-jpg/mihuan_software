@@ -1,0 +1,23 @@
+---
+import AboutPage from "../../components/AboutPage.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAboutPageContent } from "../../lib/content";
+import type { Locale } from "../../lib/i18n";
+
+const locale: Locale = "ru-RU";
+const page = getAboutPageContent(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="about"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <AboutPage page={page} />
+</BaseLayout>
