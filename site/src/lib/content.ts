@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { formatDate } from "./date";
 import {
   getPagePath,
   isPageKey,
@@ -23,7 +24,15 @@ const contentFileNames = [
 type ContentFileName = (typeof contentFileNames)[number];
 type ContentIndex = Record<ContentFileName, unknown>;
 type LocalizedString = Record<Locale, string>;
+type LocalizedStringList = Record<Locale, string[]>;
+type LocalizedText = Record<Locale, string | string[]>;
 type LocalizedSupportChannels = Record<Locale, SupportChannelContent[]>;
+type HomeSectionKey =
+  | "hero"
+  | "product_matrix"
+  | "brand_relationship"
+  | "news_preview"
+  | "careers_preview";
 
 interface SiteConfigContent {
   domain: string;
@@ -46,6 +55,38 @@ interface NavigationContent {
   key: PageKey;
   label: LocalizedString;
   order: number;
+}
+
+interface HomeSectionContent {
+  sectionKey: HomeSectionKey;
+  headline: LocalizedString;
+  subheadline: LocalizedString;
+  body: LocalizedText;
+  media: LocalizedString;
+  cta: LocalizedText;
+}
+
+interface ProductContent {
+  slug: string;
+  name: LocalizedString;
+  summary: LocalizedString;
+  features: LocalizedStringList;
+  cta: LocalizedString;
+}
+
+interface NewsArticleContent {
+  slug: string;
+  category: LocalizedString;
+  title: LocalizedString;
+  summary: LocalizedString;
+  publishDate: string;
+}
+
+interface JobPostingContent {
+  jobId: string;
+  title: LocalizedString;
+  summary: LocalizedString;
+  applyMethod: LocalizedString;
 }
 
 interface SupportChannelContent {
@@ -75,6 +116,15 @@ export interface PageSeoView {
 export interface HomePageContent {
   siteConfig: SiteConfigView;
   seo: PageSeoView;
+  hero: HomeSectionView;
+  productMatrix: HomeSectionView;
+  brandRelationship: HomeSectionView;
+  newsPreview: HomeSectionView;
+  careersPreview: HomeSectionView;
+  products: ProductPreviewView[];
+  newsArticles: NewsPreviewView[];
+  jobPostings: JobPreviewView[];
+  routes: HomeRoutes;
 }
 
 export interface NavigationItemView {
@@ -84,15 +134,73 @@ export interface NavigationItemView {
   isCurrent: boolean;
 }
 
+export interface HomeSectionView {
+  sectionKey: HomeSectionKey;
+  headline: string;
+  subheadline: string;
+  body: string[];
+  media: string;
+  cta: string[];
+}
+
+export interface ProductPreviewView {
+  slug: string;
+  name: string;
+  summary: string;
+  valuePoints: string[];
+  cta: string;
+  href: string;
+}
+
+export interface NewsPreviewView {
+  slug: string;
+  category: string;
+  title: string;
+  summary: string;
+  publishDate: string;
+  formattedPublishDate: string;
+  href: string;
+}
+
+export interface JobPreviewView {
+  jobId: string;
+  title: string;
+  summary: string;
+  applyMethod: string;
+}
+
+export interface HomeRoutes {
+  products: string;
+  news: string;
+  careers: string;
+  about: string;
+  contact: string;
+}
+
 const contentIndex = loadContentIndex();
 const siteConfig = parseSiteConfig(contentIndex["site_config.json"]);
 const navigationEntries = parseNavigationEntries(contentIndex["navigation.json"]);
 const pageSeoEntries = parsePageSeoEntries(contentIndex["page_seo.json"]);
+const homeSectionEntries = parseHomeSectionEntries(contentIndex["home_sections.json"]);
+const productEntries = parseProductEntries(contentIndex["products.json"]);
+const newsArticleEntries = parseNewsArticleEntries(contentIndex["news_articles.json"]);
+const jobPostingEntries = parseJobPostingEntries(contentIndex["job_postings.json"]);
 
 export function getHomePageContent(locale: Locale): HomePageContent {
+  const routes = getHomeRoutes(locale);
+
   return {
     siteConfig: getSiteConfig(locale),
     seo: getPageSeo("home", locale),
+    hero: getHomeSection("hero", locale),
+    productMatrix: getHomeSection("product_matrix", locale),
+    brandRelationship: getHomeSection("brand_relationship", locale),
+    newsPreview: getHomeSection("news_preview", locale),
+    careersPreview: getHomeSection("careers_preview", locale),
+    products: getProductPreviews(locale, routes.products),
+    newsArticles: getNewsPreviews(locale, routes.news),
+    jobPostings: getJobPreviews(locale),
+    routes,
   };
 }
 
@@ -122,6 +230,81 @@ export function getNavigation(locale: Locale, currentPageKey: PageKey): Navigati
     label: getLocalizedString(entry.label, locale, `navigation.${entry.key}.label`),
     href: getPagePath(entry.key, locale),
     isCurrent: entry.key === currentPageKey,
+  }));
+}
+
+function getHomeRoutes(locale: Locale): HomeRoutes {
+  return {
+    products: getPagePath("products", locale),
+    news: getPagePath("news", locale),
+    careers: getPagePath("careers", locale),
+    about: getPagePath("about", locale),
+    contact: "#contact",
+  };
+}
+
+function getHomeSection(sectionKey: HomeSectionKey, locale: Locale): HomeSectionView {
+  const entry = homeSectionEntries.find((item) => item.sectionKey === sectionKey);
+  if (!entry) {
+    throw new Error(`Missing home section "${sectionKey}"`);
+  }
+
+  return {
+    sectionKey: entry.sectionKey,
+    headline: getLocalizedString(entry.headline, locale, `home_sections.${sectionKey}.headline`),
+    subheadline: getLocalizedString(
+      entry.subheadline,
+      locale,
+      `home_sections.${sectionKey}.subheadline`,
+    ),
+    body: getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
+    media: getLocalizedString(entry.media, locale, `home_sections.${sectionKey}.media`),
+    cta: getLocalizedText(entry.cta, locale, `home_sections.${sectionKey}.cta`),
+  };
+}
+
+function getProductPreviews(locale: Locale, productHref: string): ProductPreviewView[] {
+  return productEntries.map((entry) => ({
+    slug: entry.slug,
+    name: getLocalizedString(entry.name, locale, `products.${entry.slug}.name`),
+    summary: getLocalizedString(entry.summary, locale, `products.${entry.slug}.summary`),
+    valuePoints: getLocalizedStringList(entry.features, locale, `products.${entry.slug}.features`).slice(
+      0,
+      3,
+    ),
+    cta: getLocalizedString(entry.cta, locale, `products.${entry.slug}.cta`),
+    href: productHref,
+  }));
+}
+
+function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
+  return [...newsArticleEntries]
+    .sort((left, right) => {
+      return getDateTimestamp(right.publishDate, `news_articles.${right.slug}.publish_date`) -
+        getDateTimestamp(left.publishDate, `news_articles.${left.slug}.publish_date`);
+    })
+    .slice(0, 3)
+    .map((entry) => ({
+      slug: entry.slug,
+      category: getLocalizedString(entry.category, locale, `news_articles.${entry.slug}.category`),
+      title: getLocalizedString(entry.title, locale, `news_articles.${entry.slug}.title`),
+      summary: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
+      publishDate: entry.publishDate,
+      formattedPublishDate: formatDate(entry.publishDate, locale),
+      href: newsHref,
+    }));
+}
+
+function getJobPreviews(locale: Locale): JobPreviewView[] {
+  return jobPostingEntries.slice(0, 3).map((entry) => ({
+    jobId: entry.jobId,
+    title: getLocalizedString(entry.title, locale, `job_postings.${entry.jobId}.title`),
+    summary: getLocalizedString(entry.summary, locale, `job_postings.${entry.jobId}.summary`),
+    applyMethod: getLocalizedString(
+      entry.applyMethod,
+      locale,
+      `job_postings.${entry.jobId}.apply_method`,
+    ),
   }));
 }
 
@@ -216,6 +399,78 @@ function parseNavigationEntries(value: unknown): NavigationContent[] {
     .sort((left, right) => left.order - right.order);
 }
 
+function parseHomeSectionEntries(value: unknown): HomeSectionContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("home_sections must be an array.");
+  }
+
+  return value.map((entry, index) => {
+    const record = toRecord(entry, `home_sections[${index}]`);
+    const sectionKey = toHomeSectionKey(record.section_key, `home_sections[${index}].section_key`);
+    return {
+      sectionKey,
+      headline: toLocalizedString(record.headline, `home_sections[${index}].headline`),
+      subheadline: toLocalizedString(record.subheadline, `home_sections[${index}].subheadline`),
+      body: toLocalizedText(record.body, `home_sections[${index}].body`),
+      media: toLocalizedString(record.media, `home_sections[${index}].media`),
+      cta: toLocalizedText(record.cta, `home_sections[${index}].cta`),
+    };
+  });
+}
+
+function parseProductEntries(value: unknown): ProductContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("products must be an array.");
+  }
+
+  return value.map((entry, index) => {
+    const record = toRecord(entry, `products[${index}]`);
+    const slug = toStringValue(record.slug, `products[${index}].slug`);
+    return {
+      slug,
+      name: toLocalizedString(record.name, `products[${index}].name`),
+      summary: toLocalizedString(record.summary, `products[${index}].summary`),
+      features: toLocalizedStringList(record.features, `products[${index}].features`),
+      cta: toLocalizedString(record.cta, `products[${index}].cta`),
+    };
+  });
+}
+
+function parseNewsArticleEntries(value: unknown): NewsArticleContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("news_articles must be an array.");
+  }
+
+  return value.map((entry, index) => {
+    const record = toRecord(entry, `news_articles[${index}]`);
+    const slug = toStringValue(record.slug, `news_articles[${index}].slug`);
+    return {
+      slug,
+      category: toLocalizedString(record.category, `news_articles[${index}].category`),
+      title: toLocalizedString(record.title, `news_articles[${index}].title`),
+      summary: toLocalizedString(record.summary, `news_articles[${index}].summary`),
+      publishDate: toDateString(record.publish_date, `news_articles[${index}].publish_date`),
+    };
+  });
+}
+
+function parseJobPostingEntries(value: unknown): JobPostingContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("job_postings must be an array.");
+  }
+
+  return value.map((entry, index) => {
+    const record = toRecord(entry, `job_postings[${index}]`);
+    const jobId = toStringValue(record.job_id, `job_postings[${index}].job_id`);
+    return {
+      jobId,
+      title: toLocalizedString(record.title, `job_postings[${index}].title`),
+      summary: toLocalizedString(record.summary, `job_postings[${index}].summary`),
+      applyMethod: toLocalizedString(record.apply_method, `job_postings[${index}].apply_method`),
+    };
+  });
+}
+
 function parsePageSeoEntries(value: unknown): PageSeoContent[] {
   if (!Array.isArray(value)) {
     throw new Error("page_seo must be an array.");
@@ -265,6 +520,21 @@ function toPageKey(value: unknown, context: string): PageKey {
   return key;
 }
 
+function toHomeSectionKey(value: unknown, context: string): HomeSectionKey {
+  const key = toStringValue(value, context);
+  if (
+    key !== "hero" &&
+    key !== "product_matrix" &&
+    key !== "brand_relationship" &&
+    key !== "news_preview" &&
+    key !== "careers_preview"
+  ) {
+    throw new Error(`${context} must be a supported home section key.`);
+  }
+
+  return key;
+}
+
 function toLocalizedString(value: unknown, context: string): LocalizedString {
   const record = toRecord(value, context);
 
@@ -272,6 +542,39 @@ function toLocalizedString(value: unknown, context: string): LocalizedString {
     result[locale] = toStringValue(record[locale], `${context}.${locale}`);
     return result;
   }, {} as LocalizedString);
+}
+
+function toLocalizedStringList(value: unknown, context: string): LocalizedStringList {
+  const record = toRecord(value, context);
+
+  return locales.reduce<LocalizedStringList>((result, locale) => {
+    const values = record[locale];
+    if (!Array.isArray(values)) {
+      throw new Error(`${context}.${locale} must be an array.`);
+    }
+
+    result[locale] = values.map((item, index) => {
+      return toStringValue(item, `${context}.${locale}[${index}]`);
+    });
+    return result;
+  }, {} as LocalizedStringList);
+}
+
+function toLocalizedText(value: unknown, context: string): LocalizedText {
+  const record = toRecord(value, context);
+
+  return locales.reduce<LocalizedText>((result, locale) => {
+    const text = record[locale];
+    if (Array.isArray(text)) {
+      result[locale] = text.map((item, index) => {
+        return toStringValue(item, `${context}.${locale}[${index}]`);
+      });
+      return result;
+    }
+
+    result[locale] = toStringValue(text, `${context}.${locale}`);
+    return result;
+  }, {} as LocalizedText);
 }
 
 function toLocalizedSupportChannels(value: unknown, context: string): LocalizedSupportChannels {
@@ -303,6 +606,43 @@ function getLocalizedString(values: LocalizedString, locale: Locale, context: st
   }
 
   return value;
+}
+
+function getLocalizedStringList(
+  values: LocalizedStringList,
+  locale: Locale,
+  context: string,
+): string[] {
+  const value = values[locale];
+  if (!value || value.length === 0) {
+    throw new Error(`Missing localized list for ${context}.${locale}`);
+  }
+
+  return value;
+}
+
+function getLocalizedText(values: LocalizedText, locale: Locale, context: string): string[] {
+  const value = values[locale];
+  if (!value) {
+    throw new Error(`Missing localized text for ${context}.${locale}`);
+  }
+
+  return Array.isArray(value) ? value : [value];
+}
+
+function toDateString(value: unknown, context: string): string {
+  const date = toStringValue(value, context);
+  getDateTimestamp(date, context);
+  return date;
+}
+
+function getDateTimestamp(value: string, context: string): number {
+  const timestamp = Date.parse(value);
+  if (Number.isNaN(timestamp)) {
+    throw new Error(`${context} must be a valid date string.`);
+  }
+
+  return timestamp;
 }
 
 function normalizeCanonicalPath(pageKey: string, locale: Locale, canonicalPath: string): string {
