@@ -102,7 +102,11 @@ interface NewsArticleContent {
 interface JobPostingContent {
   jobId: string;
   title: LocalizedString;
+  location: LocalizedString;
+  jobType: LocalizedString;
   summary: LocalizedString;
+  responsibilities: LocalizedStringList;
+  requirements: LocalizedStringList;
   applyMethod: LocalizedString;
 }
 
@@ -178,6 +182,16 @@ export interface NewsPageContent {
   categories: NewsCategoryView[];
   articles: NewsArticleView[];
   routes: NewsRoutes;
+}
+
+export interface CareersPageContent {
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: CareersPageLabels;
+  jobs: CareerJobView[];
+  processSteps: string[];
+  routes: CareersRoutes;
 }
 
 export interface NavigationItemView {
@@ -261,6 +275,17 @@ export interface JobPreviewView {
   applyMethod: string;
 }
 
+export interface CareerJobView {
+  jobId: string;
+  title: string;
+  location: string;
+  jobType: string;
+  summary: string;
+  responsibilities: string[];
+  requirements: string[];
+  applyMethod: string;
+}
+
 export interface HomeRoutes {
   products: string;
   news: string;
@@ -282,6 +307,12 @@ export interface AboutRoutes {
 
 export interface NewsRoutes {
   news: string;
+  about: string;
+  contact: string;
+}
+
+export interface CareersRoutes {
+  careers: string;
   about: string;
   contact: string;
 }
@@ -347,6 +378,35 @@ export interface NewsPageLabels {
   contactBody: string;
   contactPrimary: string;
   contactSecondary: string;
+}
+
+export interface CareersPageLabels {
+  eyebrow: string;
+  heroTitle: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  roleCountLabel: string;
+  brandTitle: string;
+  brandIntroTitle: string;
+  relationTitle: string;
+  jobsTitle: string;
+  jobsIntro: string;
+  locationLabel: string;
+  jobTypeLabel: string;
+  detailsSummaryLabel: string;
+  responsibilitiesTitle: string;
+  requirementsTitle: string;
+  applyMethodTitle: string;
+  processTitle: string;
+  processIntro: string;
+  emailTitle: string;
+  contactTitle: string;
+  contactBody: string;
+  contactPrimary: string;
+  contactSecondary: string;
+  supplementalTitle: string;
+  supplementalBody: string;
+  supplementalPending: string;
 }
 
 const contentIndex = loadContentIndex();
@@ -420,6 +480,21 @@ export function getNewsPageContent(locale: Locale): NewsPageContent {
   };
 }
 
+export function getCareersPageContent(locale: Locale): CareersPageContent {
+  const routes = getCareersRoutes(locale);
+  const jobs = getCareerJobs(locale);
+
+  return {
+    siteConfig: getSiteConfig(locale),
+    seo: getPageSeo("careers", locale),
+    breadcrumbs: getBreadcrumbs("careers", locale),
+    labels: getCareersPageLabels(locale),
+    jobs,
+    processSteps: getCareerProcessSteps(jobs),
+    routes,
+  };
+}
+
 export function getSiteConfig(locale: Locale): SiteConfigView {
   return {
     domain: siteConfig.domain,
@@ -479,6 +554,16 @@ function getNewsRoutes(locale: Locale): NewsRoutes {
 
   return {
     news: getPagePath("news", locale),
+    about,
+    contact: `${about}#contact`,
+  };
+}
+
+function getCareersRoutes(locale: Locale): CareersRoutes {
+  const about = getPagePath("about", locale);
+
+  return {
+    careers: getPagePath("careers", locale),
     about,
     contact: `${about}#contact`,
   };
@@ -653,6 +738,36 @@ function getJobPreviews(locale: Locale): JobPreviewView[] {
       `job_postings.${entry.jobId}.apply_method`,
     ),
   }));
+}
+
+function getCareerJobs(locale: Locale): CareerJobView[] {
+  return jobPostingEntries.map((entry) => ({
+    jobId: entry.jobId,
+    title: getLocalizedString(entry.title, locale, `job_postings.${entry.jobId}.title`),
+    location: getLocalizedString(entry.location, locale, `job_postings.${entry.jobId}.location`),
+    jobType: getLocalizedString(entry.jobType, locale, `job_postings.${entry.jobId}.job_type`),
+    summary: getLocalizedString(entry.summary, locale, `job_postings.${entry.jobId}.summary`),
+    responsibilities: getLocalizedStringList(
+      entry.responsibilities,
+      locale,
+      `job_postings.${entry.jobId}.responsibilities`,
+    ),
+    requirements: getLocalizedStringList(
+      entry.requirements,
+      locale,
+      `job_postings.${entry.jobId}.requirements`,
+    ),
+    applyMethod: getLocalizedString(entry.applyMethod, locale, `job_postings.${entry.jobId}.apply_method`),
+  }));
+}
+
+function getCareerProcessSteps(jobs: CareerJobView[]): string[] {
+  const firstJob = jobs[0];
+  if (!firstJob) {
+    return [];
+  }
+
+  return firstJob.applyMethod.split("→").map((step) => step.trim()).filter(Boolean);
 }
 
 export function getPageSeo(pageKey: string, locale: Locale): PageSeoView {
@@ -832,7 +947,14 @@ function parseJobPostingEntries(value: unknown): JobPostingContent[] {
     return {
       jobId,
       title: toLocalizedString(record.title, `job_postings[${index}].title`),
+      location: toLocalizedString(record.location, `job_postings[${index}].location`),
+      jobType: toLocalizedString(record.job_type, `job_postings[${index}].job_type`),
       summary: toLocalizedString(record.summary, `job_postings[${index}].summary`),
+      responsibilities: toLocalizedStringList(
+        record.responsibilities,
+        `job_postings[${index}].responsibilities`,
+      ),
+      requirements: toLocalizedStringList(record.requirements, `job_postings[${index}].requirements`),
       applyMethod: toLocalizedString(record.apply_method, `job_postings[${index}].apply_method`),
     };
   });
@@ -1291,6 +1413,101 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
         "Для обновлений продуктов, мероприятий компании или технических материалов используйте контактный якорь на странице о компании или глобальную панель поддержки.",
       contactPrimary: "К контактному якорю",
       contactSecondary: "Назад к списку",
+    },
+  };
+
+  return labels[locale];
+}
+
+function getCareersPageLabels(locale: Locale): CareersPageLabels {
+  const labels: Record<Locale, CareersPageLabels> = {
+    "zh-CN": {
+      eyebrow: "人才招聘",
+      heroTitle: "加入蜜獾，一起做有价值的事",
+      heroPrimaryCta: "查看岗位",
+      heroSecondaryCta: "投递与联系",
+      roleCountLabel: "个开放岗位",
+      brandTitle: "招聘品牌说明",
+      brandIntroTitle: "团队方向",
+      relationTitle: "公司定位",
+      jobsTitle: "岗位列表",
+      jobsIntro: "以下岗位来自内容矩阵，地点与类型仍按正式招聘配置占位展示。",
+      locationLabel: "工作地点",
+      jobTypeLabel: "岗位类型",
+      detailsSummaryLabel: "查看岗位详情",
+      responsibilitiesTitle: "岗位职责",
+      requirementsTitle: "任职要求",
+      applyMethodTitle: "投递方式",
+      processTitle: "投递流程",
+      processIntro: "流程文本来自岗位内容配置，不提供假表单或 mailto 链接。",
+      emailTitle: "邮箱占位",
+      contactTitle: "投递与联系",
+      contactBody: "企业邮箱账号和客服账号仍待确认，可通过关于我们联系锚点或全局客服浮层查看当前状态。",
+      contactPrimary: "前往联系锚点",
+      contactSecondary: "返回岗位列表",
+      supplementalTitle: "补充内容预留",
+      supplementalBody: "办公环境、团队文化和人才发展内容尚无正式数据。",
+      supplementalPending: "结构预留，待管理员确认后补充。",
+    },
+    "en-US": {
+      eyebrow: "Careers",
+      heroTitle: "Join Honey Badger, Do Something Valuable Together",
+      heroPrimaryCta: "View Roles",
+      heroSecondaryCta: "Apply and Contact",
+      roleCountLabel: "open roles",
+      brandTitle: "Recruiting Brand",
+      brandIntroTitle: "Team Direction",
+      relationTitle: "Company Positioning",
+      jobsTitle: "Role List",
+      jobsIntro:
+        "The roles below come from the content matrix. Location and job type remain pending formal recruiting configuration.",
+      locationLabel: "Location",
+      jobTypeLabel: "Job Type",
+      detailsSummaryLabel: "View Role Details",
+      responsibilitiesTitle: "Responsibilities",
+      requirementsTitle: "Requirements",
+      applyMethodTitle: "Application Method",
+      processTitle: "Application Process",
+      processIntro: "The process text comes from role content configuration, with no fake form or mailto link.",
+      emailTitle: "Mailbox Placeholder",
+      contactTitle: "Apply and Contact",
+      contactBody:
+        "The enterprise mailbox and support accounts are still pending confirmation. Use the About contact anchor or global support panel to review the current status.",
+      contactPrimary: "Go to Contact Anchor",
+      contactSecondary: "Back to Role List",
+      supplementalTitle: "Supplemental Content Reserved",
+      supplementalBody: "Office environment, team culture and talent development content have no formal data yet.",
+      supplementalPending: "Structured slot reserved pending administrator confirmation.",
+    },
+    "ru-RU": {
+      eyebrow: "Карьера",
+      heroTitle: "Присоединяйтесь к Honey Badger, делайте ценные вещи вместе",
+      heroPrimaryCta: "Смотреть роли",
+      heroSecondaryCta: "Отклик и контакт",
+      roleCountLabel: "открытые роли",
+      brandTitle: "Рекрутинговый бренд",
+      brandIntroTitle: "Направление команды",
+      relationTitle: "Позиционирование компании",
+      jobsTitle: "Список ролей",
+      jobsIntro:
+        "Роли ниже взяты из матрицы контента. Локация и тип занятости остаются в статусе ожидания официальной конфигурации найма.",
+      locationLabel: "Локация",
+      jobTypeLabel: "Тип роли",
+      detailsSummaryLabel: "Смотреть детали роли",
+      responsibilitiesTitle: "Обязанности",
+      requirementsTitle: "Требования",
+      applyMethodTitle: "Способ отклика",
+      processTitle: "Процесс отклика",
+      processIntro: "Текст процесса взят из конфигурации ролей, без фиктивной формы или mailto-ссылки.",
+      emailTitle: "Почтовый ящик",
+      contactTitle: "Отклик и контакт",
+      contactBody:
+        "Корпоративная почта и аккаунты поддержки ожидают подтверждения. Текущий статус можно посмотреть через контактный якорь страницы о компании или глобальную панель поддержки.",
+      contactPrimary: "К контактному якорю",
+      contactSecondary: "Назад к ролям",
+      supplementalTitle: "Дополнительный контент зарезервирован",
+      supplementalBody: "Офисная среда, культура команды и развитие талантов пока не имеют официальных данных.",
+      supplementalPending: "Структурный блок зарезервирован до подтверждения администратора.",
     },
   };
 
