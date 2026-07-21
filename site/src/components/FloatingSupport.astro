@@ -1,0 +1,43 @@
+---
+import type { SiteConfigView } from "../lib/content";
+import type { Locale } from "../lib/i18n";
+
+type SupportChannel = SiteConfigView["supportChannels"][number];
+
+interface Props {
+  locale: Locale;
+  channels: SupportChannel[];
+}
+
+const { locale, channels } = Astro.props;
+const labels: Record<Locale, { summary: string; status: string }> = {
+  "zh-CN": {
+    summary: "客服",
+    status: "状态",
+  },
+  "en-US": {
+    summary: "Support",
+    status: "Status",
+  },
+  "ru-RU": {
+    summary: "Поддержка",
+    status: "Статус",
+  },
+};
+---
+
+<details class="floating-support">
+  <summary class="floating-support__toggle">{labels[locale].summary}</summary>
+  <div class="floating-support__panel">
+    {channels.map((channel) => (
+      <section class="floating-support__channel" data-channel-key={channel.key}>
+        <h2 class="floating-support__channel-title">{channel.label}</h2>
+        <p class="floating-support__channel-value">{channel.value}</p>
+        <p class="floating-support__channel-status">
+          <span>{labels[locale].status}</span>
+          <span>{channel.status}</span>
+        </p>
+      </section>
+    ))}
+  </div>
+</details>

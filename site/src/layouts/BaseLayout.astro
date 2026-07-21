@@ -1,27 +1,32 @@
 ---
 import "../styles/global.css";
-import { getLocaleRoute, locales, type Locale } from "../lib/i18n";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import FloatingSupport from "../components/FloatingSupport.astro";
+import { getNavigation, type SiteConfigView } from "../lib/content";
+import { getLocaleRoute, locales, type Locale, type PageKey } from "../lib/i18n";
 
 interface Props {
   locale: Locale;
+  currentPageKey: PageKey;
   title: string;
   description: string;
   canonicalPath: string;
   alternates: Record<Locale, string>;
-  siteDomain: string;
-  brandName: string;
+  siteConfig: SiteConfigView;
 }
 
 const {
   locale,
+  currentPageKey,
   title,
   description,
   canonicalPath,
   alternates,
-  siteDomain,
-  brandName,
+  siteConfig,
 } = Astro.props;
 
+const siteDomain = siteConfig.domain;
 const canonicalUrl = new URL(canonicalPath, siteDomain).toString();
 const alternateLinks = locales.map((alternateLocale) => ({
   locale: alternateLocale,
@@ -29,6 +34,7 @@ const alternateLinks = locales.map((alternateLocale) => ({
 }));
 const xDefaultUrl = new URL(alternates["zh-CN"], siteDomain).toString();
 const currentRoute = getLocaleRoute(locale);
+const navigation = getNavigation(locale, currentPageKey);
 ---
 
 <!doctype html>
@@ -38,6 +44,11 @@ const currentRoute = getLocaleRoute(locale);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231368d8'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='white'%3EHB%3C/text%3E%3C/svg%3E"
+    />
     <link rel="canonical" href={canonicalUrl} />
     {alternateLinks.map((item) => (
       <link rel="alternate" hreflang={item.locale} href={item.url} />
@@ -45,26 +56,15 @@ const currentRoute = getLocaleRoute(locale);
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-header__brand" href={currentRoute.path}>{brandName}</a>
-        <nav class="site-header__locales" aria-label="Language">
-          {locales.map((item) => {
-            const route = getLocaleRoute(item);
-            return (
-              <a
-                class:list={["site-header__locale", { "is-active": item === locale }]}
-                href={route.path}
-                hreflang={route.htmlLang}
-                aria-current={item === locale ? "page" : undefined}
-              >
-                {route.label}
-              </a>
-            );
-          })}
-        </nav>
-      </div>
-    </header>
+    <SiteHeader
+      locale={locale}
+      currentPageKey={currentPageKey}
+      brandName={siteConfig.brandName}
+      homePath={currentRoute.path}
+      navigation={navigation}
+    />
     <slot />
+    <SiteFooter siteConfig={siteConfig} />
+    <FloatingSupport locale={locale} channels={siteConfig.supportChannels} />
   </body>
 </html>

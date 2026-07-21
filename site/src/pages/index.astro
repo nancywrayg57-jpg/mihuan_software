@@ -9,12 +9,12 @@ const page = getHomePageContent(locale);
 
 <BaseLayout
   locale={locale}
+  currentPageKey="home"
   title={page.seo.title}
   description={page.seo.description}
   canonicalPath={page.seo.canonicalPath}
   alternates={page.seo.alternates}
-  siteDomain={page.siteConfig.domain}
-  brandName={page.siteConfig.brandName}
+  siteConfig={page.siteConfig}
 >
   <main class="home-shell">
     <section class="home-shell__panel" aria-labelledby="home-title">

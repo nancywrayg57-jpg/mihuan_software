@@ -1,0 +1,67 @@
+---
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import type { NavigationItemView } from "../lib/content";
+import type { Locale, PageKey } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  currentPageKey: PageKey;
+  brandName: string;
+  homePath: string;
+  navigation: NavigationItemView[];
+}
+
+const { locale, currentPageKey, brandName, homePath, navigation } = Astro.props;
+const menuLabels: Record<Locale, string> = {
+  "zh-CN": "菜单",
+  "en-US": "Menu",
+  "ru-RU": "Меню",
+};
+const navLabels: Record<Locale, string> = {
+  "zh-CN": "主导航",
+  "en-US": "Primary navigation",
+  "ru-RU": "Основная навигация",
+};
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href={homePath}>{brandName}</a>
+    <button
+      class="site-header__menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-header-menu"
+      data-menu-toggle
+    >
+      {menuLabels[locale]}
+    </button>
+    <div id="site-header-menu" class="site-header__menu-body" data-menu-body>
+      <nav class="site-header__nav" aria-label={navLabels[locale]}>
+        {navigation.map((item) => (
+          <a
+            class:list={["site-header__nav-link", { "is-active": item.isCurrent }]}
+            href={item.href}
+            aria-current={item.isCurrent ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <LanguageSwitcher locale={locale} pageKey={currentPageKey} />
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuBody = document.querySelector("[data-menu-body]");
+
+  if (menuToggle instanceof HTMLButtonElement && menuBody instanceof HTMLElement) {
+    menuToggle.addEventListener("click", () => {
+      const nextState = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(nextState));
+      menuBody.classList.toggle("is-open", nextState);
+    });
+  }
+</script>

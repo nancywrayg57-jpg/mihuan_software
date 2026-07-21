@@ -1,6 +1,8 @@
 export const locales = ["zh-CN", "en-US", "ru-RU"] as const;
+export const pageKeys = ["home", "products", "news", "careers", "about"] as const;
 
 export type Locale = (typeof locales)[number];
+export type PageKey = (typeof pageKeys)[number];
 
 export interface LocaleRoute {
   code: Locale;
@@ -32,10 +34,40 @@ export const localeRoutes: Record<Locale, LocaleRoute> = {
 
 export const defaultLocale: Locale = "zh-CN";
 
+const pageSegments: Record<PageKey, string> = {
+  home: "",
+  products: "products",
+  news: "news",
+  careers: "careers",
+  about: "about",
+};
+
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);
 }
 
+export function isPageKey(value: string): value is PageKey {
+  return pageKeys.includes(value as PageKey);
+}
+
 export function getLocaleRoute(locale: Locale): LocaleRoute {
   return localeRoutes[locale];
+}
+
+export function getPagePath(pageKey: PageKey, locale: Locale): string {
+  const localeRoot = getLocaleRoute(locale).path;
+  const segment = pageSegments[pageKey];
+
+  if (pageKey === "home") {
+    return localeRoot;
+  }
+
+  return `${localeRoot}${segment}`;
+}
+
+export function getLanguageSwitchLinks(pageKey: PageKey): LocaleRoute[] {
+  return locales.map((locale) => ({
+    ...getLocaleRoute(locale),
+    path: getPagePath(pageKey, locale),
+  }));
 }
