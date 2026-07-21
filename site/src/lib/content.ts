@@ -27,6 +27,7 @@ type LocalizedString = Record<Locale, string>;
 type LocalizedStringList = Record<Locale, string[]>;
 type LocalizedText = Record<Locale, string | string[]>;
 type LocalizedSupportChannels = Record<Locale, SupportChannelContent[]>;
+type LocalizedProductAssets = Record<Locale, ProductAssetContent>;
 type HomeSectionKey =
   | "hero"
   | "product_matrix"
@@ -71,6 +72,8 @@ interface ProductContent {
   name: LocalizedString;
   summary: LocalizedString;
   features: LocalizedStringList;
+  scenarios: LocalizedStringList;
+  assets: LocalizedProductAssets;
   cta: LocalizedString;
 }
 
@@ -94,6 +97,11 @@ interface SupportChannelContent {
   label: string;
   value: string;
   status: string;
+}
+
+interface ProductAssetContent {
+  page: string;
+  media: string;
 }
 
 export interface SiteConfigView {
@@ -127,11 +135,25 @@ export interface HomePageContent {
   routes: HomeRoutes;
 }
 
+export interface ProductsPageContent {
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: ProductsPageLabels;
+  products: ProductDetailView[];
+  routes: ProductsRoutes;
+}
+
 export interface NavigationItemView {
   key: PageKey;
   label: string;
   href: string;
   isCurrent: boolean;
+}
+
+export interface BreadcrumbItemView {
+  label: string;
+  href?: string;
 }
 
 export interface HomeSectionView {
@@ -150,6 +172,17 @@ export interface ProductPreviewView {
   valuePoints: string[];
   cta: string;
   href: string;
+}
+
+export interface ProductDetailView {
+  slug: string;
+  anchorId: string;
+  name: string;
+  summary: string;
+  features: string[];
+  scenarios: string[];
+  cta: string;
+  mediaLabel: string;
 }
 
 export interface NewsPreviewView {
@@ -177,6 +210,34 @@ export interface HomeRoutes {
   contact: string;
 }
 
+export interface ProductsRoutes {
+  products: string;
+  about: string;
+  contact: string;
+}
+
+export interface ProductsPageLabels {
+  eyebrow: string;
+  primaryCta: string;
+  contactCta: string;
+  productCountLabel: string;
+  capabilityMetricLabel: string;
+  scenarioMetricLabel: string;
+  anchorNavLabel: string;
+  overviewTitle: string;
+  overviewIntro: string;
+  useCasesTitle: string;
+  capabilitiesTitle: string;
+  scenariosTitle: string;
+  materialTitle: string;
+  materialPending: string;
+  detailReturnLabel: string;
+  contactTitle: string;
+  contactBody: string;
+  contactPrimary: string;
+  contactSecondary: string;
+}
+
 const contentIndex = loadContentIndex();
 const siteConfig = parseSiteConfig(contentIndex["site_config.json"]);
 const navigationEntries = parseNavigationEntries(contentIndex["navigation.json"]);
@@ -200,6 +261,19 @@ export function getHomePageContent(locale: Locale): HomePageContent {
     products: getProductPreviews(locale, routes.products),
     newsArticles: getNewsPreviews(locale, routes.news),
     jobPostings: getJobPreviews(locale),
+    routes,
+  };
+}
+
+export function getProductsPageContent(locale: Locale): ProductsPageContent {
+  const routes = getProductsRoutes(locale);
+
+  return {
+    siteConfig: getSiteConfig(locale),
+    seo: getPageSeo("products", locale),
+    breadcrumbs: getBreadcrumbs("products", locale),
+    labels: getProductsPageLabels(locale),
+    products: getProductDetails(locale),
     routes,
   };
 }
@@ -243,6 +317,39 @@ function getHomeRoutes(locale: Locale): HomeRoutes {
   };
 }
 
+function getProductsRoutes(locale: Locale): ProductsRoutes {
+  return {
+    products: getPagePath("products", locale),
+    about: getPagePath("about", locale),
+    contact: "#contact",
+  };
+}
+
+function getBreadcrumbs(pageKey: PageKey, locale: Locale): BreadcrumbItemView[] {
+  if (pageKey === "home") {
+    return [];
+  }
+
+  return [
+    {
+      label: getNavigationLabel("home", locale),
+      href: getPagePath("home", locale),
+    },
+    {
+      label: getNavigationLabel(pageKey, locale),
+    },
+  ];
+}
+
+function getNavigationLabel(pageKey: PageKey, locale: Locale): string {
+  const entry = navigationEntries.find((item) => item.key === pageKey);
+  if (!entry) {
+    throw new Error(`Missing navigation entry for page key "${pageKey}"`);
+  }
+
+  return getLocalizedString(entry.label, locale, `navigation.${pageKey}.label`);
+}
+
 function getHomeSection(sectionKey: HomeSectionKey, locale: Locale): HomeSectionView {
   const entry = homeSectionEntries.find((item) => item.sectionKey === sectionKey);
   if (!entry) {
@@ -275,6 +382,31 @@ function getProductPreviews(locale: Locale, productHref: string): ProductPreview
     cta: getLocalizedString(entry.cta, locale, `products.${entry.slug}.cta`),
     href: productHref,
   }));
+}
+
+function getProductDetails(locale: Locale): ProductDetailView[] {
+  return productEntries.map((entry) => {
+    const asset = getLocalizedProductAsset(entry.assets, locale, `products.${entry.slug}.assets`);
+
+    return {
+      slug: entry.slug,
+      anchorId: getProductAnchorId(entry.slug),
+      name: getLocalizedString(entry.name, locale, `products.${entry.slug}.name`),
+      summary: getLocalizedString(entry.summary, locale, `products.${entry.slug}.summary`),
+      features: getLocalizedStringList(entry.features, locale, `products.${entry.slug}.features`),
+      scenarios: getLocalizedStringList(
+        entry.scenarios,
+        locale,
+        `products.${entry.slug}.scenarios`,
+      ),
+      cta: getLocalizedString(entry.cta, locale, `products.${entry.slug}.cta`),
+      mediaLabel: asset.media,
+    };
+  });
+}
+
+function getProductAnchorId(slug: string): string {
+  return `product-${slug}`;
 }
 
 function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
@@ -431,6 +563,8 @@ function parseProductEntries(value: unknown): ProductContent[] {
       name: toLocalizedString(record.name, `products[${index}].name`),
       summary: toLocalizedString(record.summary, `products[${index}].summary`),
       features: toLocalizedStringList(record.features, `products[${index}].features`),
+      scenarios: toLocalizedStringList(record.scenarios, `products[${index}].scenarios`),
+      assets: toLocalizedProductAssets(record.assets, `products[${index}].assets`),
       cta: toLocalizedString(record.cta, `products[${index}].cta`),
     };
   });
@@ -599,6 +733,24 @@ function toLocalizedSupportChannels(value: unknown, context: string): LocalizedS
   }, {} as LocalizedSupportChannels);
 }
 
+function toLocalizedProductAssets(value: unknown, context: string): LocalizedProductAssets {
+  const record = toRecord(value, context);
+
+  return locales.reduce<LocalizedProductAssets>((result, locale) => {
+    result[locale] = toProductAsset(record[locale], `${context}.${locale}`);
+    return result;
+  }, {} as LocalizedProductAssets);
+}
+
+function toProductAsset(value: unknown, context: string): ProductAssetContent {
+  const record = toRecord(value, context);
+
+  return {
+    page: toStringValue(record.page, `${context}.page`),
+    media: toStringValue(record.media, `${context}.media`),
+  };
+}
+
 function getLocalizedString(values: LocalizedString, locale: Locale, context: string): string {
   const value = values[locale];
   if (!value) {
@@ -630,6 +782,19 @@ function getLocalizedText(values: LocalizedText, locale: Locale, context: string
   return Array.isArray(value) ? value : [value];
 }
 
+function getLocalizedProductAsset(
+  values: LocalizedProductAssets,
+  locale: Locale,
+  context: string,
+): ProductAssetContent {
+  const value = values[locale];
+  if (!value) {
+    throw new Error(`Missing localized product asset for ${context}.${locale}`);
+  }
+
+  return value;
+}
+
 function toDateString(value: unknown, context: string): string {
   const date = toStringValue(value, context);
   getDateTimestamp(date, context);
@@ -646,17 +811,85 @@ function getDateTimestamp(value: string, context: string): number {
 }
 
 function normalizeCanonicalPath(pageKey: string, locale: Locale, canonicalPath: string): string {
-  if (pageKey !== "home") {
-    return canonicalPath;
+  if (isPageKey(pageKey)) {
+    return getPagePath(pageKey, locale);
   }
 
-  if (locale === "zh-CN") {
-    return "/";
-  }
+  return canonicalPath;
+}
 
-  if (locale === "en-US") {
-    return "/en/";
-  }
+function getProductsPageLabels(locale: Locale): ProductsPageLabels {
+  const labels: Record<Locale, ProductsPageLabels> = {
+    "zh-CN": {
+      eyebrow: "产品介绍",
+      primaryCta: "查看产品矩阵",
+      contactCta: "咨询合作",
+      productCountLabel: "项产品与服务",
+      capabilityMetricLabel: "能力点",
+      scenarioMetricLabel: "场景价值",
+      anchorNavLabel: "产品二级导航",
+      overviewTitle: "产品矩阵",
+      overviewIntro: "以下七项产品与服务来自内容矩阵，按名称、简述和核心用途组织。",
+      useCasesTitle: "核心用途",
+      capabilitiesTitle: "核心能力",
+      scenariosTitle: "场景价值",
+      materialTitle: "素材展示预留",
+      materialPending: "暂无授权图片资产，当前仅保留结构化素材位。",
+      detailReturnLabel: "返回产品导航",
+      contactTitle: "咨询产品与服务",
+      contactBody: "客服账号仍待配置，可通过关于我们页面和全局客服浮层查看当前联系信息状态。",
+      contactPrimary: "查看关于我们",
+      contactSecondary: "返回产品矩阵",
+    },
+    "en-US": {
+      eyebrow: "Products",
+      primaryCta: "View Product Matrix",
+      contactCta: "Contact for Cooperation",
+      productCountLabel: "products and services",
+      capabilityMetricLabel: "capability points",
+      scenarioMetricLabel: "scenario values",
+      anchorNavLabel: "Product section navigation",
+      overviewTitle: "Product Matrix",
+      overviewIntro:
+        "The seven products and services below come from the content matrix and are organized by name, summary and core use cases.",
+      useCasesTitle: "Core Use Cases",
+      capabilitiesTitle: "Core Capabilities",
+      scenariosTitle: "Scenario Value",
+      materialTitle: "Media Slot Reserved",
+      materialPending:
+        "No authorized image assets are available yet; this page only reserves a structured media slot.",
+      detailReturnLabel: "Back to Product Navigation",
+      contactTitle: "Consult Products and Services",
+      contactBody:
+        "Support accounts are still pending configuration. Use the About page and global support panel to review the current contact status.",
+      contactPrimary: "View About Page",
+      contactSecondary: "Back to Product Matrix",
+    },
+    "ru-RU": {
+      eyebrow: "Продукты",
+      primaryCta: "Смотреть матрицу продуктов",
+      contactCta: "Консультация по сотрудничеству",
+      productCountLabel: "продуктов и услуг",
+      capabilityMetricLabel: "пункты возможностей",
+      scenarioMetricLabel: "ценность сценариев",
+      anchorNavLabel: "Навигация по разделам продуктов",
+      overviewTitle: "Матрица продуктов",
+      overviewIntro:
+        "Семь продуктов и услуг ниже взяты из матрицы контента и организованы по названию, описанию и ключевым сценариям.",
+      useCasesTitle: "Ключевые сценарии",
+      capabilitiesTitle: "Ключевые возможности",
+      scenariosTitle: "Ценность сценариев",
+      materialTitle: "Зарезервированный медиа-блок",
+      materialPending:
+        "Авторизованные изображения пока отсутствуют; на странице сохранен только структурированный медиа-блок.",
+      detailReturnLabel: "Вернуться к навигации по продуктам",
+      contactTitle: "Консультация по продуктам и услугам",
+      contactBody:
+        "Аккаунты поддержки еще ожидают настройки. Текущий статус контактов можно посмотреть на странице о компании и в глобальной панели поддержки.",
+      contactPrimary: "О компании",
+      contactSecondary: "Назад к матрице продуктов",
+    },
+  };
 
-  return "/ru/";
+  return labels[locale];
 }

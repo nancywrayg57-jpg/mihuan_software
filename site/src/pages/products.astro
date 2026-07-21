@@ -1,0 +1,23 @@
+---
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ProductsPage from "../components/ProductsPage.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getProductsPageContent } from "../lib/content";
+import type { Locale } from "../lib/i18n";
+
+const locale: Locale = "zh-CN";
+const page = getProductsPageContent(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="products"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <ProductsPage page={page} />
+</BaseLayout>
