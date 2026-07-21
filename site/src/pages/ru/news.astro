@@ -1,0 +1,23 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import NewsPage from "../../components/NewsPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getNewsPageContent } from "../../lib/content";
+import type { Locale } from "../../lib/i18n";
+
+const locale: Locale = "ru-RU";
+const page = getNewsPageContent(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="news"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <NewsPage page={page} />
+</BaseLayout>

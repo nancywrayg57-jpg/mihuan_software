@@ -1,0 +1,101 @@
+---
+import type { NewsPageContent } from "../lib/content";
+
+interface Props {
+  page: NewsPageContent;
+}
+
+const { page } = Astro.props;
+---
+
+<main class="news-page">
+  <section class="news-hero" aria-labelledby="news-title" data-news-module="hero">
+    <div class="news-hero__content">
+      <p class="news-hero__eyebrow">{page.labels.eyebrow}</p>
+      <h1 id="news-title" class="news-hero__title">{page.labels.heroTitle}</h1>
+      <p class="news-hero__lead">{page.labels.heroIntro}</p>
+      <div class="news-hero__actions">
+        <a class="button button--primary" href="#news-list">{page.labels.heroPrimaryCta}</a>
+        <a class="button button--secondary" href={page.routes.contact}>{page.labels.heroSecondaryCta}</a>
+      </div>
+    </div>
+    <div class="news-hero__metrics" aria-label={page.labels.eyebrow}>
+      <div class="news-hero__metric">
+        <strong>{page.articles.length}</strong>
+        <span>{page.labels.articleCountLabel}</span>
+      </div>
+      <div class="news-hero__metric">
+        <strong>{page.categories.length}</strong>
+        <span>{page.labels.categoryCountLabel}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section" aria-labelledby="news-categories-title" data-news-module="categories">
+    <div class="news-section__header">
+      <p class="news-section__eyebrow">{page.labels.eyebrow}</p>
+      <h2 id="news-categories-title" class="news-section__title">{page.labels.categoriesTitle}</h2>
+    </div>
+    <ul class="news-category-list" aria-label={page.labels.categoriesTitle}>
+      {page.categories.map((category) => (
+        <li class="news-category-list__item" data-news-category={category.key}>
+          <span>{category.label}</span>
+          <strong>{category.count}</strong>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="news-list" class="news-section" aria-labelledby="news-list-title" data-news-module="list">
+    <div class="news-section__header">
+      <p class="news-section__eyebrow">{page.labels.categoriesTitle}</p>
+      <h2 id="news-list-title" class="news-section__title">{page.labels.listTitle}</h2>
+    </div>
+    <div class="news-list">
+      {page.articles.map((article) => (
+        <article
+          class="news-list__item"
+          data-news-item={article.slug}
+          data-slug={article.slug}
+          data-category={article.categoryKey}
+        >
+          <div class="news-list__cover" data-cover-slot={article.slug} aria-label={page.labels.coverSlotLabel}>
+            <span>{page.labels.coverPending}</span>
+          </div>
+          <div class="news-list__body">
+            <p class="news-list__meta">
+              <span>{article.category}</span>
+              <time datetime={article.publishDate}>{article.formattedPublishDate}</time>
+            </p>
+            <h3 class="news-list__title">{article.title}</h3>
+            <p class="news-list__summary">{article.summary}</p>
+            <p class="news-list__detail-status" data-detail-slot={article.slug}>
+              <span>{page.labels.detailStatusLabel}</span>
+              {page.labels.detailPending}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="news-section news-detail-template" aria-labelledby="news-detail-template-title" data-news-module="detail-template">
+    <div class="news-section__header">
+      <p class="news-section__eyebrow">{page.labels.detailStatusLabel}</p>
+      <h2 id="news-detail-template-title" class="news-section__title">{page.labels.detailTemplateTitle}</h2>
+      <p class="news-section__intro">{page.labels.detailTemplateBody}</p>
+    </div>
+  </section>
+
+  <section class="news-contact" aria-labelledby="news-contact-title" data-news-module="contact">
+    <div>
+      <p class="news-section__eyebrow">{page.siteConfig.email}</p>
+      <h2 id="news-contact-title" class="news-contact__title">{page.labels.contactTitle}</h2>
+      <p class="news-contact__body">{page.labels.contactBody}</p>
+    </div>
+    <div class="news-contact__actions">
+      <a class="button button--primary" href={page.routes.contact}>{page.labels.contactPrimary}</a>
+      <a class="button button--secondary" href="#news-list">{page.labels.contactSecondary}</a>
+    </div>
+  </section>
+</main>
