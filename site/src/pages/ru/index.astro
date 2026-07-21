@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import HomePage from "../../components/HomePage.astro";
 import { getHomePageContent } from "../../lib/content";
 import type { Locale } from "../../lib/i18n";
 
@@ -16,17 +17,5 @@ const page = getHomePageContent(locale);
   alternates={page.seo.alternates}
   siteConfig={page.siteConfig}
 >
-  <main class="home-shell">
-    <section class="home-shell__panel" aria-labelledby="home-title">
-      <div>
-        <h1 id="home-title" class="home-shell__title">{page.siteConfig.brandName}</h1>
-        <p class="home-shell__relation">{page.siteConfig.relationStatement}</p>
-      </div>
-      <div class="home-shell__signal" aria-hidden="true">
-        <span class="home-shell__signal-bar"></span>
-        <span class="home-shell__signal-bar"></span>
-        <span class="home-shell__signal-bar"></span>
-      </div>
-    </section>
-  </main>
+  <HomePage page={page} />
 </BaseLayout>
