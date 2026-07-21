@@ -96,6 +96,7 @@ interface NewsArticleContent {
   title: LocalizedString;
   summary: LocalizedString;
   publishDate: string;
+  cover: LocalizedString;
 }
 
 interface JobPostingContent {
@@ -169,6 +170,16 @@ export interface AboutPageContent {
   routes: AboutRoutes;
 }
 
+export interface NewsPageContent {
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: NewsPageLabels;
+  categories: NewsCategoryView[];
+  articles: NewsArticleView[];
+  routes: NewsRoutes;
+}
+
 export interface NavigationItemView {
   key: PageKey;
   label: string;
@@ -227,6 +238,22 @@ export interface NewsPreviewView {
   href: string;
 }
 
+export interface NewsArticleView {
+  slug: string;
+  categoryKey: string;
+  category: string;
+  title: string;
+  summary: string;
+  publishDate: string;
+  formattedPublishDate: string;
+}
+
+export interface NewsCategoryView {
+  key: string;
+  label: string;
+  count: number;
+}
+
 export interface JobPreviewView {
   jobId: string;
   title: string;
@@ -249,6 +276,12 @@ export interface ProductsRoutes {
 }
 
 export interface AboutRoutes {
+  about: string;
+  contact: string;
+}
+
+export interface NewsRoutes {
+  news: string;
   about: string;
   contact: string;
 }
@@ -292,6 +325,28 @@ export interface AboutPageLabels {
   offlineInfoPending: string;
   supportStatusLabel: string;
   contactReturnLabel: string;
+}
+
+export interface NewsPageLabels {
+  eyebrow: string;
+  heroTitle: string;
+  heroIntro: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  articleCountLabel: string;
+  categoryCountLabel: string;
+  categoriesTitle: string;
+  listTitle: string;
+  coverSlotLabel: string;
+  coverPending: string;
+  detailStatusLabel: string;
+  detailPending: string;
+  detailTemplateTitle: string;
+  detailTemplateBody: string;
+  contactTitle: string;
+  contactBody: string;
+  contactPrimary: string;
+  contactSecondary: string;
 }
 
 const contentIndex = loadContentIndex();
@@ -351,6 +406,20 @@ export function getAboutPageContent(locale: Locale): AboutPageContent {
   };
 }
 
+export function getNewsPageContent(locale: Locale): NewsPageContent {
+  const routes = getNewsRoutes(locale);
+
+  return {
+    siteConfig: getSiteConfig(locale),
+    seo: getPageSeo("news", locale),
+    breadcrumbs: getBreadcrumbs("news", locale),
+    labels: getNewsPageLabels(locale),
+    categories: getNewsCategories(locale),
+    articles: getNewsArticles(locale),
+    routes,
+  };
+}
+
 export function getSiteConfig(locale: Locale): SiteConfigView {
   return {
     domain: siteConfig.domain,
@@ -402,6 +471,16 @@ function getAboutRoutes(locale: Locale): AboutRoutes {
   return {
     about: getPagePath("about", locale),
     contact: "#contact",
+  };
+}
+
+function getNewsRoutes(locale: Locale): NewsRoutes {
+  const about = getPagePath("about", locale);
+
+  return {
+    news: getPagePath("news", locale),
+    about,
+    contact: `${about}#contact`,
   };
 }
 
@@ -504,11 +583,7 @@ function getProductAnchorId(slug: string): string {
 }
 
 function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
-  return [...newsArticleEntries]
-    .sort((left, right) => {
-      return getDateTimestamp(right.publishDate, `news_articles.${right.slug}.publish_date`) -
-        getDateTimestamp(left.publishDate, `news_articles.${left.slug}.publish_date`);
-    })
+  return getSortedNewsArticleEntries()
     .slice(0, 3)
     .map((entry) => ({
       slug: entry.slug,
@@ -519,6 +594,52 @@ function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
       formattedPublishDate: formatDate(entry.publishDate, locale),
       href: newsHref,
     }));
+}
+
+function getNewsArticles(locale: Locale): NewsArticleView[] {
+  return getSortedNewsArticleEntries().map((entry) => {
+    const category = getLocalizedString(entry.category, locale, `news_articles.${entry.slug}.category`);
+    const categoryKey = toDataSlug(
+      getLocalizedString(entry.category, "en-US", `news_articles.${entry.slug}.category`),
+    );
+
+    return {
+      slug: entry.slug,
+      categoryKey,
+      category,
+      title: getLocalizedString(entry.title, locale, `news_articles.${entry.slug}.title`),
+      summary: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
+      publishDate: entry.publishDate,
+      formattedPublishDate: formatDate(entry.publishDate, locale),
+    };
+  });
+}
+
+function getNewsCategories(locale: Locale): NewsCategoryView[] {
+  const categories = new Map<string, NewsCategoryView>();
+
+  for (const entry of getSortedNewsArticleEntries()) {
+    const key = toDataSlug(
+      getLocalizedString(entry.category, "en-US", `news_articles.${entry.slug}.category`),
+    );
+    const label = getLocalizedString(entry.category, locale, `news_articles.${entry.slug}.category`);
+    const current = categories.get(key);
+
+    if (current) {
+      current.count += 1;
+    } else {
+      categories.set(key, { key, label, count: 1 });
+    }
+  }
+
+  return Array.from(categories.values());
+}
+
+function getSortedNewsArticleEntries(): NewsArticleContent[] {
+  return [...newsArticleEntries].sort((left, right) => {
+    return getDateTimestamp(right.publishDate, `news_articles.${right.slug}.publish_date`) -
+      getDateTimestamp(left.publishDate, `news_articles.${left.slug}.publish_date`);
+  });
 }
 
 function getJobPreviews(locale: Locale): JobPreviewView[] {
@@ -695,6 +816,7 @@ function parseNewsArticleEntries(value: unknown): NewsArticleContent[] {
       title: toLocalizedString(record.title, `news_articles[${index}].title`),
       summary: toLocalizedString(record.summary, `news_articles[${index}].summary`),
       publishDate: toDateString(record.publish_date, `news_articles[${index}].publish_date`),
+      cover: toLocalizedString(record.cover, `news_articles[${index}].cover`),
     };
   });
 }
@@ -944,6 +1066,20 @@ function normalizeCanonicalPath(pageKey: string, locale: Locale, canonicalPath: 
   return canonicalPath;
 }
 
+function toDataSlug(value: string): string {
+  const slug = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  if (!slug) {
+    throw new Error(`Unable to derive data slug from "${value}".`);
+  }
+
+  return slug;
+}
+
 function getProductsPageLabels(locale: Locale): ProductsPageLabels {
   const labels: Record<Locale, ProductsPageLabels> = {
     "zh-CN": {
@@ -1079,6 +1215,82 @@ function getAboutPageLabels(locale: Locale): AboutPageLabels {
         "Офлайн-адрес, телефон и информация о приеме в офисе ожидают подтверждения администратора.",
       supportStatusLabel: "Статус",
       contactReturnLabel: "Вернуться к странице о компании",
+    },
+  };
+
+  return labels[locale];
+}
+
+function getNewsPageLabels(locale: Locale): NewsPageLabels {
+  const labels: Record<Locale, NewsPageLabels> = {
+    "zh-CN": {
+      eyebrow: "新闻资讯",
+      heroTitle: "新闻资讯",
+      heroIntro: "集中呈现公司动态、产品更新、行业资讯与技术分享，帮助访客了解蜜獾软件的业务进展和自动化实践边界。",
+      heroPrimaryCta: "查看资讯列表",
+      heroSecondaryCta: "咨询联系",
+      articleCountLabel: "条资讯",
+      categoryCountLabel: "个分类",
+      categoriesTitle: "内容分类",
+      listTitle: "资讯列表",
+      coverSlotLabel: "封面位结构预留",
+      coverPending: "授权封面素材待确认",
+      detailStatusLabel: "详情状态",
+      detailPending: "详情页待正式正文确认后另行 Issue。",
+      detailTemplateTitle: "详情模板预留",
+      detailTemplateBody: "当前仅在列表项保留 data-slug 与详情状态，不链接到不存在的详情路由。",
+      contactTitle: "咨询新闻与合作信息",
+      contactBody: "如需了解产品动态、企业活动或技术分享，请通过关于我们页面的联系锚点或全局客服浮层查看当前联系方式状态。",
+      contactPrimary: "前往联系锚点",
+      contactSecondary: "返回资讯列表",
+    },
+    "en-US": {
+      eyebrow: "News",
+      heroTitle: "News",
+      heroIntro:
+        "A static index for company news, product updates, industry notes and technical sharing, helping visitors review Honey Badger's business progress and automation practice boundaries.",
+      heroPrimaryCta: "View Articles",
+      heroSecondaryCta: "Contact Us",
+      articleCountLabel: "articles",
+      categoryCountLabel: "categories",
+      categoriesTitle: "Content Categories",
+      listTitle: "Article List",
+      coverSlotLabel: "Reserved cover slot",
+      coverPending: "Authorized cover asset pending confirmation",
+      detailStatusLabel: "Detail Status",
+      detailPending: "Detail pages will be handled in a later Issue after formal body content is confirmed.",
+      detailTemplateTitle: "Detail Template Reserved",
+      detailTemplateBody:
+        "The list keeps data-slug and detail status only, without linking to nonexistent detail routes.",
+      contactTitle: "Consult News and Cooperation Information",
+      contactBody:
+        "For product updates, company activities or technical sharing, use the About contact anchor or the global support panel to review the current contact status.",
+      contactPrimary: "Go to Contact Anchor",
+      contactSecondary: "Back to Article List",
+    },
+    "ru-RU": {
+      eyebrow: "Новости",
+      heroTitle: "Новости",
+      heroIntro:
+        "Статический указатель новостей компании, обновлений продуктов, отраслевых заметок и технических материалов о прогрессе Honey Badger и границах автоматизационной практики.",
+      heroPrimaryCta: "Смотреть список",
+      heroSecondaryCta: "Связаться",
+      articleCountLabel: "материалов",
+      categoryCountLabel: "категории",
+      categoriesTitle: "Категории контента",
+      listTitle: "Список материалов",
+      coverSlotLabel: "Зарезервированный блок обложки",
+      coverPending: "Авторизованный материал обложки ожидает подтверждения",
+      detailStatusLabel: "Статус деталей",
+      detailPending: "Страницы деталей будут оформлены отдельным Issue после подтверждения полного текста.",
+      detailTemplateTitle: "Шаблон деталей зарезервирован",
+      detailTemplateBody:
+        "В списке сохранены только data-slug и статус деталей, без ссылок на несуществующие маршруты.",
+      contactTitle: "Консультация по новостям и сотрудничеству",
+      contactBody:
+        "Для обновлений продуктов, мероприятий компании или технических материалов используйте контактный якорь на странице о компании или глобальную панель поддержки.",
+      contactPrimary: "К контактному якорю",
+      contactSecondary: "Назад к списку",
     },
   };
 
