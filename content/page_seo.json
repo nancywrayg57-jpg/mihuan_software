@@ -1,0 +1,482 @@
+[
+  {
+    "page_key": "home",
+    "title": {
+      "zh-CN": "蜜獾软件 | ZennoLab 中国官方运营实体",
+      "en-US": "Honey Badger Software | ZennoLab Official Operating Entity in China",
+      "ru-RU": "Honey Badger Software | Официальная операционная структура ZennoLab в Китае"
+    },
+    "description": {
+      "zh-CN": "蜜獾面向中国市场承接 ZennoLab 产品能力、本地化技术支持、企业咨询与服务交付，专注浏览器自动化、验证码识别、反检测浏览器、代理质量管理及移动端自动化。",
+      "en-US": "Honey Badger undertakes ZennoLab product capabilities, localized technical support, enterprise consulting and service delivery for the Chinese market, focusing on browser automation, CAPTCHA recognition, anti-detect browsers, proxy quality management and mobile automation.",
+      "ru-RU": "Honey Badger принимает возможности продуктов ZennoLab, локальную техническую поддержку, корпоративные консультации и сервисную поставку для китайского рынка, фокусируясь на автоматизации браузера, распознавании CAPTCHA, антидетект-браузерах, качестве прокси и мобильной автоматизации."
+    },
+    "keywords": {
+      "zh-CN": [
+        "蜜獾软件",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Honey Badger Software",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Honey Badger Software",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/index.html",
+      "en-US": "/en/index.html",
+      "ru-RU": "/ru/index.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "products",
+    "title": {
+      "zh-CN": "产品介绍 | Honey Badger",
+      "en-US": "Products | Honey Badger",
+      "ru-RU": "Продукты | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "了解蜜獾数字化农业综合管理系统、蜜獾原图、AI-FDE VibeCoding 培训与社媒跨境私域陪跑服务。",
+      "en-US": "Learn about Honey Badger Digital Agriculture Integrated Management System, Honey Badger Original Image, AI-FDE VibeCoding Training and social commerce private domain coaching services.",
+      "ru-RU": "Узнайте об интегрированной системе цифрового сельского хозяйства Honey Badger, оригинальных изображениях Honey Badger, обучении AI-FDE VibeCoding и услугах сопровождения приватной зоны в соцсетях."
+    },
+    "keywords": {
+      "zh-CN": [
+        "产品介绍",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Products",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Продукты",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/products.html",
+      "en-US": "/en/products.html",
+      "ru-RU": "/ru/products.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "agriculture",
+    "title": {
+      "zh-CN": "数字化农业综合管理系统 | Honey Badger",
+      "en-US": "Digital Agriculture Integrated Management System | Honey Badger",
+      "ru-RU": "Интегрированная система цифрового сельского хозяйства | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "面向现代农业产业园、种植基地与涉农企业，提供从生产监测、环境调控、质量溯源到供应链管理的一体化数字解决方案。",
+      "en-US": "Providing integrated digital solutions from production monitoring, environmental regulation, quality traceability to supply chain management for modern agricultural industrial parks, planting bases and agriculture-related enterprises.",
+      "ru-RU": "Предоставление комплексных цифровых решений от мониторинга производства и регулирования окружающей среды до прослеживаемости качества и управления цепочками поставок для современных сельскохозяйственных парков, посевных баз и предприятий агросектора."
+    },
+    "keywords": {
+      "zh-CN": [
+        "数字化农业综合管理系统",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Digital Agriculture Integrated Management System",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Интегрированная система цифрового сельского хозяйства",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/Agriculture.html",
+      "en-US": "/en/Agriculture.html",
+      "ru-RU": "/ru/Agriculture.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "mihuan_yuantu",
+    "title": {
+      "zh-CN": "蜜獾原图 | Honey Badger",
+      "en-US": "Honey Badger Original Image | Honey Badger",
+      "ru-RU": "Оригинальные изображения Honey Badger | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "专为跨境电商卖家打造的图片原创化解决方案。基于深度生成模型，在保留商品核心特征的前提下智能重构，有效规避平台查重与侵权风险。",
+      "en-US": "An image originality solution built exclusively for cross-border e-commerce sellers. Based on deep generative models, it performs intelligent reconstruction while retaining core product features, effectively avoiding platform duplicate checks and infringement risks.",
+      "ru-RU": "Решение для оригинализации изображений, созданное специально для продавцов кроссбордерной электронной коммерции. На основе моделей глубокой генерации выполняет интеллектуальную реконструкцию с сохранением ключевых характеристик товара, эффективно избегая проверок на дубликаты и рисков нарушения авторских прав на платформах."
+    },
+    "keywords": {
+      "zh-CN": [
+        "蜜獾原图",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Honey Badger Original Image",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Оригинальные изображения Honey Badger",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/mihuan_yuantu.html",
+      "en-US": "/en/mihuan_yuantu.html",
+      "ru-RU": "/ru/mihuan_yuantu.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "ai_fde",
+    "title": {
+      "zh-CN": "AI-FDE VibeCoding 培训 | Honey Badger",
+      "en-US": "AI-FDE VibeCoding Training | Honey Badger",
+      "ru-RU": "Обучение AI-FDE VibeCoding | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "从零基础到独立交付商用 AI 系统的实战训练营",
+      "en-US": "Practical Bootcamp from Zero Foundation to Independent Commercial AI System Delivery",
+      "ru-RU": "Практический буткемп от нулевого уровня до самостоятельной поставки коммерческих ИИ-систем"
+    },
+    "keywords": {
+      "zh-CN": [
+        "AI-FDE VibeCoding 培训",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "AI-FDE VibeCoding Training",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Обучение AI-FDE VibeCoding",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/AI-FDE.html",
+      "en-US": "/en/AI-FDE.html",
+      "ru-RU": "/ru/AI-FDE.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "social_commerce_private_domain",
+    "title": {
+      "zh-CN": "社媒跨境私域陪跑 | Honey Badger",
+      "en-US": "Social Commerce Private Domain Coaching | Honey Badger",
+      "ru-RU": "Сопровождение приватной зоны в соцсетях | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "TikTok / Facebook / Instagram 全域引流 + 私域转化全链路陪跑",
+      "en-US": "Full-Domain Traffic Acquisition + Private Domain Conversion Full-Chain Coaching for TikTok / Facebook / Instagram",
+      "ru-RU": "Полномасштабное привлечение трафика + полноцепочное сопровождение конверсии в приватной зоне в TikTok / Facebook / Instagram"
+    },
+    "keywords": {
+      "zh-CN": [
+        "社媒跨境私域陪跑",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Social Commerce Private Domain Coaching",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Сопровождение приватной зоны в соцсетях",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/TikTok.html",
+      "en-US": "/en/TikTok.html",
+      "ru-RU": "/ru/TikTok.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "static_residential_ip",
+    "title": {
+      "zh-CN": "静态住宅 IP | Honey Badger",
+      "en-US": "Static Residential IP | Honey Badger",
+      "ru-RU": "Статический домашний IP | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "真实家庭宽带出口・长期固定・低风控・独享稳定",
+      "en-US": "Real Home Broadband Exit · Long-Term Fixed · Low Risk-Control · Exclusive & Stable",
+      "ru-RU": "Реальный выход домашнего широкополосного доступа · Долгосрочная фиксация · Низкий риск-контроль · Эксклюзивность и стабильность"
+    },
+    "keywords": {
+      "zh-CN": [
+        "静态住宅 IP",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Static Residential IP",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Статический домашний IP",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/static-ip.html",
+      "en-US": "/en/static-ip.html",
+      "ru-RU": "/ru/static-ip.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "datacenter_ip",
+    "title": {
+      "zh-CN": "机房 IP（数据中心 IP） | Honey Badger",
+      "en-US": "Datacenter IP | Honey Badger",
+      "ru-RU": "Датацентровый IP (IP дата-центра) | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "高带宽・低延迟・低成本・高并发",
+      "en-US": "High Bandwidth · Low Latency · Low Cost · High Concurrency",
+      "ru-RU": "Высокая пропускная способность · Низкая задержка · Низкая стоимость · Высокая конкурентность"
+    },
+    "keywords": {
+      "zh-CN": [
+        "机房 IP（数据中心 IP）",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Datacenter IP",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Датацентровый IP (IP дата-центра)",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/idc-ip.html",
+      "en-US": "/en/idc-ip.html",
+      "ru-RU": "/ru/idc-ip.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "dynamic_ip",
+    "title": {
+      "zh-CN": "动态住宅 IP | Honey Badger",
+      "en-US": "Dynamic Residential IP | Honey Badger",
+      "ru-RU": "Динамический домашний IP | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "海量真实家庭 IP 池・自动轮换・防封禁・高匿名",
+      "en-US": "Massive Real Residential IP Pool · Automatic Rotation · Anti-Blocking · High Anonymity",
+      "ru-RU": "Массивный пул реальных домашних IP · Автоматическая ротация · Защита от блокировок · Высокая анонимность"
+    },
+    "keywords": {
+      "zh-CN": [
+        "动态住宅 IP",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Dynamic Residential IP",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Динамический домашний IP",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/dynamic-ip.html",
+      "en-US": "/en/dynamic-ip.html",
+      "ru-RU": "/ru/dynamic-ip.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "about",
+    "title": {
+      "zh-CN": "以工业级可靠性承接全球自动化产品能力 | Honey Badger",
+      "en-US": "Undertaking Global Automation Product Capabilities with Industrial-Grade Reliability | Honey Badger",
+      "ru-RU": "Принятие глобальных возможностей автоматизированных продуктов с промышленной надежностью | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "蜜獾公司是俄罗斯 ZennoLab 公司在中国的运营实体，致力于将成熟的自动化产品能力与中国市场需求相结合。",
+      "en-US": "Honey Badger is ZennoLab's operating entity in China, dedicated to combining mature automation product capabilities with Chinese market demands.",
+      "ru-RU": "Honey Badger является операционной структурой российской компании ZennoLab в Китае, посвященной объединению зрелых возможностей автоматизированных продуктов с потребностями китайского рынка."
+    },
+    "keywords": {
+      "zh-CN": [
+        "以工业级可靠性承接全球自动化产品能力",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Undertaking Global Automation Product Capabilities with Industrial-Grade Reliability",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Принятие глобальных возможностей автоматизированных продуктов с промышленной надежностью",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/about.html",
+      "en-US": "/en/about.html",
+      "ru-RU": "/ru/about.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "news",
+    "title": {
+      "zh-CN": "news",
+      "en-US": "news",
+      "ru-RU": "news"
+    },
+    "description": {
+      "zh-CN": "news",
+      "en-US": "news",
+      "ru-RU": "news"
+    },
+    "keywords": {
+      "zh-CN": [
+        "news",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "news",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "news",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/news.html",
+      "en-US": "/en/news.html",
+      "ru-RU": "/ru/news.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "page_key": "careers",
+    "title": {
+      "zh-CN": "加入蜜獾，一起做有价值的事 | Honey Badger",
+      "en-US": "Join Honey Badger, Do Something Valuable Together | Honey Badger",
+      "ru-RU": "Присоединяйтесь к Honey Badger, делайте ценные вещи вместе | Honey Badger"
+    },
+    "description": {
+      "zh-CN": "年轻高效的团队，专注将全球领先的自动化技术与 AI 能力带给中国客户。",
+      "en-US": "A young and efficient team focused on bringing world-leading automation technology and AI capabilities to Chinese customers.",
+      "ru-RU": "Молодая и эффективная команда, сосредоточенная на предоставлении передовых мировых технологий автоматизации и возможностей ИИ китайским клиентам."
+    },
+    "keywords": {
+      "zh-CN": [
+        "加入蜜獾，一起做有价值的事",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "en-US": [
+        "Join Honey Badger, Do Something Valuable Together",
+        "Honey Badger",
+        "ZennoLab"
+      ],
+      "ru-RU": [
+        "Присоединяйтесь к Honey Badger, делайте ценные вещи вместе",
+        "Honey Badger",
+        "ZennoLab"
+      ]
+    },
+    "canonical_path": {
+      "zh-CN": "/careers.html",
+      "en-US": "/en/careers.html",
+      "ru-RU": "/ru/careers.html"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]
