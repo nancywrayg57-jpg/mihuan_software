@@ -1,0 +1,586 @@
+[
+  {
+    "slug": "agriculture",
+    "name": {
+      "zh-CN": "数字化农业综合管理系统",
+      "en-US": "Digital Agriculture Integrated Management System",
+      "ru-RU": "Интегрированная система цифрового сельского хозяйства"
+    },
+    "summary": {
+      "zh-CN": "物联网 + AI 驱动的全链条智慧农业管控平台",
+      "en-US": "Full-Chain Smart Agriculture Control Platform Driven by IoT + AI",
+      "ru-RU": "Платформа полного цикла управления умным сельским хозяйством на базе IoT + ИИ"
+    },
+    "features": {
+      "zh-CN": [
+        "物联网数据采集 — 土壤温湿度、光照、CO₂、气象站等多维度传感器实时接入",
+        "AI 智能决策 — 基于作物生长模型的灌溉、施肥、病虫害预警，产量预测",
+        "生产过程管理 — 种植计划、农事记录、投入品管理全流程数字化",
+        "质量溯源体系 — 一物一码，从田间到餐桌全链路可追溯",
+        "仓储与供应链 — 库存智能管理、冷链温湿度监控、订单配送协同",
+        "可视化数据大屏 — 园区整体运营态势一屏掌握，多级下钻"
+      ],
+      "en-US": [
+        "IoT Data Collection — Real-time access to multi-dimensional sensors such as soil temperature and humidity, light, CO₂ and weather stations",
+        "AI Intelligent Decision-Making — Irrigation, fertilization, pest and disease warning based on crop growth models, yield prediction",
+        "Production Process Management — Full-process digitalization of planting plans, farming records and input management",
+        "Quality Traceability System — One item one code, full-chain traceability from field to table",
+        "Warehousing & Supply Chain — Intelligent inventory management, cold chain temperature and humidity monitoring, order and delivery coordination",
+        "Visual Data Dashboard — One-screen overview of overall park operation status, multi-level drill-down"
+      ],
+      "ru-RU": [
+        "Сбор данных Интернета вещей — Доступ в реальном времени к многомерным датчикам: температура и влажность почвы, освещение, CO₂, метеостанции",
+        "Интеллектуальные решения ИИ — Предупреждения о поливе, удобрении, вредителях и болезнях на основе моделей роста культур, прогнозирование урожайности",
+        "Управление производственным процессом — Полная цифровизация планов посевов, сельскохозяйственных записей и управления ресурсами",
+        "Система прослеживаемости качества — Один код на единицу продукции, полная прослеживаемость от поля до стола",
+        "Склад и цепочка поставок — Интеллектуальное управление запасами, мониторинг температуры и влажности холодовой цепи, координация заказов и доставки",
+        "Визуальная панель данных — Обзор общей оперативной ситуации парка на одном экране, многоуровневая детализация"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "现代农业产业园",
+        "规模化种植基地",
+        "政府智慧监管平台",
+        "生鲜品牌溯源体系",
+        "农业科研院所"
+      ],
+      "en-US": [
+        "Modern agricultural industrial parks",
+        "large-scale planting bases",
+        "government smart supervision platforms",
+        "fresh food brand traceability systems",
+        "agricultural research institutes"
+      ],
+      "ru-RU": [
+        "Современные сельскохозяйственные парки",
+        "масштабные посевные базы",
+        "правительственные платформы интеллектуального контроля",
+        "системы прослеживаемости брендов свежих продуктов",
+        "сельскохозяйственные научно-исследовательские институты"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/Agriculture.html",
+        "media": "数字化农业综合管理系统"
+      },
+      "en-US": {
+        "page": "UI/en/Agriculture.html",
+        "media": "Digital Agriculture Integrated Management System"
+      },
+      "ru-RU": {
+        "page": "UI/ru/Agriculture.html",
+        "media": "Интегрированная система цифрового сельского хозяйства"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "mihuan-yuantu",
+    "name": {
+      "zh-CN": "蜜獾原图",
+      "en-US": "Honey Badger Original Image",
+      "ru-RU": "Оригинальные изображения Honey Badger"
+    },
+    "summary": {
+      "zh-CN": "AI 驱动的跨境商品图原创化批量处理工具",
+      "en-US": "AI-Driven Cross-Border Product Image Originality Batch Processing Tool",
+      "ru-RU": "ИИ-инструмент для пакетной обработки и оригинализации кроссбордерных товарных фото"
+    },
+    "features": {
+      "zh-CN": [
+        "智能原创重构 — AI 深度生成，原创度检测自动校验通过率",
+        "批量处理引擎 — 百张级批量上传，单张秒级完成",
+        "平台规格适配 — 内置 Amazon、TikTok Shop、eBay 等平台尺寸模板",
+        "细节增强优化 — 商品轮廓锐化、文字清晰化、色彩校正",
+        "水印与合规处理 — 自动移除水印、敏感元素检测替换",
+        "API 与工作流集成 — 开放 RESTful API，对接 ERP / 上架系统"
+      ],
+      "en-US": [
+        "Intelligent Original Reconstruction — AI deep generation, originality detection automatically verifies pass rate",
+        "Batch Processing Engine — Hundreds of images batch upload, single image completed in seconds",
+        "Platform Specification Adaptation — Built-in size templates for Amazon, TikTok Shop, eBay and other platforms",
+        "Detail Enhancement & Optimization — Product contour sharpening, text clarification, color correction",
+        "Watermark & Compliance Processing — Automatic watermark removal, sensitive element detection and replacement",
+        "API & Workflow Integration — Open RESTful API, connects with ERP / listing systems"
+      ],
+      "ru-RU": [
+        "Интеллектуальная оригинальная реконструкция — Глубокая генерация ИИ, автоматическая проверка степени оригинальности и подтверждение прохождения",
+        "Движок пакетной обработки — Пакетная загрузка сотен изображений, обработка одного фото за секунды",
+        "Адаптация под спецификации платформ — Встроенные шаблоны размеров для Amazon, TikTok Shop, eBay и других платформ",
+        "Улучшение и оптимизация деталей — Заточка контуров товара, улучшение четкости текста, цветокоррекция",
+        "Обработка водяных знаков и соответствие требованиям — Автоматическое удаление водяных знаков, обнаружение и замена чувствительных элементов",
+        "Интеграция API и рабочих процессов — Открытый RESTful API, интеграция с ERP / системами размещения товаров"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "上新效率提升 10 倍",
+        "美工成本下降 70%",
+        "原创检测通过率 > 95%"
+      ],
+      "en-US": [
+        "10x faster listing efficiency",
+        "70% lower design costs",
+        ">95% originality detection pass rate"
+      ],
+      "ru-RU": [
+        "Эффективность размещения новых товаров выше в 10 раз",
+        "затраты на дизайн ниже на 70%",
+        "доля прохождения проверки оригинальности > 95%"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/mihuan_yuantu.html",
+        "media": "蜜獾原图"
+      },
+      "en-US": {
+        "page": "UI/en/mihuan_yuantu.html",
+        "media": "Honey Badger Original Image"
+      },
+      "ru-RU": {
+        "page": "UI/ru/mihuan_yuantu.html",
+        "media": "Оригинальные изображения Honey Badger"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "ai-fde",
+    "name": {
+      "zh-CN": "AI-FDE VibeCoding 培训",
+      "en-US": "AI-FDE VibeCoding Training",
+      "ru-RU": "Обучение AI-FDE VibeCoding"
+    },
+    "summary": {
+      "zh-CN": "从零基础到独立交付商用 AI 系统的实战训练营",
+      "en-US": "Practical Bootcamp from Zero Foundation to Independent Commercial AI System Delivery",
+      "ru-RU": "Практический буткемп от нулевого уровня до самостоятельной поставки коммерческих ИИ-систем"
+    },
+    "features": {
+      "zh-CN": [
+        "AI 开发思维与工具链 — Vibe Coding 方法论、Cursor/Copilot 深度使用、Prompt 工程进阶",
+        "全栈技术栈实战 — React/Vue + AI、Node.js/Python + AI、数据库 AI 辅助优化",
+        "AI 原生应用开发 — LLM API 集成、RAG 系统搭建、Agent 工作流设计、向量数据库",
+        "商用项目交付实战 — 真实企业级项目跟练、需求沟通报价、项目管理交付"
+      ],
+      "en-US": [
+        "AI Development Mindset & Toolchain — Vibe Coding methodology, deep use of Cursor/Copilot, advanced Prompt engineering",
+        "Full-Stack Tech Stack Practice — React/Vue + AI, Node.js/Python + AI, AI-assisted database optimization",
+        "AI-Native Application Development — LLM API integration, RAG system building, Agent workflow design, vector database",
+        "Commercial Project Delivery Practice — Real enterprise project follow-along, requirement communication and pricing, project management and delivery"
+      ],
+      "ru-RU": [
+        "Мышление разработки ИИ и инструментарий — Методология Vibe Coding, глубокое использование Cursor/Copilot, продвинутая Prompt-инженерия",
+        "Практика полностековых технологий — React/Vue + ИИ, Node.js/Python + ИИ, ИИ-помощь в оптимизации баз данных",
+        "Разработка ИИ-оригинальных приложений — Интеграция LLM API, построение RAG-систем, проектирование рабочих процессов Agent, векторные базы данных",
+        "Практика поставки коммерческих проектов — Совместное обучение на реальных корпоративных проектах, коммуникация по требованиям и ценообразование, управление проектами и поставка"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "项目驱动（3 个真实项目）",
+        "手把手陪练",
+        "1v1 答疑",
+        "就业导向",
+        "持续更新"
+      ],
+      "en-US": [
+        "Project-driven (3 real projects)",
+        "hands-on coaching",
+        "1v1 Q&A",
+        "career-oriented",
+        "continuous updates"
+      ],
+      "ru-RU": [
+        "Основанное на проектах (3 реальных проекта)",
+        "пошаговое сопровождение",
+        "вопросы и ответы 1 на 1",
+        "ориентация на трудоустройство",
+        "непрерывные обновления"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/AI-FDE.html",
+        "media": "AI-FDE VibeCoding 培训"
+      },
+      "en-US": {
+        "page": "UI/en/AI-FDE.html",
+        "media": "AI-FDE VibeCoding Training"
+      },
+      "ru-RU": {
+        "page": "UI/ru/AI-FDE.html",
+        "media": "Обучение AI-FDE VibeCoding"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "social-commerce-private-domain",
+    "name": {
+      "zh-CN": "社媒跨境私域陪跑",
+      "en-US": "Social Commerce Private Domain Coaching",
+      "ru-RU": "Сопровождение приватной зоны в соцсетях"
+    },
+    "summary": {
+      "zh-CN": "TikTok / Facebook / Instagram 全域引流 + 私域转化全链路陪跑",
+      "en-US": "Full-Domain Traffic Acquisition + Private Domain Conversion Full-Chain Coaching for TikTok / Facebook / Instagram",
+      "ru-RU": "Полномасштабное привлечение трафика + полноцепочное сопровождение конверсии в приватной зоне в TikTok / Facebook / Instagram"
+    },
+    "features": {
+      "zh-CN": [
+        "第 1-2 周 账号基建与定位 — 市场调研、人设定位、三平台账号搭建、工具栈配置",
+        "第 3-6 周 内容生产与流量启动 — 选题库搭建、爆款方法论、冷启动流量破万",
+        "第 7-10 周 引流矩阵与私域沉淀 — 多路径引流话术、WhatsApp/Telegram 承接、私域 SOP 设计",
+        "第 11-12 周 转化变现与复购体系 — 转化话术、促销玩法、客户生命周期管理"
+      ],
+      "en-US": [
+        "Weeks 1-2 Account Infrastructure & Positioning — Market research, persona positioning, three-platform account setup, tool stack configuration",
+        "Weeks 3-6 Content Production & Traffic Launch — Topic library building, viral content methodology, cold start traffic breakthrough",
+        "Weeks 7-10 Traffic Matrix & Private Domain Accumulation — Multi-channel traffic scripts, WhatsApp/Telegram 承接，private domain SOP design",
+        "Weeks 11-12 Conversion Monetization & Repurchase System — Conversion scripts, promotional tactics, customer lifecycle management"
+      ],
+      "ru-RU": [
+        "Недели 1-2. Инфраструктура и позиционирование аккаунтов — Исследование рынка, позиционирование персоны, настройка аккаунтов на трех платформах, конфигурация инструментального стека",
+        "Недели 3-6. Производство контента и запуск трафика — Создание библиотеки тем, методология вирусного контента, преодоление порога в 10 тысяч просмотров при холодном старте",
+        "Недели 7-10. Матрица привлечения трафика и накопление приватной зоны — Скрипты привлечения трафика по нескольким каналам, прием в WhatsApp/Telegram, проектирование SOP приватной зоны",
+        "Недели 11-12. Монетизация конверсии и система повторных покупок — Скрипты конверсии, тактики продвижения, управление жизненным циклом клиентов"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "1v1 专属导师",
+        "每日答疑",
+        "周度复盘会",
+        "素材模板库",
+        "资源对接"
+      ],
+      "en-US": [
+        "1v1 dedicated mentor",
+        "daily Q&A",
+        "weekly review meetings",
+        "material template library",
+        "resource connections"
+      ],
+      "ru-RU": [
+        "Выделенный наставник 1 на 1",
+        "ежедневные ответы на вопросы",
+        "еженедельные встречи по анализу",
+        "библиотека шаблонов материалов",
+        "подключение ресурсов"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/TikTok.html",
+        "media": "社媒跨境私域陪跑"
+      },
+      "en-US": {
+        "page": "UI/en/TikTok.html",
+        "media": "Social Commerce Private Domain Coaching"
+      },
+      "ru-RU": {
+        "page": "UI/ru/TikTok.html",
+        "media": "Сопровождение приватной зоны в соцсетях"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "static-residential-ip",
+    "name": {
+      "zh-CN": "静态住宅 IP",
+      "en-US": "Static Residential IP",
+      "ru-RU": "Статический домашний IP"
+    },
+    "summary": {
+      "zh-CN": "真实家庭宽带出口・长期固定・低风控・独享稳定",
+      "en-US": "Real Home Broadband Exit · Long-Term Fixed · Low Risk-Control · Exclusive & Stable",
+      "ru-RU": "Реальный выход домашнего широкополосного доступа · Долгосрочная фиксация · Низкий риск-контроль · Эксклюзивность и стабильность"
+    },
+    "features": {
+      "zh-CN": [
+        "真实住宅网络 — 全部来自真实家庭宽带线路，ISP 级质量",
+        "IP 长期固定 — 一次分配永久固定，账号环境一致性强",
+        "独享不共享 — 单 IP 单客户使用，杜绝关联风险",
+        "全球节点覆盖 — 200 + 国家地区，城市级精准定位",
+        "高兼容性 — HTTP/HTTPS/SOCKS5，兼容指纹浏览器与自动化工具",
+        "专业技术支持 — 7×12 小时中文支持，异常免费更换"
+      ],
+      "en-US": [
+        "Real Residential Network — All from real home broadband lines, ISP-grade quality",
+        "Long-Term Fixed IP — Permanently fixed after allocation, strong account environment consistency",
+        "Exclusive & Not Shared — Single IP for single customer only, eliminating association risks",
+        "Global Node Coverage — 200+ countries and regions, city-level precise positioning",
+        "High Compatibility — HTTP/HTTPS/SOCKS5, compatible with fingerprint browsers and automation tools",
+        "Professional Technical Support — 7×12 hours Chinese support, free replacement for anomalies"
+      ],
+      "ru-RU": [
+        "Реальная домашняя сеть — Все из реальных линий домашнего широкополосного доступа, качество уровня ISP",
+        "Долгосрочный фиксированный IP — Постоянно фиксированный после выделения, высокая согласованность среды аккаунта",
+        "Эксклюзивно, без совместного использования — Один IP только для одного клиента, исключает риски ассоциации",
+        "Глобальное покрытие узлами — Более 200 стран и регионов, точное позиционирование на уровне городов",
+        "Высокая совместимость — HTTP/HTTPS/SOCKS5, совместимо с браузерами отпечатков пальцев и инструментами автоматизации",
+        "Профессиональная техническая поддержка — Поддержка на китайском языке 7×12 часов, бесплатная замена при аномалиях"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "社媒养号",
+        "电商店铺防关联",
+        "跨境业务登录",
+        "广告账号管理",
+        "本地化验证"
+      ],
+      "en-US": [
+        "Social media account farming",
+        "e-commerce store anti-association",
+        "cross-border business login",
+        "ad account management",
+        "localization verification"
+      ],
+      "ru-RU": [
+        "Ведение аккаунтов в соцсетях",
+        "предотвращение ассоциации магазинов электронной коммерции",
+        "вход в кроссбордерные сервисы",
+        "управление рекламными аккаунтами",
+        "локализационная проверка"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/static-ip.html",
+        "media": "静态住宅 IP"
+      },
+      "en-US": {
+        "page": "UI/en/static-ip.html",
+        "media": "Static Residential IP"
+      },
+      "ru-RU": {
+        "page": "UI/ru/static-ip.html",
+        "media": "Статический домашний IP"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "datacenter-ip",
+    "name": {
+      "zh-CN": "机房 IP（数据中心 IP）",
+      "en-US": "Datacenter IP",
+      "ru-RU": "Датацентровый IP (IP дата-центра)"
+    },
+    "summary": {
+      "zh-CN": "高带宽・低延迟・低成本・高并发",
+      "en-US": "High Bandwidth · Low Latency · Low Cost · High Concurrency",
+      "ru-RU": "Высокая пропускная способность · Низкая задержка · Низкая стоимость · Высокая конкурентность"
+    },
+    "features": {
+      "zh-CN": [
+        "极速网络体验 — 骨干网直连，延迟 10-50ms，单 IP 最高 1Gbps",
+        "超高性价比 — 价格仅为住宅 IP 的 1/3 到 1/5，包月不限流量",
+        "IP 固定稳定 — 服务器级在线率，7×24 不间断",
+        "强大并发能力 — 单 IP 支持高并发，适合批量爬虫与 API 调用",
+        "全球节点丰富 — 50 + 国家地区，北美欧洲亚太密度最高",
+        "即开即用 — 下单秒级开通，API 批量管理"
+      ],
+      "en-US": [
+        "Ultra-Fast Network Experience — Backbone direct connection, 10-50ms latency, up to 1Gbps per IP",
+        "Ultra-High Cost Performance — Only 1/3 to 1/5 the price of residential IP, monthly unlimited traffic",
+        "Fixed & Stable IP — Server-grade uptime, 7×24 uninterrupted",
+        "Strong Concurrency Capability — Single IP supports high concurrency, suitable for batch crawling and API calls",
+        "Rich Global Nodes — 50+ countries and regions, highest density in North America, Europe and Asia-Pacific",
+        "Ready to Use — Second-level activation after ordering, API batch management"
+      ],
+      "ru-RU": [
+        "Сверхбыстрый сетевой опыт — Прямое подключение к магистральной сети, задержка 10-50 мс, до 1 Гбит/с на IP",
+        "Сверхвысокая рентабельность — Стоимость всего от 1/3 до 1/5 от домашнего IP, ежемесячная оплата без ограничения трафика",
+        "Фиксированный и стабильный IP — Доступность на уровне серверов, непрерывная работа 7×24",
+        "Высокая конкурентная способность — Один IP поддерживает высокую конкурентность, подходит для пакетного парсинга и вызовов API",
+        "Богатые глобальные узлы — Более 50 стран и регионов, наибольшая плотность в Северной Америке, Европе и Азиатско-Тихоокеанском регионе",
+        "Готовность к использованию — Активация за секунды после заказа, пакетное управление через API"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "批量数据采集",
+        "服务器业务出口",
+        "轻量多账号运营",
+        "测试开发",
+        "内容加速"
+      ],
+      "en-US": [
+        "Batch data collection",
+        "server business exit",
+        "lightweight multi-account operation",
+        "testing and development",
+        "content acceleration"
+      ],
+      "ru-RU": [
+        "Пакетный сбор данных",
+        "выход для серверных бизнес-задач",
+        "легковесное управление несколькими аккаунтами",
+        "тестирование и разработка",
+        "ускорение контента"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/idc-ip.html",
+        "media": "机房 IP（数据中心 IP）"
+      },
+      "en-US": {
+        "page": "UI/en/idc-ip.html",
+        "media": "Datacenter IP"
+      },
+      "ru-RU": {
+        "page": "UI/ru/idc-ip.html",
+        "media": "Датацентровый IP (IP дата-центра)"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "dynamic-ip",
+    "name": {
+      "zh-CN": "动态住宅 IP",
+      "en-US": "Dynamic Residential IP",
+      "ru-RU": "Динамический домашний IP"
+    },
+    "summary": {
+      "zh-CN": "海量真实家庭 IP 池・自动轮换・防封禁・高匿名",
+      "en-US": "Massive Real Residential IP Pool · Automatic Rotation · Anti-Blocking · High Anonymity",
+      "ru-RU": "Массивный пул реальных домашних IP · Автоматическая ротация · Защита от блокировок · Высокая анонимность"
+    },
+    "features": {
+      "zh-CN": [
+        "千万级 IP 池 — 190 + 国家，千万级住宅 IP，持续更新",
+        "智能轮换机制 — 每次请求自动换 IP，支持按时间轮换与会话保持",
+        "极高匿名度 — 真实住宅指纹，封禁率 < 1%",
+        "灵活计费 — 按实际流量付费，余额永不清零",
+        "高性能接入 — 全球多入口节点就近接入，高并发无上限",
+        "API 深度集成 — RESTful API + 多语言 SDK"
+      ],
+      "en-US": [
+        "Tens of Millions IP Pool — 190+ countries, tens of millions residential IPs, continuously updated",
+        "Intelligent Rotation Mechanism — Auto IP change per request, supports time-based rotation and session persistence",
+        "Extremely High Anonymity — Real residential fingerprint, blocking rate <1%",
+        "Flexible Billing — Pay by actual traffic used, balance never expires",
+        "High-Performance Access — Global multi-entry nodes for nearest access, unlimited high concurrency",
+        "Deep API Integration — RESTful API + multi-language SDK"
+      ],
+      "ru-RU": [
+        "Пул из десятков миллионов IP — Более 190 стран, десятки миллионов домашних IP, непрерывное обновление",
+        "Интеллектуальный механизм ротации — Автоматическая смена IP при каждом запросе, поддерживает ротацию по времени и сохранение сессии",
+        "Чрезвычайно высокая анонимность — Реальный домашний отпечаток, доля блокировок < 1%",
+        "Гибкая тарификация — Оплата по фактически использованному трафику, баланс никогда не истекает",
+        "Высокопроизводительный доступ — Глобальные узлы с несколькими входами для ближайшего подключения, неограниченная высокая конкурентность",
+        "Глубокая интеграция API — RESTful API + SDK для нескольких языков"
+      ]
+    },
+    "scenarios": {
+      "zh-CN": [
+        "大规模数据采集",
+        "广告验证",
+        "市场调研",
+        "多账号高频任务",
+        "SEO 监测"
+      ],
+      "en-US": [
+        "Large-scale data collection",
+        "ad verification",
+        "market research",
+        "multi-account high-frequency tasks",
+        "SEO monitoring"
+      ],
+      "ru-RU": [
+        "Крупномасштабный сбор данных",
+        "проверка рекламы",
+        "исследование рынка",
+        "многопользовательские высокочастотные задачи",
+        "SEO-мониторинг"
+      ]
+    },
+    "assets": {
+      "zh-CN": {
+        "page": "UI/dynamic-ip.html",
+        "media": "动态住宅 IP"
+      },
+      "en-US": {
+        "page": "UI/en/dynamic-ip.html",
+        "media": "Dynamic Residential IP"
+      },
+      "ru-RU": {
+        "page": "UI/ru/dynamic-ip.html",
+        "media": "Динамический домашний IP"
+      }
+    },
+    "cta": {
+      "zh-CN": "了解详情",
+      "en-US": "Learn more",
+      "ru-RU": "Подробнее"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]

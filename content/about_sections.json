@@ -1,0 +1,117 @@
+[
+  {
+    "section_key": "hero",
+    "title": {
+      "zh-CN": "以工业级可靠性承接全球自动化产品能力",
+      "en-US": "Undertaking Global Automation Product Capabilities with Industrial-Grade Reliability",
+      "ru-RU": "Принятие глобальных возможностей автоматизированных продуктов с промышленной надежностью"
+    },
+    "content": {
+      "zh-CN": "蜜獾公司是俄罗斯 ZennoLab 公司在中国的运营实体，致力于将成熟的自动化产品能力与中国市场需求相结合。",
+      "en-US": "Honey Badger is ZennoLab's operating entity in China, dedicated to combining mature automation product capabilities with Chinese market demands.",
+      "ru-RU": "Honey Badger является операционной структурой российской компании ZennoLab в Китае, посвященной объединению зрелых возможностей автоматизированных продуктов с потребностями китайского рынка."
+    },
+    "media": {
+      "zh-CN": "以工业级可靠性承接全球自动化产品能力",
+      "en-US": "Undertaking Global Automation Product Capabilities with Industrial-Grade Reliability",
+      "ru-RU": "Принятие глобальных возможностей автоматизированных продуктов с промышленной надежностью"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "brand_positioning",
+    "title": {
+      "zh-CN": "可靠（承接全球验证的成熟能力）、透明（清晰说明品牌关系与服务边界）、本地响应（中文团队贴近客户节奏）",
+      "en-US": "Reliable (undertaking globally verified mature capabilities), Transparent (clearly stating brand relationship and service boundaries), Local Response (Chinese team close to customer rhythm)",
+      "ru-RU": "Надежность (принятие зрелых возможностей, проверенных во всем мире), прозрачность (четкое изложение бренд-отношений и границ услуг), локальный отклик (китайская команда, близкая к ритму клиентов)"
+    },
+    "content": {
+      "zh-CN": "可靠（承接全球验证的成熟能力）、透明（清晰说明品牌关系与服务边界）、本地响应（中文团队贴近客户节奏）",
+      "en-US": "Reliable (undertaking globally verified mature capabilities), Transparent (clearly stating brand relationship and service boundaries), Local Response (Chinese team close to customer rhythm)",
+      "ru-RU": "Надежность (принятие зрелых возможностей, проверенных во всем мире), прозрачность (четкое изложение бренд-отношений и границ услуг), локальный отклик (китайская команда, близкая к ритму клиентов)"
+    },
+    "media": {
+      "zh-CN": "可靠（承接全球验证的成熟能力）、透明（清晰说明品牌关系与服务边界）、本地响应（中文团队贴近客户节奏）",
+      "en-US": "Reliable (undertaking globally verified mature capabilities), Transparent (clearly stating brand relationship and service boundaries), Local Response (Chinese team close to customer rhythm)",
+      "ru-RU": "Надежность (принятие зрелых возможностей, проверенных во всем мире), прозрачность (четкое изложение бренд-отношений и границ услуг), локальный отклик (китайская команда, близкая к ритму клиентов)"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "company_background",
+    "title": {
+      "zh-CN": "ZennoLab 是俄罗斯知名自动化软件开发公司，旗下产品覆盖浏览器自动化、验证码识别、反检测浏览器等领域。蜜獾作为中国运营实体，负责本地化推广、技术支持与服务交付。",
+      "en-US": "ZennoLab is a well-known Russian automation software company whose products cover browser automation, CAPTCHA recognition, anti-detect browsers and other fields. As China's operating entity, Honey Badger is responsible for localized promotion, technical support and service delivery.",
+      "ru-RU": "ZennoLab — известная российская компания-разработчик программного обеспечения для автоматизации, чьи продукты охватывают автоматизацию браузера, распознавание CAPTCHA, антидетект-браузеры и другие области. Как операционная структура в Китае, Honey Badger отвечает за локализованное продвижение, техническую поддержку и поставку услуг."
+    },
+    "content": {
+      "zh-CN": "ZennoLab 是俄罗斯知名自动化软件开发公司，旗下产品覆盖浏览器自动化、验证码识别、反检测浏览器等领域。蜜獾作为中国运营实体，负责本地化推广、技术支持与服务交付。",
+      "en-US": "ZennoLab is a well-known Russian automation software company whose products cover browser automation, CAPTCHA recognition, anti-detect browsers and other fields. As China's operating entity, Honey Badger is responsible for localized promotion, technical support and service delivery.",
+      "ru-RU": "ZennoLab — известная российская компания-разработчик программного обеспечения для автоматизации, чьи продукты охватывают автоматизацию браузера, распознавание CAPTCHA, антидетект-браузеры и другие области. Как операционная структура в Китае, Honey Badger отвечает за локализованное продвижение, техническую поддержку и поставку услуг."
+    },
+    "media": {
+      "zh-CN": "ZennoLab 是俄罗斯知名自动化软件开发公司，旗下产品覆盖浏览器自动化、验证码识别、反检测浏览器等领域。蜜獾作为中国运营实体，负责本地化推广、技术支持与服务交付。",
+      "en-US": "ZennoLab is a well-known Russian automation software company whose products cover browser automation, CAPTCHA recognition, anti-detect browsers and other fields. As China's operating entity, Honey Badger is responsible for localized promotion, technical support and service delivery.",
+      "ru-RU": "ZennoLab — известная российская компания-разработчик программного обеспечения для автоматизации, чьи продукты охватывают автоматизацию браузера, распознавание CAPTCHA, антидетект-браузеры и другие области. Как операционная структура в Китае, Honey Badger отвечает за локализованное продвижение, техническую поддержку и поставку услуг."
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "entity_statement",
+    "title": {
+      "zh-CN": "以 \"运营实体\" 作为官方表述，准确反映当前合作关系，不做独家、总代理等过度承诺。",
+      "en-US": "\"Operating entity\" is used as the official expression, accurately reflecting the current cooperative relationship, without over-commitments such as exclusive or general agency.",
+      "ru-RU": "«Операционная структура» используется как официальное выражение, точно отражающее текущие партнерские отношения, без чрезмерных обязательств, таких как эксклюзивное или генеральное представительство."
+    },
+    "content": {
+      "zh-CN": "以 \"运营实体\" 作为官方表述，准确反映当前合作关系，不做独家、总代理等过度承诺。",
+      "en-US": "\"Operating entity\" is used as the official expression, accurately reflecting the current cooperative relationship, without over-commitments such as exclusive or general agency.",
+      "ru-RU": "«Операционная структура» используется как официальное выражение, точно отражающее текущие партнерские отношения, без чрезмерных обязательств, таких как эксклюзивное или генеральное представительство."
+    },
+    "media": {
+      "zh-CN": "以 \"运营实体\" 作为官方表述，准确反映当前合作关系，不做独家、总代理等过度承诺。",
+      "en-US": "\"Operating entity\" is used as the official expression, accurately reflecting the current cooperative relationship, without over-commitments such as exclusive or general agency.",
+      "ru-RU": "«Операционная структура» используется как официальное выражение, точно отражающее текущие партнерские отношения, без чрезмерных обязательств, таких как эксклюзивное или генеральное представительство."
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "values",
+    "title": {
+      "zh-CN": "客户成功优先、技术专业为本、长期主义、合规经营",
+      "en-US": "Customer success first, technical professionalism as foundation, long-termism, compliant operation",
+      "ru-RU": "Успех клиента в первую очередь, технический профессионализм как основа, долгосрочность, законная деятельность"
+    },
+    "content": {
+      "zh-CN": "客户成功优先、技术专业为本、长期主义、合规经营",
+      "en-US": "Customer success first, technical professionalism as foundation, long-termism, compliant operation",
+      "ru-RU": "Успех клиента в первую очередь, технический профессионализм как основа, долгосрочность, законная деятельность"
+    },
+    "media": {
+      "zh-CN": "客户成功优先、技术专业为本、长期主义、合规经营",
+      "en-US": "Customer success first, technical professionalism as foundation, long-termism, compliant operation",
+      "ru-RU": "Успех клиента в первую очередь, технический профессионализм как основа, долгосрочность, законная деятельность"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]

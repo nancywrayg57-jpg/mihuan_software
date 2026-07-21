@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "honey-badger-software-officially-becomes-zennolab-china-operating-entity",
+    "category": {
+      "zh-CN": "公司动态",
+      "en-US": "Company News",
+      "ru-RU": "Новости компании"
+    },
+    "title": {
+      "zh-CN": "蜜獾软件正式成为 ZennoLab 中国运营实体",
+      "en-US": "Honey Badger Software Officially Becomes ZennoLab China Operating Entity",
+      "ru-RU": "Honey Badger Software официально становится операционной структурой ZennoLab в Китае"
+    },
+    "summary": {
+      "zh-CN": "蜜獾软件正式成为 ZennoLab 中国运营实体",
+      "en-US": "Honey Badger Software Officially Becomes ZennoLab China Operating Entity",
+      "ru-RU": "Honey Badger Software официально становится операционной структурой ZennoLab в Китае"
+    },
+    "publish_date": "2026-06-15",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "蜜獾软件正式成为 ZennoLab 中国运营实体"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "Honey Badger Software Officially Becomes ZennoLab China Operating Entity"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Honey Badger Software официально становится операционной структурой ZennoLab в Китае"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "honey-badger-original-image-v2-0-launched-new-batch-scene-image-generation-feature",
+    "category": {
+      "zh-CN": "产品更新",
+      "en-US": "Product Update",
+      "ru-RU": "Обновления продуктов"
+    },
+    "title": {
+      "zh-CN": "蜜獾原图 V2.0 上线：新增批量场景图生成功能",
+      "en-US": "Honey Badger Original Image V2.0 Launched: New Batch Scene Image Generation Feature",
+      "ru-RU": "Запущена версия Honey Badger Original Image V2.0: добавлена функция пакетной генерации сценарных изображений"
+    },
+    "summary": {
+      "zh-CN": "蜜獾原图 V2.0 上线：新增批量场景图生成功能",
+      "en-US": "Honey Badger Original Image V2.0 Launched: New Batch Scene Image Generation Feature",
+      "ru-RU": "Запущена версия Honey Badger Original Image V2.0: добавлена функция пакетной генерации сценарных изображений"
+    },
+    "publish_date": "2026-06-01",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "蜜獾原图 V2.0 上线：新增批量场景图生成功能"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "Honey Badger Original Image V2.0 Launched: New Batch Scene Image Generation Feature"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Запущена версия Honey Badger Original Image V2.0: добавлена функция пакетной генерации сценарных изображений"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "2026-cross-border-e-commerce-ai-tool-application-trend-report-released",
+    "category": {
+      "zh-CN": "行业资讯",
+      "en-US": "Industry News",
+      "ru-RU": "Отраслевые новости"
+    },
+    "title": {
+      "zh-CN": "2026 跨境电商 AI 工具应用趋势报告发布",
+      "en-US": "2026 Cross-Border E-Commerce AI Tool Application Trend Report Released",
+      "ru-RU": "Опубликован отчет о тенденциях применения ИИ-инструментов в кроссбордерной электронной коммерции 2026"
+    },
+    "summary": {
+      "zh-CN": "2026 跨境电商 AI 工具应用趋势报告发布",
+      "en-US": "2026 Cross-Border E-Commerce AI Tool Application Trend Report Released",
+      "ru-RU": "Опубликован отчет о тенденциях применения ИИ-инструментов в кроссбордерной электронной коммерции 2026"
+    },
+    "publish_date": "2026-05-20",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "2026 跨境电商 AI 工具应用趋势报告发布"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "2026 Cross-Border E-Commerce AI Tool Application Trend Report Released"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Опубликован отчет о тенденциях применения ИИ-инструментов в кроссбордерной электронной коммерции 2026"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "how-to-choose-between-residential-ip-and-datacenter-ip-complete-guide-to-proxy-selection",
+    "category": {
+      "zh-CN": "技术分享",
+      "en-US": "Tech Sharing",
+      "ru-RU": "Технические материалы"
+    },
+    "title": {
+      "zh-CN": "住宅 IP 与机房 IP 怎么选？代理选型完全指南",
+      "en-US": "How to Choose Between Residential IP and Datacenter IP? Complete Guide to Proxy Selection",
+      "ru-RU": "Как выбрать между домашним IP и датацентровым IP? Полное руководство по выбору прокси"
+    },
+    "summary": {
+      "zh-CN": "住宅 IP 与机房 IP 怎么选？代理选型完全指南",
+      "en-US": "How to Choose Between Residential IP and Datacenter IP? Complete Guide to Proxy Selection",
+      "ru-RU": "Как выбрать между домашним IP и датацентровым IP? Полное руководство по выбору прокси"
+    },
+    "publish_date": "2026-05-08",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "住宅 IP 与机房 IP 怎么选？代理选型完全指南"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "How to Choose Between Residential IP and Datacenter IP? Complete Guide to Proxy Selection"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Как выбрать между домашним IP и датацентровым IP? Полное руководство по выбору прокси"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "first-ai-fde-vibecoding-training-successfully-concluded",
+    "category": {
+      "zh-CN": "公司动态",
+      "en-US": "Company News",
+      "ru-RU": "Новости компании"
+    },
+    "title": {
+      "zh-CN": "AI-FDE 首期 VibeCoding 培训圆满结业",
+      "en-US": "First AI-FDE VibeCoding Training Successfully Concluded",
+      "ru-RU": "Первое обучение AI-FDE VibeCoding успешно завершено"
+    },
+    "summary": {
+      "zh-CN": "AI-FDE 首期 VibeCoding 培训圆满结业",
+      "en-US": "First AI-FDE VibeCoding Training Successfully Concluded",
+      "ru-RU": "Первое обучение AI-FDE VibeCoding успешно завершено"
+    },
+    "publish_date": "2026-04-25",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "AI-FDE 首期 VibeCoding 培训圆满结业"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "First AI-FDE VibeCoding Training Successfully Concluded"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Первое обучение AI-FDE VibeCoding успешно завершено"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "slug": "static-residential-ip-adds-five-southeast-asian-country-nodes",
+    "category": {
+      "zh-CN": "产品更新",
+      "en-US": "Product Update",
+      "ru-RU": "Обновления продуктов"
+    },
+    "title": {
+      "zh-CN": "静态住宅 IP 新增东南亚五国节点",
+      "en-US": "Static Residential IP Adds Five Southeast Asian Country Nodes",
+      "ru-RU": "Статический домашний IP добавил узлы в пяти странах Юго-Восточной Азии"
+    },
+    "summary": {
+      "zh-CN": "静态住宅 IP 新增东南亚五国节点",
+      "en-US": "Static Residential IP Adds Five Southeast Asian Country Nodes",
+      "ru-RU": "Статический домашний IP добавил узлы в пяти странах Юго-Восточной Азии"
+    },
+    "publish_date": "2026-04-10",
+    "cover": {
+      "zh-CN": "新闻资讯示例条目",
+      "en-US": "sample news entry",
+      "ru-RU": "пример новости"
+    },
+    "body": {
+      "zh-CN": [
+        "示例资讯条目",
+        "静态住宅 IP 新增东南亚五国节点"
+      ],
+      "en-US": [
+        "Sample news entry",
+        "Static Residential IP Adds Five Southeast Asian Country Nodes"
+      ],
+      "ru-RU": [
+        "Пример новостной записи",
+        "Статический домашний IP добавил узлы в пяти странах Юго-Восточной Азии"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]

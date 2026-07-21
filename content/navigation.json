@@ -1,0 +1,97 @@
+[
+  {
+    "key": "home",
+    "label": {
+      "zh-CN": "首页",
+      "en-US": "Home",
+      "ru-RU": "Главная"
+    },
+    "path": {
+      "zh-CN": "/index.html",
+      "en-US": "/en/index.html",
+      "ru-RU": "/ru/index.html"
+    },
+    "order": 1,
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "key": "products",
+    "label": {
+      "zh-CN": "产品",
+      "en-US": "Products",
+      "ru-RU": "Продукты"
+    },
+    "path": {
+      "zh-CN": "/products.html",
+      "en-US": "/en/products.html",
+      "ru-RU": "/ru/products.html"
+    },
+    "order": 2,
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "key": "news",
+    "label": {
+      "zh-CN": "新闻资讯",
+      "en-US": "News",
+      "ru-RU": "Новости"
+    },
+    "path": {
+      "zh-CN": "/news.html",
+      "en-US": "/en/news.html",
+      "ru-RU": "/ru/news.html"
+    },
+    "order": 3,
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "key": "careers",
+    "label": {
+      "zh-CN": "人才招聘",
+      "en-US": "Careers",
+      "ru-RU": "Карьера"
+    },
+    "path": {
+      "zh-CN": "/careers.html",
+      "en-US": "/en/careers.html",
+      "ru-RU": "/ru/careers.html"
+    },
+    "order": 4,
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "key": "about",
+    "label": {
+      "zh-CN": "关于我们",
+      "en-US": "About",
+      "ru-RU": "О нас"
+    },
+    "path": {
+      "zh-CN": "/about.html",
+      "en-US": "/en/about.html",
+      "ru-RU": "/ru/about.html"
+    },
+    "order": 5,
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]

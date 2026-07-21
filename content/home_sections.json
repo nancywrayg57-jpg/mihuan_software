@@ -1,0 +1,212 @@
+[
+  {
+    "section_key": "hero",
+    "headline": {
+      "zh-CN": "蜜獾软件",
+      "en-US": "Honey Badger Software",
+      "ru-RU": "Honey Badger Software"
+    },
+    "subheadline": {
+      "zh-CN": "ZennoLab 中国官方运营实体",
+      "en-US": "ZennoLab Official Operating Entity in China",
+      "ru-RU": "Официальная операционная структура ZennoLab в Китае"
+    },
+    "body": {
+      "zh-CN": "蜜獾面向中国市场承接 ZennoLab 产品能力、本地化技术支持、企业咨询与服务交付。自成立以来，我们始终专注于浏览器自动化、验证码识别、反检测浏览器、代理质量管理及移动端自动化等领域，帮助客户在复杂的网络环境中构建高效、可靠的工作流。",
+      "en-US": "Honey Badger undertakes ZennoLab product capabilities, localized technical support, enterprise consulting and service delivery for the Chinese market. Since our establishment, we have always focused on browser automation, CAPTCHA recognition, anti-detect browsers, proxy quality management and mobile automation, helping clients build efficient and reliable workflows in complex network environments.",
+      "ru-RU": "Honey Badger принимает возможности продуктов ZennoLab, локальную техническую поддержку, корпоративные консультации и сервисную поставку для китайского рынка. С момента основания мы всегда фокусировались на автоматизации браузера, распознавании CAPTCHA, антидетект-браузерах, управлении качеством прокси и мобильной автоматизации, помогая клиентам создавать эффективные и надежные рабочие процессы в сложных сетевых средах."
+    },
+    "media": {
+      "zh-CN": "首页内容模块",
+      "en-US": "home content module",
+      "ru-RU": "модуль главной страницы"
+    },
+    "cta": {
+      "zh-CN": [
+        "了解产品矩阵",
+        "联系服务团队"
+      ],
+      "en-US": [
+        "Explore Product Matrix",
+        "Contact Service Team"
+      ],
+      "ru-RU": [
+        "Изучить матрицу продуктов",
+        "Связаться с сервисной командой"
+      ]
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "product_matrix",
+    "headline": {
+      "zh-CN": "产品矩阵（7 项）",
+      "en-US": "Product Matrix (7 Items)",
+      "ru-RU": "Матрица продуктов (7 позиций)"
+    },
+    "subheadline": {
+      "zh-CN": "产品矩阵（7 项）",
+      "en-US": "Product Matrix (7 Items)",
+      "ru-RU": "Матрица продуктов (7 позиций)"
+    },
+    "body": {
+      "zh-CN": [
+        "数字化农业综合管理系统 — 全链条智慧农业管控平台，物联网 + AI 实现生产、监管、溯源数字化管理",
+        "蜜獾原图 — 跨境 AI 图片原创工具，批量处理商品图，规避查重，适配全海外电商平台",
+        "AI-FDE VibeCoding 培训 — 前沿 AI 自然语言开发实战教学，手把手落地商用 AI 系统项目",
+        "社媒跨境私域陪跑 — TikTok/FB/INS 全域运营陪跑，从引流到私域转化全流程实操指导",
+        "静态住宅 IP — 真实家庭宽带、长期固定 IP、风控识别低、独享稳定",
+        "机房 IP — 带宽高、延迟低、成本低、IP 固定、并发强",
+        "动态 IP — 海量家庭 IP 池，支持自动轮换与防封禁"
+      ],
+      "en-US": [
+        "Digital Agriculture Integrated Management System — Full-chain smart agriculture control platform, IoT + AI for digital production, supervision and traceability management",
+        "Honey Badger Original Image — Cross-border AI image originality tool, batch processing of product images, duplicate-check avoidance, compatible with all overseas e-commerce platforms",
+        "AI-FDE VibeCoding Training — Cutting-edge AI natural language development practical training, hands-on delivery of commercial AI system projects",
+        "Social Commerce Private Domain Coaching — TikTok/FB/INS full-domain operation coaching, full-process practical guidance from traffic acquisition to private domain conversion",
+        "Static Residential IP — Real home broadband, long-term fixed IP, low risk-control recognition, exclusive and stable",
+        "Datacenter IP — High bandwidth, low latency, low cost, fixed IP, strong concurrency",
+        "Dynamic IP — Massive residential IP pool, supports automatic rotation and anti-blocking"
+      ],
+      "ru-RU": [
+        "Интегрированная система цифрового сельского хозяйства — Платформа полного цикла для умного сельского хозяйства, IoT + ИИ для цифрового управления производством, контролем и прослеживаемостью",
+        "Оригинальные изображения Honey Badger — Кроссбордерный ИИ-инструмент для оригинальности изображений, пакетная обработка товарных фото, избежание проверок на дубликаты, адаптация ко всем зарубежным e-commerce платформам",
+        "Обучение AI-FDE VibeCoding — Практическое обучение разработке на естественном языке с помощью передового ИИ, пошаговая реализация коммерческих проектов на базе ИИ-систем",
+        "Сопровождение приватной зоны в соцсетях — Полномасштабное сопровождение операций в TikTok/FB/INS, практическое руководство по всему процессу от привлечения трафика до конверсии в приватной зоне",
+        "Статический домашний IP — Реальный домашний широкополосный доступ, долгосрочный фиксированный IP, низкое распознавание системами риск-контроля, эксклюзивный и стабильный",
+        "Датацентровый IP — Высокая пропускная способность, низкая задержка, низкая стоимость, фиксированный IP, высокая конкурентность",
+        "Динамический IP — Массивный пул домашних IP, поддерживает автоматическую ротацию и защиту от блокировок"
+      ]
+    },
+    "media": {
+      "zh-CN": "首页内容模块",
+      "en-US": "home content module",
+      "ru-RU": "модуль главной страницы"
+    },
+    "cta": {
+      "zh-CN": "了解产品矩阵",
+      "en-US": "Explore Product Matrix",
+      "ru-RU": "Изучить матрицу продуктов"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "brand_relationship",
+    "headline": {
+      "zh-CN": "品牌关系说明",
+      "en-US": "Brand Relationship Notes",
+      "ru-RU": "Пояснения к бренд-отношениям"
+    },
+    "subheadline": {
+      "zh-CN": "品牌关系说明",
+      "en-US": "Brand Relationship Notes",
+      "ru-RU": "Пояснения к бренд-отношениям"
+    },
+    "body": {
+      "zh-CN": [
+        "产品承接：围绕智慧农业、跨境电商、AI 开发培训和海外社媒私域增长建立产品说明和咨询入口",
+        "本地支持：为中国企业、开发者和合作方提供本地语言、交付流程和问题定位支持",
+        "合规上线：备案、客服账号、企业邮箱和版权信息均保留配置位置，待管理员提供真实值后上线"
+      ],
+      "en-US": [
+        "Product Localization: Establish product descriptions and inquiry channels around smart agriculture, cross-border e-commerce, AI development training and overseas social private domain growth",
+        "Local Support: Provide local language, delivery workflow and troubleshooting support for Chinese enterprises, developers and partners",
+        "Compliant Launch: ICP filing, customer service accounts, corporate email and copyright information all retain configuration positions, to be updated after administrators provide real values"
+      ],
+      "ru-RU": [
+        "Локализация продуктов: Создание описаний продуктов и каналов консультаций вокруг умного сельского хозяйства, кроссбордерной электронной коммерции, обучения разработке ИИ и роста приватной зоны в зарубежных соцсетях",
+        "Локальная поддержка: Предоставление поддержки на местном языке, процессов доставки и диагностики проблем для китайских предприятий, разработчиков и партнеров",
+        "Запуск с соблюдением требований: Регистрация ICP, аккаунты поддержки, корпоративная почта и информация об авторских правах сохраняют позиции для конфигурации, будут обновлены после предоставления реальных значений администраторами"
+      ]
+    },
+    "media": {
+      "zh-CN": "首页内容模块",
+      "en-US": "home content module",
+      "ru-RU": "модуль главной страницы"
+    },
+    "cta": {
+      "zh-CN": "了解产品矩阵",
+      "en-US": "Explore Product Matrix",
+      "ru-RU": "Изучить матрицу продуктов"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "news_preview",
+    "headline": {
+      "zh-CN": "新闻资讯",
+      "en-US": "News",
+      "ru-RU": "Новости"
+    },
+    "subheadline": {
+      "zh-CN": "公司动态、产品更新、行业资讯与技术分享",
+      "en-US": "Company news, product updates, industry news and technical sharing",
+      "ru-RU": "Новости компании, обновления продуктов, отраслевые и технические материалы"
+    },
+    "body": {
+      "zh-CN": "首页预览新闻资讯入口，完整条目见 news_articles 内容矩阵。",
+      "en-US": "The home page previews the news entrance; full items are maintained in news_articles.",
+      "ru-RU": "Главная содержит вход в новости; полные записи находятся в news_articles."
+    },
+    "media": {
+      "zh-CN": "新闻预览模块",
+      "en-US": "news preview module",
+      "ru-RU": "модуль предпросмотра новостей"
+    },
+    "cta": {
+      "zh-CN": "查看新闻资讯",
+      "en-US": "View News",
+      "ru-RU": "Смотреть новости"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "section_key": "careers_preview",
+    "headline": {
+      "zh-CN": "人才招聘",
+      "en-US": "Careers",
+      "ru-RU": "Карьера"
+    },
+    "subheadline": {
+      "zh-CN": "加入蜜獾，一起做有价值的事",
+      "en-US": "Join Honey Badger, Do Something Valuable Together",
+      "ru-RU": "Присоединяйтесь к Honey Badger, делайте ценные вещи вместе"
+    },
+    "body": {
+      "zh-CN": "首页预览人才招聘入口，岗位机会、福利待遇和招聘流程见 job_postings 内容矩阵。",
+      "en-US": "The home page previews careers; roles, benefits and process are maintained in job_postings.",
+      "ru-RU": "Главная содержит вход в карьеру; вакансии и процесс находятся в job_postings."
+    },
+    "media": {
+      "zh-CN": "招聘预览模块",
+      "en-US": "careers preview module",
+      "ru-RU": "модуль предпросмотра карьеры"
+    },
+    "cta": {
+      "zh-CN": "查看招聘",
+      "en-US": "View Careers",
+      "ru-RU": "Смотреть вакансии"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]

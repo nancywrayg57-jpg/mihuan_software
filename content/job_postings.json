@@ -1,0 +1,222 @@
+[
+  {
+    "job_id": "cross-border-operations-specialist",
+    "title": {
+      "zh-CN": "跨境运营专员",
+      "en-US": "Cross-Border Operations Specialist",
+      "ru-RU": "Специалист по кроссбордерным операциям"
+    },
+    "location": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "job_type": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "summary": {
+      "zh-CN": "TikTok/FB/INS 内容运营与私域转化",
+      "en-US": "TikTok/FB/INS content operation and private domain conversion",
+      "ru-RU": "Операции с контентом в TikTok/FB/INS и конверсия в приватной зоне"
+    },
+    "responsibilities": {
+      "zh-CN": [
+        "TikTok/FB/INS 内容运营与私域转化"
+      ],
+      "en-US": [
+        "TikTok/FB/INS content operation and private domain conversion"
+      ],
+      "ru-RU": [
+        "Операции с контентом в TikTok/FB/INS и конверсия в приватной зоне"
+      ]
+    },
+    "requirements": {
+      "zh-CN": [
+        "以正式岗位说明为准"
+      ],
+      "en-US": [
+        "Subject to formal role description"
+      ],
+      "ru-RU": [
+        "Согласно официальному описанию роли"
+      ]
+    },
+    "apply_method": {
+      "zh-CN": "简历投递 → 初筛沟通 → 业务面试 → 终面 / Offer",
+      "en-US": "Resume Submission → Initial Screening → Business Interview → Final Interview / Offer",
+      "ru-RU": "Отправка резюме → Первичный отбор → Собеседование по профилю → Финальное собеседование / Оффер"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "job_id": "frontend-developer",
+    "title": {
+      "zh-CN": "前端开发工程师",
+      "en-US": "Frontend Developer",
+      "ru-RU": "Frontend-разработчик"
+    },
+    "location": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "job_type": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "summary": {
+      "zh-CN": "官网与产品后台开发，探索 AI 辅助开发",
+      "en-US": "Official website and product backend development, exploring AI-assisted development",
+      "ru-RU": "Разработка официального сайта и бэкенда продукта, исследование ИИ-помощи в разработке"
+    },
+    "responsibilities": {
+      "zh-CN": [
+        "官网与产品后台开发，探索 AI 辅助开发"
+      ],
+      "en-US": [
+        "Official website and product backend development, exploring AI-assisted development"
+      ],
+      "ru-RU": [
+        "Разработка официального сайта и бэкенда продукта, исследование ИИ-помощи в разработке"
+      ]
+    },
+    "requirements": {
+      "zh-CN": [
+        "以正式岗位说明为准"
+      ],
+      "en-US": [
+        "Subject to formal role description"
+      ],
+      "ru-RU": [
+        "Согласно официальному описанию роли"
+      ]
+    },
+    "apply_method": {
+      "zh-CN": "简历投递 → 初筛沟通 → 业务面试 → 终面 / Offer",
+      "en-US": "Resume Submission → Initial Screening → Business Interview → Final Interview / Offer",
+      "ru-RU": "Отправка резюме → Первичный отбор → Собеседование по профилю → Финальное собеседование / Оффер"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "job_id": "customer-success-manager",
+    "title": {
+      "zh-CN": "客户成功经理",
+      "en-US": "Customer Success Manager",
+      "ru-RU": "Менеджер по успеху клиентов"
+    },
+    "location": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "job_type": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "summary": {
+      "zh-CN": "企业客户对接与服务，增购与生命周期管理",
+      "en-US": "Enterprise customer liaison and service, upsell and lifecycle management",
+      "ru-RU": "Взаимодействие с корпоративными клиентами и поддержка, дополнительные продажи и управление жизненным циклом"
+    },
+    "responsibilities": {
+      "zh-CN": [
+        "企业客户对接与服务，增购与生命周期管理"
+      ],
+      "en-US": [
+        "Enterprise customer liaison and service, upsell and lifecycle management"
+      ],
+      "ru-RU": [
+        "Взаимодействие с корпоративными клиентами и поддержка, дополнительные продажи и управление жизненным циклом"
+      ]
+    },
+    "requirements": {
+      "zh-CN": [
+        "以正式岗位说明为准"
+      ],
+      "en-US": [
+        "Subject to formal role description"
+      ],
+      "ru-RU": [
+        "Согласно официальному описанию роли"
+      ]
+    },
+    "apply_method": {
+      "zh-CN": "简历投递 → 初筛沟通 → 业务面试 → 终面 / Offer",
+      "en-US": "Resume Submission → Initial Screening → Business Interview → Final Interview / Offer",
+      "ru-RU": "Отправка резюме → Первичный отбор → Собеседование по профилю → Финальное собеседование / Оффер"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  },
+  {
+    "job_id": "ai-training-instructor-assistant",
+    "title": {
+      "zh-CN": "AI 培训讲师助理",
+      "en-US": "AI Training Instructor Assistant",
+      "ru-RU": "Помощник преподавателя по обучению ИИ"
+    },
+    "location": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "job_type": {
+      "zh-CN": "待正式招聘配置确认",
+      "en-US": "pending formal recruiting configuration",
+      "ru-RU": "ожидает официальной конфигурации найма"
+    },
+    "summary": {
+      "zh-CN": "课程素材准备、学员答疑、社群运营",
+      "en-US": "Course material preparation, student Q&A, community operation",
+      "ru-RU": "Подготовка учебных материалов, ответы на вопросы слушателей, управление сообществом"
+    },
+    "responsibilities": {
+      "zh-CN": [
+        "课程素材准备、学员答疑、社群运营"
+      ],
+      "en-US": [
+        "Course material preparation, student Q&A, community operation"
+      ],
+      "ru-RU": [
+        "Подготовка учебных материалов, ответы на вопросы слушателей, управление сообществом"
+      ]
+    },
+    "requirements": {
+      "zh-CN": [
+        "以正式岗位说明为准"
+      ],
+      "en-US": [
+        "Subject to formal role description"
+      ],
+      "ru-RU": [
+        "Согласно официальному описанию роли"
+      ]
+    },
+    "apply_method": {
+      "zh-CN": "简历投递 → 初筛沟通 → 业务面试 → 终面 / Offer",
+      "en-US": "Resume Submission → Initial Screening → Business Interview → Final Interview / Offer",
+      "ru-RU": "Отправка резюме → Первичный отбор → Собеседование по профилю → Финальное собеседование / Оффер"
+    },
+    "locale": [
+      "zh-CN",
+      "en-US",
+      "ru-RU"
+    ]
+  }
+]
