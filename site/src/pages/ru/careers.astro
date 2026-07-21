@@ -1,0 +1,23 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CareersPage from "../../components/CareersPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCareersPageContent } from "../../lib/content";
+import type { Locale } from "../../lib/i18n";
+
+const locale: Locale = "ru-RU";
+const page = getCareersPageContent(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="careers"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <CareersPage page={page} />
+</BaseLayout>

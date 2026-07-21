@@ -1,0 +1,125 @@
+---
+import type { CareersPageContent } from "../lib/content";
+
+interface Props {
+  page: CareersPageContent;
+}
+
+const { page } = Astro.props;
+---
+
+<main class="careers-page">
+  <section class="careers-hero" aria-labelledby="careers-title" data-careers-module="hero">
+    <div class="careers-hero__content">
+      <p class="careers-hero__eyebrow">{page.labels.eyebrow}</p>
+      <h1 id="careers-title" class="careers-hero__title">{page.labels.heroTitle}</h1>
+      <p class="careers-hero__lead">{page.seo.description}</p>
+      <div class="careers-hero__actions">
+        <a class="button button--primary" href="#careers-jobs">{page.labels.heroPrimaryCta}</a>
+        <a class="button button--secondary" href="#careers-contact">{page.labels.heroSecondaryCta}</a>
+      </div>
+    </div>
+    <div class="careers-hero__metric" aria-label={page.labels.jobsTitle}>
+      <strong>{page.jobs.length}</strong>
+      <span>{page.labels.roleCountLabel}</span>
+    </div>
+  </section>
+
+  <section class="careers-section" aria-labelledby="careers-brand-title" data-careers-module="brand">
+    <div class="careers-section__header">
+      <p class="careers-section__eyebrow">{page.labels.eyebrow}</p>
+      <h2 id="careers-brand-title" class="careers-section__title">{page.labels.brandTitle}</h2>
+    </div>
+    <div class="careers-brand">
+      <article class="careers-panel">
+        <h3>{page.labels.brandIntroTitle}</h3>
+        <p>{page.seo.description}</p>
+      </article>
+      <article class="careers-panel careers-panel--accent">
+        <h3>{page.labels.relationTitle}</h3>
+        <p>{page.siteConfig.relationStatement}</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="careers-jobs" class="careers-section" aria-labelledby="careers-jobs-title" data-careers-module="jobs">
+    <div class="careers-section__header">
+      <p class="careers-section__eyebrow">{page.labels.roleCountLabel}</p>
+      <h2 id="careers-jobs-title" class="careers-section__title">{page.labels.jobsTitle}</h2>
+      <p class="careers-section__intro">{page.labels.jobsIntro}</p>
+    </div>
+    <div class="careers-job-list">
+      {page.jobs.map((job) => (
+        <article class="careers-job" id={`role-${job.jobId}`} data-job={job.jobId}>
+          <div class="careers-job__summary">
+            <div>
+              <p class="careers-job__meta">
+                <span>{page.labels.locationLabel}: {job.location}</span>
+                <span>{page.labels.jobTypeLabel}: {job.jobType}</span>
+              </p>
+              <h3 class="careers-job__title">{job.title}</h3>
+              <p class="careers-job__body">{job.summary}</p>
+            </div>
+          </div>
+          <details class="careers-job__details">
+            <summary>{page.labels.detailsSummaryLabel}</summary>
+            <div class="careers-job__detail-grid">
+              <section aria-labelledby={`role-${job.jobId}-responsibilities`}>
+                <h4 id={`role-${job.jobId}-responsibilities`}>{page.labels.responsibilitiesTitle}</h4>
+                <ul>
+                  {job.responsibilities.map((responsibility) => <li>{responsibility}</li>)}
+                </ul>
+              </section>
+              <section aria-labelledby={`role-${job.jobId}-requirements`}>
+                <h4 id={`role-${job.jobId}-requirements`}>{page.labels.requirementsTitle}</h4>
+                <ul>
+                  {job.requirements.map((requirement) => <li>{requirement}</li>)}
+                </ul>
+              </section>
+              <section aria-labelledby={`role-${job.jobId}-apply`}>
+                <h4 id={`role-${job.jobId}-apply`}>{page.labels.applyMethodTitle}</h4>
+                <p>{job.applyMethod}</p>
+              </section>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="careers-section" aria-labelledby="careers-process-title" data-careers-module="process">
+    <div class="careers-section__header">
+      <p class="careers-section__eyebrow">{page.labels.applyMethodTitle}</p>
+      <h2 id="careers-process-title" class="careers-section__title">{page.labels.processTitle}</h2>
+      <p class="careers-section__intro">{page.labels.processIntro}</p>
+    </div>
+    <ol class="careers-process">
+      {page.processSteps.map((step, index) => (
+        <li>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <strong>{step}</strong>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="careers-section careers-supplemental" aria-labelledby="careers-supplemental-title" data-careers-module="supplemental">
+    <div class="careers-section__header">
+      <p class="careers-section__eyebrow">{page.labels.supplementalPending}</p>
+      <h2 id="careers-supplemental-title" class="careers-section__title">{page.labels.supplementalTitle}</h2>
+      <p class="careers-section__intro">{page.labels.supplementalBody}</p>
+    </div>
+  </section>
+
+  <section id="careers-contact" class="careers-contact" aria-labelledby="careers-contact-title" data-careers-module="contact">
+    <div>
+      <p class="careers-section__eyebrow">{page.labels.emailTitle}: {page.siteConfig.email}</p>
+      <h2 id="careers-contact-title" class="careers-contact__title">{page.labels.contactTitle}</h2>
+      <p class="careers-contact__body">{page.labels.contactBody}</p>
+    </div>
+    <div class="careers-contact__actions">
+      <a class="button button--primary" href={page.routes.contact}>{page.labels.contactPrimary}</a>
+      <a class="button button--secondary" href="#careers-jobs">{page.labels.contactSecondary}</a>
+    </div>
+  </section>
+</main>
