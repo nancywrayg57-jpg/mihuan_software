@@ -1,0 +1,120 @@
+---
+import type { ProductsPageContent } from "../lib/content";
+
+interface Props {
+  page: ProductsPageContent;
+}
+
+const { page } = Astro.props;
+const totalFeatures = page.products.reduce((total, product) => total + product.features.length, 0);
+const totalScenarios = page.products.reduce((total, product) => total + product.scenarios.length, 0);
+---
+
+<main class="products-page">
+  <section class="products-hero" aria-labelledby="products-title">
+    <div class="products-hero__content">
+      <p class="products-hero__eyebrow">{page.labels.eyebrow}</p>
+      <h1 id="products-title" class="products-hero__title">{page.seo.title}</h1>
+      <p class="products-hero__lead">{page.seo.description}</p>
+      <div class="products-hero__actions">
+        <a class="button button--primary" href="#product-overview">{page.labels.primaryCta}</a>
+        <a class="button button--secondary" href={page.routes.about}>{page.labels.contactCta}</a>
+      </div>
+    </div>
+    <div class="products-hero__metrics" aria-label={page.labels.overviewTitle}>
+      <div class="products-hero__metric">
+        <strong>{page.products.length}</strong>
+        <span>{page.labels.productCountLabel}</span>
+      </div>
+      <div class="products-hero__metric">
+        <strong>{totalFeatures}</strong>
+        <span>{page.labels.capabilityMetricLabel}</span>
+      </div>
+      <div class="products-hero__metric">
+        <strong>{totalScenarios}</strong>
+        <span>{page.labels.scenarioMetricLabel}</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="products-anchor-nav" aria-label={page.labels.anchorNavLabel}>
+    {page.products.map((product) => (
+      <a data-anchor-link={product.slug} href={`#${product.anchorId}`}>{product.name}</a>
+    ))}
+  </nav>
+
+  <section id="product-overview" class="products-section" aria-labelledby="product-overview-title">
+    <div class="products-section__header">
+      <p class="products-section__eyebrow">{page.labels.eyebrow}</p>
+      <h2 id="product-overview-title" class="products-section__title">{page.labels.overviewTitle}</h2>
+      <p class="products-section__intro">{page.labels.overviewIntro}</p>
+    </div>
+    <div class="products-overview-grid">
+      {page.products.map((product, index) => (
+        <article class="products-overview-card" data-product-overview={product.slug}>
+          <p class="products-overview-card__index">{String(index + 1).padStart(2, "0")}</p>
+          <h3>{product.name}</h3>
+          <p>{product.summary}</p>
+          <div class="products-overview-card__uses">
+            <strong>{page.labels.useCasesTitle}</strong>
+            <ul>
+              {product.scenarios.map((scenario) => <li>{scenario}</li>)}
+            </ul>
+          </div>
+          <a class="product-card__link" href={`#${product.anchorId}`}>{product.cta}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="products-section products-details" aria-label={page.labels.overviewTitle}>
+    {page.products.map((product, index) => (
+      <article
+        id={product.anchorId}
+        class="product-detail"
+        data-product-section={product.slug}
+        aria-labelledby={`${product.anchorId}-title`}
+      >
+        <div class="product-detail__header">
+          <p class="products-overview-card__index">{String(index + 1).padStart(2, "0")}</p>
+          <div>
+            <h2 id={`${product.anchorId}-title`} class="product-detail__title">{product.name}</h2>
+            <p class="product-detail__summary">{product.summary}</p>
+          </div>
+        </div>
+        <div class="product-detail__body">
+          <section class="product-detail__panel" aria-labelledby={`${product.anchorId}-features-title`}>
+            <h3 id={`${product.anchorId}-features-title`}>{page.labels.capabilitiesTitle}</h3>
+            <ul class="product-detail__list">
+              {product.features.map((feature) => <li data-feature={product.slug}>{feature}</li>)}
+            </ul>
+          </section>
+          <section class="product-detail__panel" aria-labelledby={`${product.anchorId}-scenarios-title`}>
+            <h3 id={`${product.anchorId}-scenarios-title`}>{page.labels.scenariosTitle}</h3>
+            <ul class="product-detail__list">
+              {product.scenarios.map((scenario) => <li data-scenario={product.slug}>{scenario}</li>)}
+            </ul>
+          </section>
+          <section class="product-detail__media" aria-labelledby={`${product.anchorId}-media-title`}>
+            <h3 id={`${product.anchorId}-media-title`}>{page.labels.materialTitle}</h3>
+            <p>{product.mediaLabel}</p>
+            <p>{page.labels.materialPending}</p>
+          </section>
+        </div>
+        <a class="product-detail__return" href="#product-overview">{page.labels.detailReturnLabel}</a>
+      </article>
+    ))}
+  </section>
+
+  <section id="contact" class="products-contact" aria-labelledby="products-contact-title">
+    <div>
+      <p class="products-section__eyebrow">{page.siteConfig.email}</p>
+      <h2 id="products-contact-title" class="products-contact__title">{page.labels.contactTitle}</h2>
+      <p class="products-contact__body">{page.labels.contactBody}</p>
+    </div>
+    <div class="products-contact__actions">
+      <a class="button button--primary" href={page.routes.about}>{page.labels.contactPrimary}</a>
+      <a class="button button--secondary" href="#product-overview">{page.labels.contactSecondary}</a>
+    </div>
+  </section>
+</main>
