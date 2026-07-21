@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import { getLocaleRoute, locales, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternates: Record<Locale, string>;
+  siteDomain: string;
+  brandName: string;
+}
+
+const {
+  locale,
+  title,
+  description,
+  canonicalPath,
+  alternates,
+  siteDomain,
+  brandName,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteDomain).toString();
+const alternateLinks = locales.map((alternateLocale) => ({
+  locale: alternateLocale,
+  url: new URL(alternates[alternateLocale], siteDomain).toString(),
+}));
+const xDefaultUrl = new URL(alternates["zh-CN"], siteDomain).toString();
+const currentRoute = getLocaleRoute(locale);
+---
+
+<!doctype html>
+<html lang={currentRoute.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {alternateLinks.map((item) => (
+      <link rel="alternate" hreflang={item.locale} href={item.url} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href={currentRoute.path}>{brandName}</a>
+        <nav class="site-header__locales" aria-label="Language">
+          {locales.map((item) => {
+            const route = getLocaleRoute(item);
+            return (
+              <a
+                class:list={["site-header__locale", { "is-active": item === locale }]}
+                href={route.path}
+                hreflang={route.htmlLang}
+                aria-current={item === locale ? "page" : undefined}
+              >
+                {route.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+    <slot />
+  </body>
+</html>
