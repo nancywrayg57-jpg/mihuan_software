@@ -30,3 +30,18 @@ jobs:
           grep -Fx '* @nancywrayg57-jpg' .github/CODEOWNERS
           grep -F '.github/ @nancywrayg57-jpg' .github/CODEOWNERS
           grep -F 'Agent.md @nancywrayg57-jpg' .github/CODEOWNERS
+
+  ui-static-check:
+    name: ui-static-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run UI static check
+        run: python scripts/ui_static_check.py
