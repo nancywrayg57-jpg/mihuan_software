@@ -1,0 +1,29 @@
+---
+import { getLanguageSwitchLinks, type Locale, type PageKey } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const links = getLanguageSwitchLinks(pageKey);
+const labels: Record<Locale, string> = {
+  "zh-CN": "语言",
+  "en-US": "Language",
+  "ru-RU": "Язык",
+};
+---
+
+<nav class="language-switcher" aria-label={labels[locale]}>
+  {links.map((link) => (
+    <a
+      class:list={["language-switcher__link", { "is-active": link.code === locale }]}
+      href={link.path}
+      hreflang={link.htmlLang}
+      aria-current={link.code === locale ? "true" : undefined}
+    >
+      {link.label}
+    </a>
+  ))}
+</nav>

@@ -1,7 +1,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { locales, type Locale } from "./i18n";
+import {
+  getPagePath,
+  isPageKey,
+  locales,
+  type Locale,
+  type PageKey,
+} from "./i18n";
 
 const contentFileNames = [
   "site_config.json",
@@ -17,11 +23,16 @@ const contentFileNames = [
 type ContentFileName = (typeof contentFileNames)[number];
 type ContentIndex = Record<ContentFileName, unknown>;
 type LocalizedString = Record<Locale, string>;
+type LocalizedSupportChannels = Record<Locale, SupportChannelContent[]>;
 
 interface SiteConfigContent {
   domain: string;
   brandName: LocalizedString;
   relationStatement: LocalizedString;
+  supportChannels: LocalizedSupportChannels;
+  email: LocalizedString;
+  icpText: LocalizedString;
+  copyrightText: LocalizedString;
 }
 
 interface PageSeoContent {
@@ -31,10 +42,27 @@ interface PageSeoContent {
   canonicalPath: LocalizedString;
 }
 
+interface NavigationContent {
+  key: PageKey;
+  label: LocalizedString;
+  order: number;
+}
+
+interface SupportChannelContent {
+  key: string;
+  label: string;
+  value: string;
+  status: string;
+}
+
 export interface SiteConfigView {
   domain: string;
   brandName: string;
   relationStatement: string;
+  supportChannels: SupportChannelContent[];
+  email: string;
+  icpText: string;
+  copyrightText: string;
 }
 
 export interface PageSeoView {
@@ -49,8 +77,16 @@ export interface HomePageContent {
   seo: PageSeoView;
 }
 
+export interface NavigationItemView {
+  key: PageKey;
+  label: string;
+  href: string;
+  isCurrent: boolean;
+}
+
 const contentIndex = loadContentIndex();
 const siteConfig = parseSiteConfig(contentIndex["site_config.json"]);
+const navigationEntries = parseNavigationEntries(contentIndex["navigation.json"]);
 const pageSeoEntries = parsePageSeoEntries(contentIndex["page_seo.json"]);
 
 export function getHomePageContent(locale: Locale): HomePageContent {
@@ -69,7 +105,24 @@ export function getSiteConfig(locale: Locale): SiteConfigView {
       locale,
       "site_config.relation_statement",
     ),
+    supportChannels: siteConfig.supportChannels[locale],
+    email: getLocalizedString(siteConfig.email, locale, "site_config.email"),
+    icpText: getLocalizedString(siteConfig.icpText, locale, "site_config.icp_text"),
+    copyrightText: getLocalizedString(
+      siteConfig.copyrightText,
+      locale,
+      "site_config.copyright_text",
+    ),
   };
+}
+
+export function getNavigation(locale: Locale, currentPageKey: PageKey): NavigationItemView[] {
+  return navigationEntries.map((entry) => ({
+    key: entry.key,
+    label: getLocalizedString(entry.label, locale, `navigation.${entry.key}.label`),
+    href: getPagePath(entry.key, locale),
+    isCurrent: entry.key === currentPageKey,
+  }));
 }
 
 export function getPageSeo(pageKey: string, locale: Locale): PageSeoView {
@@ -135,7 +188,32 @@ function parseSiteConfig(value: unknown): SiteConfigContent {
       record.relation_statement,
       "site_config.relation_statement",
     ),
+    supportChannels: toLocalizedSupportChannels(
+      record.support_channels,
+      "site_config.support_channels",
+    ),
+    email: toLocalizedString(record.email, "site_config.email"),
+    icpText: toLocalizedString(record.icp_text, "site_config.icp_text"),
+    copyrightText: toLocalizedString(record.copyright_text, "site_config.copyright_text"),
   };
+}
+
+function parseNavigationEntries(value: unknown): NavigationContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("navigation must be an array.");
+  }
+
+  return value
+    .map((entry, index) => {
+      const record = toRecord(entry, `navigation[${index}]`);
+      const key = toPageKey(record.key, `navigation[${index}].key`);
+      return {
+        key,
+        label: toLocalizedString(record.label, `navigation[${index}].label`),
+        order: toNumberValue(record.order, `navigation[${index}].order`),
+      };
+    })
+    .sort((left, right) => left.order - right.order);
 }
 
 function parsePageSeoEntries(value: unknown): PageSeoContent[] {
@@ -170,6 +248,23 @@ function toStringValue(value: unknown, context: string): string {
   return value;
 }
 
+function toNumberValue(value: unknown, context: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error(`${context} must be a finite number.`);
+  }
+
+  return value;
+}
+
+function toPageKey(value: unknown, context: string): PageKey {
+  const key = toStringValue(value, context);
+  if (!isPageKey(key)) {
+    throw new Error(`${context} must be a supported page key.`);
+  }
+
+  return key;
+}
+
 function toLocalizedString(value: unknown, context: string): LocalizedString {
   const record = toRecord(value, context);
 
@@ -177,6 +272,28 @@ function toLocalizedString(value: unknown, context: string): LocalizedString {
     result[locale] = toStringValue(record[locale], `${context}.${locale}`);
     return result;
   }, {} as LocalizedString);
+}
+
+function toLocalizedSupportChannels(value: unknown, context: string): LocalizedSupportChannels {
+  const record = toRecord(value, context);
+
+  return locales.reduce<LocalizedSupportChannels>((result, locale) => {
+    const channels = record[locale];
+    if (!Array.isArray(channels)) {
+      throw new Error(`${context}.${locale} must be an array.`);
+    }
+
+    result[locale] = channels.map((channel, index) => {
+      const channelRecord = toRecord(channel, `${context}.${locale}[${index}]`);
+      return {
+        key: toStringValue(channelRecord.key, `${context}.${locale}[${index}].key`),
+        label: toStringValue(channelRecord.label, `${context}.${locale}[${index}].label`),
+        value: toStringValue(channelRecord.value, `${context}.${locale}[${index}].value`),
+        status: toStringValue(channelRecord.status, `${context}.${locale}[${index}].status`),
+      };
+    });
+    return result;
+  }, {} as LocalizedSupportChannels);
 }
 
 function getLocalizedString(values: LocalizedString, locale: Locale, context: string): string {

@@ -1,0 +1,41 @@
+---
+import type { Locale } from "../lib/i18n";
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  locale: Locale;
+  items: BreadcrumbItem[];
+}
+
+const { locale, items } = Astro.props;
+const labels: Record<Locale, string> = {
+  "zh-CN": "面包屑",
+  "en-US": "Breadcrumb",
+  "ru-RU": "Навигационная цепочка",
+};
+---
+
+{items.length > 0 && (
+  <nav class="breadcrumb" aria-label={labels[locale]}>
+    <ol class="breadcrumb__list">
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="breadcrumb__item">
+            {item.href && !isLast ? (
+              <a class="breadcrumb__link" href={item.href}>{item.label}</a>
+            ) : (
+              <span class="breadcrumb__current" aria-current={isLast ? "page" : undefined}>
+                {item.label}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
