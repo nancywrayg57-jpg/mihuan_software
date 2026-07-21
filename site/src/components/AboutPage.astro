@@ -1,0 +1,98 @@
+---
+import type { AboutPageContent } from "../lib/content";
+
+interface Props {
+  page: AboutPageContent;
+}
+
+const { page } = Astro.props;
+---
+
+<main class="about-page">
+  <section class="about-hero" aria-labelledby="about-title" data-about-module="brand-introduction">
+    <div class="about-hero__content">
+      <p class="about-hero__eyebrow">{page.labels.eyebrow}</p>
+      <h1 id="about-title" class="about-hero__title">{page.hero.title}</h1>
+      <p class="about-hero__lead">{page.hero.content}</p>
+      <div class="about-hero__actions">
+        <a class="button button--primary" href="#entity-statement">{page.labels.heroPrimaryCta}</a>
+        <a class="button button--secondary" href={page.routes.contact}>{page.labels.heroSecondaryCta}</a>
+      </div>
+    </div>
+    <div class="about-hero__identity" aria-label={page.labels.brandIntroTitle}>
+      <p>{page.siteConfig.brandName}</p>
+      <strong>{page.siteConfig.relationStatement}</strong>
+      <span>{page.hero.media}</span>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="brand-positioning-title" data-about-module="brand-positioning">
+    <div class="about-section__header">
+      <p class="about-section__eyebrow">{page.labels.brandIntroTitle}</p>
+      <h2 id="brand-positioning-title" class="about-section__title">{page.labels.brandPositioningTitle}</h2>
+    </div>
+    <div class="about-split">
+      <article class="about-panel">
+        <h3>{page.brandPositioning.title}</h3>
+        <p>{page.brandPositioning.content}</p>
+      </article>
+      <article class="about-panel about-panel--accent">
+        <h3>{page.labels.brandImageTitle}</h3>
+        <p>{page.brandPositioning.media}</p>
+      </article>
+      <article class="about-panel about-panel--values">
+        <h3>{page.values.title}</h3>
+        <p>{page.values.content}</p>
+        <p>{page.values.media}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="company-background-title" data-about-module="company-background">
+    <div class="about-section__header">
+      <p class="about-section__eyebrow">{page.labels.companyBackgroundTitle}</p>
+      <h2 id="company-background-title" class="about-section__title">{page.companyBackground.title}</h2>
+    </div>
+    <p class="about-section__intro">{page.companyBackground.content}</p>
+  </section>
+
+  <section
+    id="entity-statement"
+    class="about-section about-entity"
+    aria-labelledby="entity-statement-title"
+    data-about-module="entity-statement"
+  >
+    <div class="about-section__header">
+      <p class="about-section__eyebrow">{page.labels.entityStatementTitle}</p>
+      <h2 id="entity-statement-title" class="about-section__title">{page.labels.entityStatementTitle}</h2>
+    </div>
+    <p class="about-entity__statement" data-relation-statement>{page.siteConfig.relationStatement}</p>
+  </section>
+
+  <section id="contact" class="about-contact" aria-labelledby="about-contact-title" data-about-module="contact">
+    <div>
+      <p class="about-section__eyebrow">{page.labels.contactTitle}</p>
+      <h2 id="about-contact-title" class="about-contact__title">{page.labels.contactTitle}</h2>
+      <p class="about-contact__body">{page.labels.contactBody}</p>
+    </div>
+    <h3 class="about-contact__subtitle">{page.labels.supportChannelsTitle}</h3>
+    <div class="about-contact__grid">
+      <article class="about-contact__card">
+        <h3>{page.labels.emailLabel}</h3>
+        <p>{page.siteConfig.email}</p>
+      </article>
+      {page.siteConfig.supportChannels.map((channel) => (
+        <article class="about-contact__card" data-support-channel={channel.key}>
+          <h3>{channel.label}</h3>
+          <p>{channel.value}</p>
+          <p>{page.labels.supportStatusLabel}: {channel.status}</p>
+        </article>
+      ))}
+      <article class="about-contact__card about-contact__card--wide">
+        <h3>{page.labels.offlineInfoTitle}</h3>
+        <p>{page.labels.offlineInfoPending}</p>
+      </article>
+    </div>
+    <a class="about-contact__return" href={page.routes.about}>{page.labels.contactReturnLabel}</a>
+  </section>
+</main>

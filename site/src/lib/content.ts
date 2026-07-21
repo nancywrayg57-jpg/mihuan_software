@@ -34,6 +34,12 @@ type HomeSectionKey =
   | "brand_relationship"
   | "news_preview"
   | "careers_preview";
+type AboutSectionKey =
+  | "hero"
+  | "brand_positioning"
+  | "company_background"
+  | "entity_statement"
+  | "values";
 
 interface SiteConfigContent {
   domain: string;
@@ -75,6 +81,13 @@ interface ProductContent {
   scenarios: LocalizedStringList;
   assets: LocalizedProductAssets;
   cta: LocalizedString;
+}
+
+interface AboutSectionContent {
+  sectionKey: AboutSectionKey;
+  title: LocalizedString;
+  content: LocalizedString;
+  media: LocalizedString;
 }
 
 interface NewsArticleContent {
@@ -144,6 +157,18 @@ export interface ProductsPageContent {
   routes: ProductsRoutes;
 }
 
+export interface AboutPageContent {
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: AboutPageLabels;
+  hero: AboutSectionView;
+  brandPositioning: AboutSectionView;
+  companyBackground: AboutSectionView;
+  values: AboutSectionView;
+  routes: AboutRoutes;
+}
+
 export interface NavigationItemView {
   key: PageKey;
   label: string;
@@ -185,6 +210,13 @@ export interface ProductDetailView {
   mediaLabel: string;
 }
 
+export interface AboutSectionView {
+  sectionKey: AboutSectionKey;
+  title: string;
+  content: string;
+  media: string;
+}
+
 export interface NewsPreviewView {
   slug: string;
   category: string;
@@ -216,6 +248,11 @@ export interface ProductsRoutes {
   contact: string;
 }
 
+export interface AboutRoutes {
+  about: string;
+  contact: string;
+}
+
 export interface ProductsPageLabels {
   eyebrow: string;
   primaryCta: string;
@@ -238,6 +275,25 @@ export interface ProductsPageLabels {
   contactSecondary: string;
 }
 
+export interface AboutPageLabels {
+  eyebrow: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  brandIntroTitle: string;
+  brandPositioningTitle: string;
+  brandImageTitle: string;
+  companyBackgroundTitle: string;
+  entityStatementTitle: string;
+  contactTitle: string;
+  contactBody: string;
+  emailLabel: string;
+  supportChannelsTitle: string;
+  offlineInfoTitle: string;
+  offlineInfoPending: string;
+  supportStatusLabel: string;
+  contactReturnLabel: string;
+}
+
 const contentIndex = loadContentIndex();
 const siteConfig = parseSiteConfig(contentIndex["site_config.json"]);
 const navigationEntries = parseNavigationEntries(contentIndex["navigation.json"]);
@@ -246,6 +302,7 @@ const homeSectionEntries = parseHomeSectionEntries(contentIndex["home_sections.j
 const productEntries = parseProductEntries(contentIndex["products.json"]);
 const newsArticleEntries = parseNewsArticleEntries(contentIndex["news_articles.json"]);
 const jobPostingEntries = parseJobPostingEntries(contentIndex["job_postings.json"]);
+const aboutSectionEntries = parseAboutSectionEntries(contentIndex["about_sections.json"]);
 
 export function getHomePageContent(locale: Locale): HomePageContent {
   const routes = getHomeRoutes(locale);
@@ -274,6 +331,22 @@ export function getProductsPageContent(locale: Locale): ProductsPageContent {
     breadcrumbs: getBreadcrumbs("products", locale),
     labels: getProductsPageLabels(locale),
     products: getProductDetails(locale),
+    routes,
+  };
+}
+
+export function getAboutPageContent(locale: Locale): AboutPageContent {
+  const routes = getAboutRoutes(locale);
+
+  return {
+    siteConfig: getSiteConfig(locale),
+    seo: getPageSeo("about", locale),
+    breadcrumbs: getBreadcrumbs("about", locale),
+    labels: getAboutPageLabels(locale),
+    hero: getAboutSection("hero", locale),
+    brandPositioning: getAboutSection("brand_positioning", locale),
+    companyBackground: getAboutSection("company_background", locale),
+    values: getAboutSection("values", locale),
     routes,
   };
 }
@@ -325,6 +398,13 @@ function getProductsRoutes(locale: Locale): ProductsRoutes {
   };
 }
 
+function getAboutRoutes(locale: Locale): AboutRoutes {
+  return {
+    about: getPagePath("about", locale),
+    contact: "#contact",
+  };
+}
+
 function getBreadcrumbs(pageKey: PageKey, locale: Locale): BreadcrumbItemView[] {
   if (pageKey === "home") {
     return [];
@@ -367,6 +447,20 @@ function getHomeSection(sectionKey: HomeSectionKey, locale: Locale): HomeSection
     body: getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
     media: getLocalizedString(entry.media, locale, `home_sections.${sectionKey}.media`),
     cta: getLocalizedText(entry.cta, locale, `home_sections.${sectionKey}.cta`),
+  };
+}
+
+function getAboutSection(sectionKey: AboutSectionKey, locale: Locale): AboutSectionView {
+  const entry = aboutSectionEntries.find((item) => item.sectionKey === sectionKey);
+  if (!entry) {
+    throw new Error(`Missing about section "${sectionKey}"`);
+  }
+
+  return {
+    sectionKey: entry.sectionKey,
+    title: getLocalizedString(entry.title, locale, `about_sections.${sectionKey}.title`),
+    content: getLocalizedString(entry.content, locale, `about_sections.${sectionKey}.content`),
+    media: getLocalizedString(entry.media, locale, `about_sections.${sectionKey}.media`),
   };
 }
 
@@ -570,6 +664,23 @@ function parseProductEntries(value: unknown): ProductContent[] {
   });
 }
 
+function parseAboutSectionEntries(value: unknown): AboutSectionContent[] {
+  if (!Array.isArray(value)) {
+    throw new Error("about_sections must be an array.");
+  }
+
+  return value.map((entry, index) => {
+    const record = toRecord(entry, `about_sections[${index}]`);
+    const sectionKey = toAboutSectionKey(record.section_key, `about_sections[${index}].section_key`);
+    return {
+      sectionKey,
+      title: toLocalizedString(record.title, `about_sections[${index}].title`),
+      content: toLocalizedString(record.content, `about_sections[${index}].content`),
+      media: toLocalizedString(record.media, `about_sections[${index}].media`),
+    };
+  });
+}
+
 function parseNewsArticleEntries(value: unknown): NewsArticleContent[] {
   if (!Array.isArray(value)) {
     throw new Error("news_articles must be an array.");
@@ -664,6 +775,21 @@ function toHomeSectionKey(value: unknown, context: string): HomeSectionKey {
     key !== "careers_preview"
   ) {
     throw new Error(`${context} must be a supported home section key.`);
+  }
+
+  return key;
+}
+
+function toAboutSectionKey(value: unknown, context: string): AboutSectionKey {
+  const key = toStringValue(value, context);
+  if (
+    key !== "hero" &&
+    key !== "brand_positioning" &&
+    key !== "company_background" &&
+    key !== "entity_statement" &&
+    key !== "values"
+  ) {
+    throw new Error(`${context} must be a supported about section key.`);
   }
 
   return key;
@@ -888,6 +1014,71 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
         "Аккаунты поддержки еще ожидают настройки. Текущий статус контактов можно посмотреть на странице о компании и в глобальной панели поддержки.",
       contactPrimary: "О компании",
       contactSecondary: "Назад к матрице продуктов",
+    },
+  };
+
+  return labels[locale];
+}
+
+function getAboutPageLabels(locale: Locale): AboutPageLabels {
+  const labels: Record<Locale, AboutPageLabels> = {
+    "zh-CN": {
+      eyebrow: "关于我们",
+      heroPrimaryCta: "查看主体说明",
+      heroSecondaryCta: "联系我们",
+      brandIntroTitle: "品牌介绍",
+      brandPositioningTitle: "品牌定位",
+      brandImageTitle: "品牌形象展示",
+      companyBackgroundTitle: "企业背景介绍",
+      entityStatementTitle: "公司主体说明",
+      contactTitle: "联系我们",
+      contactBody: "客服账号、线下联系信息和企业邮箱仍按内容配置展示待确认状态，不提供假表单或假外链。",
+      emailLabel: "对外邮箱",
+      supportChannelsTitle: "客服三通道",
+      offlineInfoTitle: "线下联系信息",
+      offlineInfoPending: "线下地址、电话与办公接待信息待管理员确认。",
+      supportStatusLabel: "状态",
+      contactReturnLabel: "返回关于我们",
+    },
+    "en-US": {
+      eyebrow: "About",
+      heroPrimaryCta: "View Entity Statement",
+      heroSecondaryCta: "Contact Us",
+      brandIntroTitle: "Brand Introduction",
+      brandPositioningTitle: "Brand Positioning",
+      brandImageTitle: "Brand Image",
+      companyBackgroundTitle: "Company Background",
+      entityStatementTitle: "Company Entity Statement",
+      contactTitle: "Contact Us",
+      contactBody:
+        "Support accounts, offline contact details and the corporate mailbox are shown from configured pending content, with no fake form or fake external link.",
+      emailLabel: "Public Email",
+      supportChannelsTitle: "Three Support Channels",
+      offlineInfoTitle: "Offline Contact Information",
+      offlineInfoPending:
+        "Offline address, phone number and office reception information are pending administrator confirmation.",
+      supportStatusLabel: "Status",
+      contactReturnLabel: "Back to About",
+    },
+    "ru-RU": {
+      eyebrow: "О нас",
+      heroPrimaryCta: "Смотреть субъектное описание",
+      heroSecondaryCta: "Связаться с нами",
+      brandIntroTitle: "Описание бренда",
+      brandPositioningTitle: "Позиционирование бренда",
+      brandImageTitle: "Образ бренда",
+      companyBackgroundTitle: "История компании",
+      entityStatementTitle: "Описание юридического субъекта",
+      contactTitle: "Связаться с нами",
+      contactBody:
+        "Аккаунты поддержки, офлайн-контакты и корпоративная почта отображаются как ожидающие подтверждения, без фиктивных форм и внешних ссылок.",
+      emailLabel: "Публичная почта",
+      supportChannelsTitle: "Три канала поддержки",
+      offlineInfoTitle: "Офлайн-контактная информация",
+      offlineInfoPending:
+        "Офлайн-адрес, телефон и информация о приеме в офисе ожидают подтверждения администратора.",
+      supportStatusLabel: "Статус",
+      contactReturnLabel: "Вернуться к странице о компании",
     },
   };
 
