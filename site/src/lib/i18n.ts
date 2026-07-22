@@ -70,6 +70,11 @@ export function getProductDetailPath(slug: string, locale: Locale): string {
   return `${localeRoot}products/${slug}/`;
 }
 
+export function getNewsDetailPath(slug: string, locale: Locale): string {
+  const localeRoot = getLocaleRoute(locale).path;
+  return `${localeRoot}news/${slug}/`;
+}
+
 export function getLanguageSwitchLinks(
   pageKey: PageKey,
   paths?: Record<Locale, string>,

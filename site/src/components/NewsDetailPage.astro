@@ -1,0 +1,67 @@
+---
+import type { NewsDetailPageContent } from "../lib/content";
+
+interface Props {
+  page: NewsDetailPageContent;
+}
+
+const { page } = Astro.props;
+const { article } = page;
+const bodyTitleId = `news-detail-body-${article.slug}`;
+const contactTitleId = `news-detail-contact-${article.slug}`;
+---
+
+<main class="news-page news-detail-page" data-news-detail={article.slug}>
+  <article class="news-detail-page__article">
+    <header class="news-hero news-detail-hero" aria-labelledby="news-detail-title">
+      <div class="news-hero__content">
+        <p class="news-hero__eyebrow">{article.category}</p>
+        <h1 id="news-detail-title" class="news-hero__title">{article.title}</h1>
+        <p class="news-hero__lead">{article.summary}</p>
+        <div class="news-hero__actions">
+          <a class="button button--primary" href={page.routes.news}>{page.labels.contactSecondary}</a>
+          <a class="button button--secondary" href={page.routes.contact}>{page.labels.heroSecondaryCta}</a>
+        </div>
+      </div>
+      <div class="news-hero__metrics" aria-label={page.labels.detailStatusLabel}>
+        <div class="news-hero__metric news-detail-hero__date-card">
+          <strong>{article.category}</strong>
+          <time datetime={article.publishDate}>{article.formattedPublishDate}</time>
+        </div>
+      </div>
+    </header>
+
+    <section class="news-section news-detail-cover" aria-label={page.labels.coverSlotLabel}>
+      <div class="news-detail-cover__slot" data-cover-slot={article.slug}>
+        <span>{page.labels.coverPending}</span>
+      </div>
+    </section>
+
+    <section class="news-section news-detail-body" aria-labelledby={bodyTitleId}>
+      <div class="news-section__header">
+        <p class="news-section__eyebrow">{page.labels.detailStatusLabel}</p>
+        <h2 id={bodyTitleId} class="news-section__title">{page.labels.detailTemplateTitle}</h2>
+      </div>
+      <div class="news-detail-body__content">
+        {article.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="news-detail-page__return">
+        <a class="button button--secondary" href={page.routes.news}>{page.labels.contactSecondary}</a>
+      </div>
+    </section>
+  </article>
+
+  <section class="news-contact" aria-labelledby={contactTitleId} data-news-module="contact">
+    <div>
+      <p class="news-section__eyebrow">
+        <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+      </p>
+      <h2 id={contactTitleId} class="news-contact__title">{page.labels.contactTitle}</h2>
+      <p class="news-contact__body">{page.labels.contactBody}</p>
+    </div>
+    <div class="news-contact__actions">
+      <a class="button button--primary" href={page.routes.contact}>{page.labels.contactPrimary}</a>
+      <a class="button button--secondary" href={page.routes.news}>{page.labels.contactSecondary}</a>
+    </div>
+  </section>
+</main>
