@@ -1,34 +1,81 @@
 ---
-import type { SiteConfigView } from "../lib/content";
+import type { NavigationItemView, SiteConfigView } from "../lib/content";
+import type { Locale } from "../lib/i18n";
 
 interface Props {
+  locale: Locale;
   siteConfig: SiteConfigView;
+  navigation: NavigationItemView[];
 }
 
-const { siteConfig } = Astro.props;
+const { locale, siteConfig, navigation } = Astro.props;
 const buildYear = new Date().getFullYear();
+const copyrightText = `© ${buildYear} ${siteConfig.brandName}`;
+const labels: Record<Locale, { navigation: string; contact: string; compliance: string; email: string }> = {
+  "zh-CN": {
+    navigation: "站点导航",
+    contact: "联系渠道",
+    compliance: "合规信息",
+    email: "邮箱",
+  },
+  "en-US": {
+    navigation: "Navigation",
+    contact: "Contact",
+    compliance: "Compliance",
+    email: "Email",
+  },
+  "ru-RU": {
+    navigation: "Навигация",
+    contact: "Контакты",
+    compliance: "Правовая информация",
+    email: "Почта",
+  },
+};
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <p class="site-footer__relation">{siteConfig.relationStatement}</p>
-    <dl class="site-footer__meta">
-      <div class="site-footer__meta-item">
-        <dt>Email</dt>
-        <dd>
-          <a class="site-footer__link" href={siteConfig.emailHref}>{siteConfig.email}</a>
-        </dd>
-      </div>
-      {siteConfig.supportChannels.map((channel) => (
-        <div class="site-footer__meta-item" data-footer-channel={channel.key}>
-          <dt>{channel.label}</dt>
-          <dd>{channel.value}</dd>
-        </div>
-      ))}
-      <div class="site-footer__meta-item">
-        <dt>Copyright</dt>
-        <dd>© {buildYear} {siteConfig.brandName}</dd>
-      </div>
-    </dl>
+    <div class="site-footer__grid">
+      <section class="site-footer__brand" aria-labelledby="site-footer-brand">
+        <h2 id="site-footer-brand" class="site-footer__brand-name">{siteConfig.brandName}</h2>
+        <p class="site-footer__relation">{siteConfig.relationStatement}</p>
+      </section>
+
+      <nav class="site-footer__column" aria-labelledby="site-footer-navigation">
+        <h2 id="site-footer-navigation" class="site-footer__heading">{labels[locale].navigation}</h2>
+        <ul class="site-footer__links">
+          {navigation.map((item) => (
+            <li>
+              <a class="site-footer__link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section class="site-footer__column" aria-labelledby="site-footer-contact">
+        <h2 id="site-footer-contact" class="site-footer__heading">{labels[locale].contact}</h2>
+        <ul class="site-footer__links">
+          <li>
+            <span>{labels[locale].email}</span>
+            <a class="site-footer__link" href={siteConfig.emailHref}>{siteConfig.email}</a>
+          </li>
+          {siteConfig.supportChannels.map((channel) => (
+            <li data-footer-channel={channel.key}>
+              <span>{channel.label}</span>
+              <span>{channel.value}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="site-footer__column" aria-labelledby="site-footer-compliance">
+        <h2 id="site-footer-compliance" class="site-footer__heading">{labels[locale].compliance}</h2>
+        <p class="site-footer__text">{copyrightText}</p>
+      </section>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>{copyrightText}</span>
+    </div>
   </div>
 </footer>
