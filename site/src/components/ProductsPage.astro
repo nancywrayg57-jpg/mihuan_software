@@ -1,8 +1,11 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import productAifdeIntl from "../assets/product-aifde-intl.svg";
 import productAifde from "../assets/product-aifde.png";
+import productSocialIntl from "../assets/product-social-intl.svg";
 import productSocial from "../assets/product-social.png";
+import productYuantuIntl from "../assets/product-yuantu-intl.svg";
 import productYuantu from "../assets/product-yuantu.png";
 import type { ProductsPageContent } from "../lib/content";
 import type { Locale } from "../lib/i18n";
@@ -18,7 +21,7 @@ const totalScenarios = page.products.reduce((total, product) => total + product.
 type ProductImageSlug = "mihuan-yuantu" | "ai-fde" | "social-commerce-private-domain";
 
 interface ProductImageAsset {
-  src: ImageMetadata;
+  src: Record<Locale, ImageMetadata>;
   width: number;
   height: number;
   alt: Record<Locale, string>;
@@ -26,7 +29,11 @@ interface ProductImageAsset {
 
 const productImagesBySlug: Record<ProductImageSlug, ProductImageAsset> = {
   "mihuan-yuantu": {
-    src: productYuantu,
+    src: {
+      "zh-CN": productYuantu,
+      "en-US": productYuantuIntl,
+      "ru-RU": productYuantuIntl,
+    },
     width: 692,
     height: 362,
     alt: {
@@ -36,7 +43,11 @@ const productImagesBySlug: Record<ProductImageSlug, ProductImageAsset> = {
     },
   },
   "ai-fde": {
-    src: productAifde,
+    src: {
+      "zh-CN": productAifde,
+      "en-US": productAifdeIntl,
+      "ru-RU": productAifdeIntl,
+    },
     width: 692,
     height: 358,
     alt: {
@@ -46,7 +57,11 @@ const productImagesBySlug: Record<ProductImageSlug, ProductImageAsset> = {
     },
   },
   "social-commerce-private-domain": {
-    src: productSocial,
+    src: {
+      "zh-CN": productSocial,
+      "en-US": productSocialIntl,
+      "ru-RU": productSocialIntl,
+    },
     width: 692,
     height: 356,
     alt: {
@@ -171,7 +186,7 @@ function getProductImage(slug: string): ProductImageAsset | undefined {
                 >
                   <Image
                     class="product-detail__image"
-                    src={productImage.src}
+                    src={productImage.src[page.locale]}
                     alt={productImage.alt[page.locale]}
                     width={productImage.width}
                     height={productImage.height}

@@ -1,7 +1,9 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import homeOperationsHubIntl from "../assets/home-operations-hub-intl.svg";
 import homeOperationsHub from "../assets/home-operations-hub.png";
+import homeProductMatrixIntl from "../assets/home-product-matrix-intl.svg";
 import homeProductMatrix from "../assets/home-product-matrix.png";
 import type { HomePageContent } from "../lib/content";
 import type { Locale } from "../lib/i18n";
@@ -30,7 +32,7 @@ const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA"
 type HomeImageKey = "productMatrix" | "operationsHub";
 
 interface HomeImageAsset {
-  src: ImageMetadata;
+  src: Record<Locale, ImageMetadata>;
   width: number;
   height: number;
   alt: Record<Locale, string>;
@@ -38,7 +40,11 @@ interface HomeImageAsset {
 
 const homeImages: Record<HomeImageKey, HomeImageAsset> = {
   productMatrix: {
-    src: homeProductMatrix,
+    src: {
+      "zh-CN": homeProductMatrix,
+      "en-US": homeProductMatrixIntl,
+      "ru-RU": homeProductMatrixIntl,
+    },
     width: 692,
     height: 361,
     alt: {
@@ -48,7 +54,11 @@ const homeImages: Record<HomeImageKey, HomeImageAsset> = {
     },
   },
   operationsHub: {
-    src: homeOperationsHub,
+    src: {
+      "zh-CN": homeOperationsHub,
+      "en-US": homeOperationsHubIntl,
+      "ru-RU": homeOperationsHubIntl,
+    },
     width: 692,
     height: 358,
     alt: {
@@ -87,7 +97,7 @@ const homeImages: Record<HomeImageKey, HomeImageAsset> = {
     <div class="home-section__visual home-section__visual--product-matrix">
       <Image
         class="home-section__image"
-        src={homeImages.productMatrix.src}
+        src={homeImages.productMatrix.src[page.locale]}
         alt={homeImages.productMatrix.alt[page.locale]}
         width={homeImages.productMatrix.width}
         height={homeImages.productMatrix.height}
@@ -120,7 +130,7 @@ const homeImages: Record<HomeImageKey, HomeImageAsset> = {
     <div class="home-section__visual home-section__visual--operations-hub">
       <Image
         class="home-section__image"
-        src={homeImages.operationsHub.src}
+        src={homeImages.operationsHub.src[page.locale]}
         alt={homeImages.operationsHub.alt[page.locale]}
         width={homeImages.operationsHub.width}
         height={homeImages.operationsHub.height}
