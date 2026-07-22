@@ -59,10 +59,12 @@ const labels: Record<Locale, { navigation: string; contact: string; compliance: 
             <span>{labels[locale].email}</span>
             <a class="site-footer__link" href={siteConfig.emailHref}>{siteConfig.email}</a>
           </li>
-          {siteConfig.supportChannels.map((channel) => (
+          {siteConfig.footerSupportChannels.map((channel) => (
             <li data-footer-channel={channel.key}>
               <span>{channel.label}</span>
-              <span>{channel.value}</span>
+              <span class:list={["site-footer__channel-value", channel.status !== "confirmed" && "site-footer__channel-value--pending"]}>
+                {channel.value}
+              </span>
             </li>
           ))}
         </ul>
@@ -70,6 +72,7 @@ const labels: Record<Locale, { navigation: string; contact: string; compliance: 
 
       <section class="site-footer__column" aria-labelledby="site-footer-compliance">
         <h2 id="site-footer-compliance" class="site-footer__heading">{labels[locale].compliance}</h2>
+        <p class="site-footer__text site-footer__text--compliance">{siteConfig.icpText}</p>
         <p class="site-footer__text">{copyrightText}</p>
       </section>
     </div>

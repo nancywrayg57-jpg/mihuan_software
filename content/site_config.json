@@ -27,7 +27,7 @@
       {
         "key": "dingtalk",
         "label": "钉钉客服",
-        "value": "账号待配置",
+        "value": "待补充",
         "status": "pending_confirmation"
       }
     ],
@@ -47,7 +47,7 @@
       {
         "key": "dingtalk",
         "label": "DingTalk Support",
-        "value": "accounts pending configuration",
+        "value": "to be added",
         "status": "pending_confirmation"
       }
     ],
@@ -67,7 +67,7 @@
       {
         "key": "dingtalk",
         "label": "Поддержка DingTalk",
-        "value": "аккаунты ожидают конфигурации",
+        "value": "будет добавлено",
         "status": "pending_confirmation"
       }
     ]
@@ -78,9 +78,9 @@
     "ru-RU": "marketing@honeybadgersoft.com"
   },
   "icp_text": {
-    "zh-CN": "ICP 备案信息待确认",
-    "en-US": "ICP filing information pending confirmation",
-    "ru-RU": "информация о регистрации ICP ожидает подтверждения"
+    "zh-CN": "ICP 备案信息待补充",
+    "en-US": "ICP filing information to be added",
+    "ru-RU": "информация о регистрации ICP будет добавлена"
   },
   "copyright_text": {
     "zh-CN": "版权信息待确认",

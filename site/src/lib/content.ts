@@ -130,6 +130,7 @@ export interface SiteConfigView {
   brandName: string;
   relationStatement: string;
   supportChannels: SupportChannelContent[];
+  footerSupportChannels: SupportChannelContent[];
   email: string;
   emailHref: string;
   icpText: string;
@@ -588,6 +589,7 @@ export function getSiteConfig(locale: Locale): SiteConfigView {
       "site_config.relation_statement",
     ),
     supportChannels: siteConfig.supportChannels[locale].filter(isConfirmedSupportChannel),
+    footerSupportChannels: siteConfig.supportChannels[locale],
     email,
     emailHref: `mailto:${email}`,
     icpText: getLocalizedString(siteConfig.icpText, locale, "site_config.icp_text"),
