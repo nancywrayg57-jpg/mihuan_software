@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatDate } from "./date";
 import {
+  getNewsDetailPath,
   getProductDetailPath,
   getPagePath,
   isPageKey,
@@ -98,6 +99,7 @@ interface NewsArticleContent {
   summary: LocalizedString;
   publishDate: string;
   cover: LocalizedString;
+  body: LocalizedStringList;
 }
 
 interface JobPostingContent {
@@ -199,6 +201,15 @@ export interface NewsPageContent {
   routes: NewsRoutes;
 }
 
+export interface NewsDetailPageContent {
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: NewsPageLabels;
+  article: NewsArticleDetailView;
+  routes: NewsRoutes;
+}
+
 export interface CareersPageContent {
   siteConfig: SiteConfigView;
   seo: PageSeoView;
@@ -276,6 +287,11 @@ export interface NewsArticleView {
   summary: string;
   publishDate: string;
   formattedPublishDate: string;
+  href: string;
+}
+
+export interface NewsArticleDetailView extends NewsArticleView {
+  body: string[];
 }
 
 export interface NewsCategoryView {
@@ -397,7 +413,6 @@ export interface NewsPageLabels {
   detailStatusLabel: string;
   detailPending: string;
   detailTemplateTitle: string;
-  detailTemplateBody: string;
   contactTitle: string;
   contactBody: string;
   contactPrimary: string;
@@ -456,7 +471,7 @@ export function getHomePageContent(locale: Locale): HomePageContent {
     newsPreview: getHomeSection("news_preview", locale),
     careersPreview: getHomeSection("careers_preview", locale),
     products: getProductPreviews(locale, routes.products),
-    newsArticles: getNewsPreviews(locale, routes.news),
+    newsArticles: getNewsPreviews(locale),
     jobPostings: getJobPreviews(locale),
     routes,
   };
@@ -525,6 +540,25 @@ export function getNewsPageContent(locale: Locale): NewsPageContent {
     articles: getNewsArticles(locale),
     routes,
   };
+}
+
+export function getNewsDetailPageContent(locale: Locale, slug: string): NewsDetailPageContent {
+  const entry = getNewsEntry(slug);
+  const article = getNewsArticleDetailView(entry, locale);
+  const routes = getNewsRoutes(locale);
+
+  return {
+    siteConfig: getSiteConfig(locale),
+    seo: getNewsDetailSeo(entry, locale),
+    breadcrumbs: getNewsDetailBreadcrumbs(article, locale),
+    labels: getNewsPageLabels(locale),
+    article,
+    routes,
+  };
+}
+
+export function getNewsSlugs(): string[] {
+  return newsArticleEntries.map((entry) => entry.slug);
 }
 
 export function getCareersPageContent(locale: Locale): CareersPageContent {
@@ -773,7 +807,7 @@ function getProductDetailBreadcrumbs(
   ];
 }
 
-function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
+function getNewsPreviews(locale: Locale): NewsPreviewView[] {
   return getSortedNewsArticleEntries()
     .slice(0, 3)
     .map((entry) => ({
@@ -783,27 +817,12 @@ function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
       summary: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
       publishDate: entry.publishDate,
       formattedPublishDate: formatDate(entry.publishDate, locale),
-      href: newsHref,
+      href: getNewsDetailPath(entry.slug, locale),
     }));
 }
 
 function getNewsArticles(locale: Locale): NewsArticleView[] {
-  return getSortedNewsArticleEntries().map((entry) => {
-    const category = getLocalizedString(entry.category, locale, `news_articles.${entry.slug}.category`);
-    const categoryKey = toDataSlug(
-      getLocalizedString(entry.category, "en-US", `news_articles.${entry.slug}.category`),
-    );
-
-    return {
-      slug: entry.slug,
-      categoryKey,
-      category,
-      title: getLocalizedString(entry.title, locale, `news_articles.${entry.slug}.title`),
-      summary: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
-      publishDate: entry.publishDate,
-      formattedPublishDate: formatDate(entry.publishDate, locale),
-    };
-  });
+  return getSortedNewsArticleEntries().map((entry) => getNewsArticleView(entry, locale));
 }
 
 function getNewsCategories(locale: Locale): NewsCategoryView[] {
@@ -831,6 +850,76 @@ function getSortedNewsArticleEntries(): NewsArticleContent[] {
     return getDateTimestamp(right.publishDate, `news_articles.${right.slug}.publish_date`) -
       getDateTimestamp(left.publishDate, `news_articles.${left.slug}.publish_date`);
   });
+}
+
+function getNewsEntry(slug: string): NewsArticleContent {
+  const entry = newsArticleEntries.find((article) => article.slug === slug);
+  if (!entry) {
+    throw new Error(`Missing news article entry for slug "${slug}"`);
+  }
+
+  return entry;
+}
+
+function getNewsArticleView(entry: NewsArticleContent, locale: Locale): NewsArticleView {
+  const category = getLocalizedString(entry.category, locale, `news_articles.${entry.slug}.category`);
+  const categoryKey = toDataSlug(
+    getLocalizedString(entry.category, "en-US", `news_articles.${entry.slug}.category`),
+  );
+
+  return {
+    slug: entry.slug,
+    categoryKey,
+    category,
+    title: getLocalizedString(entry.title, locale, `news_articles.${entry.slug}.title`),
+    summary: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
+    publishDate: entry.publishDate,
+    formattedPublishDate: formatDate(entry.publishDate, locale),
+    href: getNewsDetailPath(entry.slug, locale),
+  };
+}
+
+function getNewsArticleDetailView(
+  entry: NewsArticleContent,
+  locale: Locale,
+): NewsArticleDetailView {
+  return {
+    ...getNewsArticleView(entry, locale),
+    body: getLocalizedStringList(entry.body, locale, `news_articles.${entry.slug}.body`),
+  };
+}
+
+function getNewsDetailSeo(entry: NewsArticleContent, locale: Locale): PageSeoView {
+  const alternates = locales.reduce<Record<Locale, string>>((result, alternateLocale) => {
+    result[alternateLocale] = getNewsDetailPath(entry.slug, alternateLocale);
+    return result;
+  }, {} as Record<Locale, string>);
+
+  return {
+    title: getLocalizedString(entry.title, locale, `news_articles.${entry.slug}.title`),
+    description: getLocalizedString(entry.summary, locale, `news_articles.${entry.slug}.summary`),
+    canonicalPath: alternates[locale],
+    alternates,
+  };
+}
+
+function getNewsDetailBreadcrumbs(
+  article: NewsArticleDetailView,
+  locale: Locale,
+): BreadcrumbItemView[] {
+  return [
+    {
+      label: getNavigationLabel("home", locale),
+      href: getPagePath("home", locale),
+    },
+    {
+      label: getNavigationLabel("news", locale),
+      href: getPagePath("news", locale),
+    },
+    {
+      label: article.title,
+    },
+  ];
 }
 
 function getJobPreviews(locale: Locale): JobPreviewView[] {
@@ -1038,6 +1127,7 @@ function parseNewsArticleEntries(value: unknown): NewsArticleContent[] {
       summary: toLocalizedString(record.summary, `news_articles[${index}].summary`),
       publishDate: toDateString(record.publish_date, `news_articles[${index}].publish_date`),
       cover: toLocalizedString(record.cover, `news_articles[${index}].cover`),
+      body: toLocalizedStringList(record.body, `news_articles[${index}].body`),
     };
   });
 }
@@ -1469,10 +1559,9 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
       listTitle: "资讯列表",
       coverSlotLabel: "封面位结构预留",
       coverPending: "授权封面素材待确认",
-      detailStatusLabel: "详情状态",
-      detailPending: "详情页待正式正文确认后另行 Issue。",
-      detailTemplateTitle: "详情模板预留",
-      detailTemplateBody: "当前仅在列表项保留 data-slug 与详情状态，不链接到不存在的详情路由。",
+      detailStatusLabel: "详情页",
+      detailPending: "查看详情",
+      detailTemplateTitle: "文章正文",
       contactTitle: "咨询新闻与合作信息",
       contactBody: "如需了解产品动态、企业活动或技术分享，请通过关于我们页面的联系锚点、页脚邮箱或全局客服浮层联系。",
       contactPrimary: "前往联系锚点",
@@ -1491,11 +1580,9 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
       listTitle: "Article List",
       coverSlotLabel: "Reserved cover slot",
       coverPending: "Authorized cover asset pending confirmation",
-      detailStatusLabel: "Detail Status",
-      detailPending: "Detail pages will be handled in a later Issue after formal body content is confirmed.",
-      detailTemplateTitle: "Detail Template Reserved",
-      detailTemplateBody:
-        "The list keeps data-slug and detail status only, without linking to nonexistent detail routes.",
+      detailStatusLabel: "Detail Page",
+      detailPending: "View Details",
+      detailTemplateTitle: "Article Body",
       contactTitle: "Consult News and Cooperation Information",
       contactBody:
         "For product updates, company activities or technical sharing, use the About contact anchor, footer email or global support panel.",
@@ -1515,11 +1602,9 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
       listTitle: "Список материалов",
       coverSlotLabel: "Зарезервированный блок обложки",
       coverPending: "Авторизованный материал обложки ожидает подтверждения",
-      detailStatusLabel: "Статус деталей",
-      detailPending: "Страницы деталей будут оформлены отдельным Issue после подтверждения полного текста.",
-      detailTemplateTitle: "Шаблон деталей зарезервирован",
-      detailTemplateBody:
-        "В списке сохранены только data-slug и статус деталей, без ссылок на несуществующие маршруты.",
+      detailStatusLabel: "Страница материала",
+      detailPending: "Смотреть детали",
+      detailTemplateTitle: "Текст материала",
       contactTitle: "Консультация по новостям и сотрудничеству",
       contactBody:
         "Для обновлений продуктов, мероприятий компании или технических материалов используйте контактный якорь на странице о компании, почту в подвале или глобальную панель поддержки.",

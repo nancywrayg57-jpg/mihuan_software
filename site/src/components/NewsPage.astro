@@ -67,23 +67,17 @@ const { page } = Astro.props;
               <span>{article.category}</span>
               <time datetime={article.publishDate}>{article.formattedPublishDate}</time>
             </p>
-            <h3 class="news-list__title">{article.title}</h3>
+            <h3 class="news-list__title">
+              <a class="news-list__title-link" href={article.href}>{article.title}</a>
+            </h3>
             <p class="news-list__summary">{article.summary}</p>
             <p class="news-list__detail-status" data-detail-slot={article.slug}>
               <span>{page.labels.detailStatusLabel}</span>
-              {page.labels.detailPending}
+              <a class="news-list__detail-link" href={article.href}>{page.labels.detailPending}</a>
             </p>
           </div>
         </article>
       ))}
-    </div>
-  </section>
-
-  <section class="news-section news-detail-template" aria-labelledby="news-detail-template-title" data-news-module="detail-template">
-    <div class="news-section__header">
-      <p class="news-section__eyebrow">{page.labels.detailStatusLabel}</p>
-      <h2 id="news-detail-template-title" class="news-section__title">{page.labels.detailTemplateTitle}</h2>
-      <p class="news-section__intro">{page.labels.detailTemplateBody}</p>
     </div>
   </section>
 

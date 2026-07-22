@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
-import { getPageSeo, getProductSlugs } from "../lib/content";
+import { getNewsSlugs, getPageSeo, getProductSlugs } from "../lib/content";
 import {
+  getNewsDetailPath,
   getProductDetailPath,
   locales,
   pageKeys,
@@ -28,7 +29,10 @@ export const GET: APIRoute = ({ site }) => {
   const productEntries = getProductSlugs().flatMap((slug) =>
     locales.map((locale) => getProductSitemapEntry(slug, locale, origin)),
   );
-  const entries = [...pageEntries, ...productEntries];
+  const newsEntries = getNewsSlugs().flatMap((slug) =>
+    locales.map((locale) => getNewsSitemapEntry(slug, locale, origin)),
+  );
+  const entries = [...pageEntries, ...productEntries, ...newsEntries];
 
   return new Response(renderSitemap(entries), {
     headers: {
@@ -69,6 +73,24 @@ function getProductSitemapEntry(slug: string, locale: Locale, origin: string): S
       {
         hreflang: "x-default",
         href: toAbsoluteUrl(getProductDetailPath(slug, "zh-CN"), origin),
+      },
+    ],
+  };
+}
+
+function getNewsSitemapEntry(slug: string, locale: Locale, origin: string): SitemapEntry {
+  const localeAlternates = locales.map<SitemapAlternate>((alternateLocale) => ({
+    hreflang: alternateLocale,
+    href: toAbsoluteUrl(getNewsDetailPath(slug, alternateLocale), origin),
+  }));
+
+  return {
+    loc: toAbsoluteUrl(getNewsDetailPath(slug, locale), origin),
+    alternates: [
+      ...localeAlternates,
+      {
+        hreflang: "x-default",
+        href: toAbsoluteUrl(getNewsDetailPath(slug, "zh-CN"), origin),
       },
     ],
   };

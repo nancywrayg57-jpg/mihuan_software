@@ -1,0 +1,35 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import NewsDetailPage from "../../components/NewsDetailPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getNewsDetailPageContent, getNewsSlugs } from "../../lib/content";
+import type { Locale } from "../../lib/i18n";
+
+export function getStaticPaths() {
+  return getNewsSlugs().map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const locale: Locale = "zh-CN";
+const { slug } = Astro.params;
+
+if (!slug) {
+  throw new Error("Missing news slug for zh-CN news detail page.");
+}
+
+const page = getNewsDetailPageContent(locale, slug);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="news"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <NewsDetailPage page={page} />
+</BaseLayout>

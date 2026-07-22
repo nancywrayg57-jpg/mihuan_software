@@ -1665,6 +1665,21 @@ a {
   overflow-wrap: anywhere;
 }
 
+.news-list__title-link,
+.news-list__detail-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.news-list__title-link:hover,
+.news-list__title-link:focus-visible,
+.news-list__detail-link:hover,
+.news-list__detail-link:focus-visible {
+  color: var(--color-blue-600);
+  text-decoration: underline;
+  outline: none;
+}
+
 .news-list__summary,
 .news-list__detail-status {
   margin: 0;
@@ -1685,9 +1700,87 @@ a {
   font-weight: 700;
 }
 
+.news-list__detail-link {
+  color: var(--color-blue-700);
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
 .news-detail-template {
   padding: var(--space-4);
   background: var(--color-blue-50);
+}
+
+.news-detail-page__article {
+  display: grid;
+}
+
+.news-detail-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.34fr);
+}
+
+.news-detail-hero__date-card {
+  display: grid;
+  gap: var(--space-1);
+  align-content: center;
+}
+
+.news-detail-hero__date-card time {
+  color: var(--color-body);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.news-detail-hero__date-card strong {
+  color: var(--color-blue-600);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-cover__slot,
+.news-detail-body__content {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.news-detail-cover__slot {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  padding: var(--space-4);
+  border-style: dashed;
+}
+
+.news-detail-cover__slot span {
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-body__content {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.news-detail-body__content p {
+  margin: 0;
+  color: var(--color-body);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.news-detail-page__return {
+  margin-top: var(--space-4);
 }
 
 .news-contact {
@@ -3182,6 +3275,12 @@ a {
 
   .button {
     width: 100%;
+  }
+
+  .news-detail-page .news-hero__actions,
+  .news-detail-page__return,
+  .news-detail-page .news-contact__actions {
+    padding-right: 76px;
   }
 
   .site-footer {
