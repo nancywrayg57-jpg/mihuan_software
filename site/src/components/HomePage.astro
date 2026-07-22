@@ -1,5 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import homeOperationsHub from "../assets/home-operations-hub.png";
+import homeProductMatrix from "../assets/home-product-matrix.png";
 import type { HomePageContent } from "../lib/content";
+import type { Locale } from "../lib/i18n";
 
 interface Props {
   page: HomePageContent;
@@ -21,6 +26,38 @@ const productCta = requireText(page.productMatrix.cta[0], "product matrix CTA");
 const brandCta = requireText(page.brandRelationship.cta[0], "brand relationship CTA");
 const newsCta = requireText(page.newsPreview.cta[0], "news preview CTA");
 const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA");
+
+type HomeImageKey = "productMatrix" | "operationsHub";
+
+interface HomeImageAsset {
+  src: ImageMetadata;
+  width: number;
+  height: number;
+  alt: Record<Locale, string>;
+}
+
+const homeImages: Record<HomeImageKey, HomeImageAsset> = {
+  productMatrix: {
+    src: homeProductMatrix,
+    width: 692,
+    height: 361,
+    alt: {
+      "zh-CN": "数字化业务产品矩阵三联图",
+      "en-US": "Three-panel digital business product matrix illustration",
+      "ru-RU": "Иллюстрация матрицы цифровых бизнес-продуктов из трех блоков",
+    },
+  },
+  operationsHub: {
+    src: homeOperationsHub,
+    width: 692,
+    height: 358,
+    alt: {
+      "zh-CN": "跨境电商数字化运营中台四象限图",
+      "en-US": "Four-quadrant digital operations hub illustration for cross-border commerce",
+      "ru-RU": "Иллюстрация четырехквадрантного операционного центра для кроссбордерной торговли",
+    },
+  },
+};
 ---
 
 <main class="home-page">
@@ -47,6 +84,17 @@ const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA"
       <p class="home-section__eyebrow">{page.productMatrix.subheadline}</p>
       <h2 id="products-title" class="home-section__title">{page.productMatrix.headline}</h2>
     </div>
+    <div class="home-section__visual home-section__visual--product-matrix">
+      <Image
+        class="home-section__image"
+        src={homeImages.productMatrix.src}
+        alt={homeImages.productMatrix.alt[page.locale]}
+        width={homeImages.productMatrix.width}
+        height={homeImages.productMatrix.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
     <div class="product-grid" data-product-count={page.products.length}>
       {page.products.map((product) => (
         <article class="product-card" data-product={product.slug}>
@@ -69,6 +117,17 @@ const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA"
       <h2 id="trust-title" class="home-section__title">{page.brandRelationship.headline}</h2>
     </div>
     <p class="home-trust__relation">{page.siteConfig.relationStatement}</p>
+    <div class="home-section__visual home-section__visual--operations-hub">
+      <Image
+        class="home-section__image"
+        src={homeImages.operationsHub.src}
+        alt={homeImages.operationsHub.alt[page.locale]}
+        width={homeImages.operationsHub.width}
+        height={homeImages.operationsHub.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
     <div class="trust-grid">
       {page.brandRelationship.body.map((item) => (
         <article class="trust-card">
