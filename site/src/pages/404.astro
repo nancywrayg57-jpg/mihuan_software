@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSiteConfig } from "../lib/content";
+import type { Locale } from "../lib/i18n";
+
+const locale: Locale = "zh-CN";
+const siteConfig = getSiteConfig(locale);
+const title = "页面不存在 / Page Not Found / Страница не найдена";
+const description = "页面不存在 / Page not found / Страница не найдена，请返回对应语言首页继续浏览。";
+const notFoundAlternates: Record<Locale, string> = {
+  "zh-CN": "/404",
+  "en-US": "/404",
+  "ru-RU": "/404",
+};
+const homeEntries = [
+  {
+    lang: "zh-CN",
+    title: "页面不存在",
+    body: "你访问的页面不存在或地址已变更。",
+    href: "/",
+    cta: "返回中文首页",
+  },
+  {
+    lang: "en-US",
+    title: "Page Not Found",
+    body: "The page you requested does not exist or the address has changed.",
+    href: "/en/",
+    cta: "Go to English Home",
+  },
+  {
+    lang: "ru-RU",
+    title: "Страница не найдена",
+    body: "Запрошенная страница не существует или адрес был изменен.",
+    href: "/ru/",
+    cta: "На русскую главную",
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="home"
+  title={title}
+  description={description}
+  canonicalPath="/404"
+  alternates={notFoundAlternates}
+  siteConfig={siteConfig}
+  noindex
+>
+  <main class="not-found-page" aria-labelledby="not-found-title">
+    <section class="not-found-section">
+      <p class="not-found-section__eyebrow">404</p>
+      <h1 id="not-found-title" class="not-found-section__title">{title}</h1>
+      <div class="not-found-grid" aria-label="Homepage links">
+        {homeEntries.map((entry) => (
+          <article class="not-found-card" lang={entry.lang}>
+            <h2>{entry.title}</h2>
+            <p>{entry.body}</p>
+            <a class="button button--primary" href={entry.href}>{entry.cta}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
