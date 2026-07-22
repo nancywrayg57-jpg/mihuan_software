@@ -752,22 +752,24 @@ a {
   position: sticky;
   top: var(--header-height);
   z-index: 10;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: stretch;
   gap: var(--space-1);
-  overflow-x: auto;
+  overflow-x: visible;
   padding: var(--space-2) 0;
   background: var(--color-background);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
-  scrollbar-width: thin;
 }
 
 .products-anchor-nav a {
-  flex: 0 0 auto;
-  max-width: 260px;
+  min-width: 0;
+  max-width: 100%;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 8px 12px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
@@ -776,6 +778,7 @@ a {
   font-family: var(--font-heading);
   font-size: 0.9rem;
   line-height: 1.35;
+  text-align: center;
   text-decoration: none;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -2171,11 +2174,13 @@ a {
 
   .products-anchor-nav {
     top: var(--header-height);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: var(--space-1) 0;
   }
 
   .products-anchor-nav a {
-    max-width: 220px;
+    max-width: none;
+    padding: 8px 10px;
   }
 
   .products-overview-card {
