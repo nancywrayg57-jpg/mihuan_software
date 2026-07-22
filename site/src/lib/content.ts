@@ -141,6 +141,7 @@ export interface PageSeoView {
 }
 
 export interface HomePageContent {
+  locale: Locale;
   siteConfig: SiteConfigView;
   seo: PageSeoView;
   hero: HomeSectionView;
@@ -155,6 +156,7 @@ export interface HomePageContent {
 }
 
 export interface ProductsPageContent {
+  locale: Locale;
   siteConfig: SiteConfigView;
   seo: PageSeoView;
   breadcrumbs: BreadcrumbItemView[];
@@ -425,6 +427,7 @@ export function getHomePageContent(locale: Locale): HomePageContent {
   const routes = getHomeRoutes(locale);
 
   return {
+    locale,
     siteConfig: getSiteConfig(locale),
     seo: getPageSeo("home", locale),
     hero: getHomeSection("hero", locale),
@@ -443,6 +446,7 @@ export function getProductsPageContent(locale: Locale): ProductsPageContent {
   const routes = getProductsRoutes(locale);
 
   return {
+    locale,
     siteConfig: getSiteConfig(locale),
     seo: getPageSeo("products", locale),
     breadcrumbs: getBreadcrumbs("products", locale),
