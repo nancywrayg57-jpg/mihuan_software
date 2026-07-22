@@ -128,6 +128,7 @@ export interface SiteConfigView {
   relationStatement: string;
   supportChannels: SupportChannelContent[];
   email: string;
+  emailHref: string;
   icpText: string;
   copyrightText: string;
 }
@@ -496,6 +497,8 @@ export function getCareersPageContent(locale: Locale): CareersPageContent {
 }
 
 export function getSiteConfig(locale: Locale): SiteConfigView {
+  const email = getLocalizedString(siteConfig.email, locale, "site_config.email");
+
   return {
     domain: siteConfig.domain,
     brandName: getLocalizedString(siteConfig.brandName, locale, "site_config.brand_name"),
@@ -504,8 +507,9 @@ export function getSiteConfig(locale: Locale): SiteConfigView {
       locale,
       "site_config.relation_statement",
     ),
-    supportChannels: siteConfig.supportChannels[locale],
-    email: getLocalizedString(siteConfig.email, locale, "site_config.email"),
+    supportChannels: siteConfig.supportChannels[locale].filter(isConfirmedSupportChannel),
+    email,
+    emailHref: `mailto:${email}`,
     icpText: getLocalizedString(siteConfig.icpText, locale, "site_config.icp_text"),
     copyrightText: getLocalizedString(
       siteConfig.copyrightText,
@@ -513,6 +517,20 @@ export function getSiteConfig(locale: Locale): SiteConfigView {
       "site_config.copyright_text",
     ),
   };
+}
+
+function isConfirmedSupportChannel(channel: SupportChannelContent): boolean {
+  return channel.status === "confirmed";
+}
+
+const stalePublicMaterialPlaceholderPattern = /ICP|备案|copyright|版权|авторск/i;
+
+function filterStalePublicMaterialPlaceholders(sectionKey: HomeSectionKey, body: string[]): string[] {
+  if (sectionKey !== "brand_relationship") {
+    return body;
+  }
+
+  return body.filter((item) => !stalePublicMaterialPlaceholderPattern.test(item));
 }
 
 export function getNavigation(locale: Locale, currentPageKey: PageKey): NavigationItemView[] {
@@ -608,7 +626,10 @@ function getHomeSection(sectionKey: HomeSectionKey, locale: Locale): HomeSection
       locale,
       `home_sections.${sectionKey}.subheadline`,
     ),
-    body: getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
+    body: filterStalePublicMaterialPlaceholders(
+      sectionKey,
+      getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
+    ),
     media: getLocalizedString(entry.media, locale, `home_sections.${sectionKey}.media`),
     cta: getLocalizedText(entry.cta, locale, `home_sections.${sectionKey}.cta`),
   };
@@ -1221,7 +1242,7 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       materialPending: "暂无授权图片资产，当前仅保留结构化素材位。",
       detailReturnLabel: "返回产品导航",
       contactTitle: "咨询产品与服务",
-      contactBody: "客服账号仍待配置，可通过关于我们页面和全局客服浮层查看当前联系信息状态。",
+      contactBody: "可通过关于我们页面、页脚邮箱或全局客服浮层查看当前公开联系方式。",
       contactPrimary: "查看关于我们",
       contactSecondary: "返回产品矩阵",
     },
@@ -1245,7 +1266,7 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       detailReturnLabel: "Back to Product Navigation",
       contactTitle: "Consult Products and Services",
       contactBody:
-        "Support accounts are still pending configuration. Use the About page and global support panel to review the current contact status.",
+        "Use the About page, footer email or global support panel to review the current public contact channels.",
       contactPrimary: "View About Page",
       contactSecondary: "Back to Product Matrix",
     },
@@ -1269,7 +1290,7 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       detailReturnLabel: "Вернуться к навигации по продуктам",
       contactTitle: "Консультация по продуктам и услугам",
       contactBody:
-        "Аккаунты поддержки еще ожидают настройки. Текущий статус контактов можно посмотреть на странице о компании и в глобальной панели поддержки.",
+        "Актуальные публичные контакты доступны на странице о компании, в почте в подвале и в глобальной панели поддержки.",
       contactPrimary: "О компании",
       contactSecondary: "Назад к матрице продуктов",
     },
@@ -1290,9 +1311,9 @@ function getAboutPageLabels(locale: Locale): AboutPageLabels {
       companyBackgroundTitle: "企业背景介绍",
       entityStatementTitle: "公司主体说明",
       contactTitle: "联系我们",
-      contactBody: "客服账号、线下联系信息和企业邮箱仍按内容配置展示待确认状态，不提供假表单或假外链。",
+      contactBody: "页面仅展示管理员确认的公开邮箱、微信与 QQ 联系方式，不提供假表单或未确认渠道。",
       emailLabel: "对外邮箱",
-      supportChannelsTitle: "客服三通道",
+      supportChannelsTitle: "客服渠道",
       offlineInfoTitle: "线下联系信息",
       offlineInfoPending: "线下地址、电话与办公接待信息待管理员确认。",
       supportStatusLabel: "状态",
@@ -1309,9 +1330,9 @@ function getAboutPageLabels(locale: Locale): AboutPageLabels {
       entityStatementTitle: "Company Entity Statement",
       contactTitle: "Contact Us",
       contactBody:
-        "Support accounts, offline contact details and the corporate mailbox are shown from configured pending content, with no fake form or fake external link.",
+        "This page only shows administrator-confirmed public email, WeChat and QQ contact details, with no fake form or unconfirmed channel.",
       emailLabel: "Public Email",
-      supportChannelsTitle: "Three Support Channels",
+      supportChannelsTitle: "Support Channels",
       offlineInfoTitle: "Offline Contact Information",
       offlineInfoPending:
         "Offline address, phone number and office reception information are pending administrator confirmation.",
@@ -1329,9 +1350,9 @@ function getAboutPageLabels(locale: Locale): AboutPageLabels {
       entityStatementTitle: "Описание юридического субъекта",
       contactTitle: "Связаться с нами",
       contactBody:
-        "Аккаунты поддержки, офлайн-контакты и корпоративная почта отображаются как ожидающие подтверждения, без фиктивных форм и внешних ссылок.",
+        "На странице показаны только подтвержденные администратором публичная почта, WeChat и QQ, без фиктивных форм и неподтвержденных каналов.",
       emailLabel: "Публичная почта",
-      supportChannelsTitle: "Три канала поддержки",
+      supportChannelsTitle: "Каналы поддержки",
       offlineInfoTitle: "Офлайн-контактная информация",
       offlineInfoPending:
         "Офлайн-адрес, телефон и информация о приеме в офисе ожидают подтверждения администратора.",
@@ -1362,7 +1383,7 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
       detailTemplateTitle: "详情模板预留",
       detailTemplateBody: "当前仅在列表项保留 data-slug 与详情状态，不链接到不存在的详情路由。",
       contactTitle: "咨询新闻与合作信息",
-      contactBody: "如需了解产品动态、企业活动或技术分享，请通过关于我们页面的联系锚点或全局客服浮层查看当前联系方式状态。",
+      contactBody: "如需了解产品动态、企业活动或技术分享，请通过关于我们页面的联系锚点、页脚邮箱或全局客服浮层联系。",
       contactPrimary: "前往联系锚点",
       contactSecondary: "返回资讯列表",
     },
@@ -1386,7 +1407,7 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
         "The list keeps data-slug and detail status only, without linking to nonexistent detail routes.",
       contactTitle: "Consult News and Cooperation Information",
       contactBody:
-        "For product updates, company activities or technical sharing, use the About contact anchor or the global support panel to review the current contact status.",
+        "For product updates, company activities or technical sharing, use the About contact anchor, footer email or global support panel.",
       contactPrimary: "Go to Contact Anchor",
       contactSecondary: "Back to Article List",
     },
@@ -1410,7 +1431,7 @@ function getNewsPageLabels(locale: Locale): NewsPageLabels {
         "В списке сохранены только data-slug и статус деталей, без ссылок на несуществующие маршруты.",
       contactTitle: "Консультация по новостям и сотрудничеству",
       contactBody:
-        "Для обновлений продуктов, мероприятий компании или технических материалов используйте контактный якорь на странице о компании или глобальную панель поддержки.",
+        "Для обновлений продуктов, мероприятий компании или технических материалов используйте контактный якорь на странице о компании, почту в подвале или глобальную панель поддержки.",
       contactPrimary: "К контактному якорю",
       contactSecondary: "Назад к списку",
     },
@@ -1439,10 +1460,10 @@ function getCareersPageLabels(locale: Locale): CareersPageLabels {
       requirementsTitle: "任职要求",
       applyMethodTitle: "投递方式",
       processTitle: "投递流程",
-      processIntro: "流程文本来自岗位内容配置，不提供假表单或 mailto 链接。",
-      emailTitle: "邮箱占位",
+      processIntro: "流程文本来自岗位内容配置，不提供假表单；投递邮箱使用已确认公开邮箱。",
+      emailTitle: "投递邮箱",
       contactTitle: "投递与联系",
-      contactBody: "企业邮箱账号和客服账号仍待确认，可通过关于我们联系锚点或全局客服浮层查看当前状态。",
+      contactBody: "请通过已确认公开邮箱投递简历，也可通过关于我们联系锚点或全局客服浮层联系。",
       contactPrimary: "前往联系锚点",
       contactSecondary: "返回岗位列表",
       supplementalTitle: "补充内容预留",
@@ -1468,11 +1489,12 @@ function getCareersPageLabels(locale: Locale): CareersPageLabels {
       requirementsTitle: "Requirements",
       applyMethodTitle: "Application Method",
       processTitle: "Application Process",
-      processIntro: "The process text comes from role content configuration, with no fake form or mailto link.",
-      emailTitle: "Mailbox Placeholder",
+      processIntro:
+        "The process text comes from role content configuration, with no fake form; applications use the confirmed public email.",
+      emailTitle: "Application Email",
       contactTitle: "Apply and Contact",
       contactBody:
-        "The enterprise mailbox and support accounts are still pending confirmation. Use the About contact anchor or global support panel to review the current status.",
+        "Send resumes through the confirmed public email, or use the About contact anchor and global support panel.",
       contactPrimary: "Go to Contact Anchor",
       contactSecondary: "Back to Role List",
       supplementalTitle: "Supplemental Content Reserved",
@@ -1498,11 +1520,12 @@ function getCareersPageLabels(locale: Locale): CareersPageLabels {
       requirementsTitle: "Требования",
       applyMethodTitle: "Способ отклика",
       processTitle: "Процесс отклика",
-      processIntro: "Текст процесса взят из конфигурации ролей, без фиктивной формы или mailto-ссылки.",
-      emailTitle: "Почтовый ящик",
+      processIntro:
+        "Текст процесса взят из конфигурации ролей, без фиктивной формы; отклики идут на подтвержденную публичную почту.",
+      emailTitle: "Почта для отклика",
       contactTitle: "Отклик и контакт",
       contactBody:
-        "Корпоративная почта и аккаунты поддержки ожидают подтверждения. Текущий статус можно посмотреть через контактный якорь страницы о компании или глобальную панель поддержки.",
+        "Отправляйте резюме на подтвержденную публичную почту или используйте контактный якорь страницы о компании и глобальную панель поддержки.",
       contactPrimary: "К контактному якорю",
       contactSecondary: "Назад к ролям",
       supplementalTitle: "Дополнительный контент зарезервирован",

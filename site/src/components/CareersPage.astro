@@ -113,7 +113,9 @@ const { page } = Astro.props;
 
   <section id="careers-contact" class="careers-contact" aria-labelledby="careers-contact-title" data-careers-module="contact">
     <div>
-      <p class="careers-section__eyebrow">{page.labels.emailTitle}: {page.siteConfig.email}</p>
+      <p class="careers-section__eyebrow">
+        {page.labels.emailTitle}: <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+      </p>
       <h2 id="careers-contact-title" class="careers-contact__title">{page.labels.contactTitle}</h2>
       <p class="careers-contact__body">{page.labels.contactBody}</p>
     </div>

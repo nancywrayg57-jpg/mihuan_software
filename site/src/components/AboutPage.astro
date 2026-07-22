@@ -79,13 +79,14 @@ const { page } = Astro.props;
     <div class="about-contact__grid">
       <article class="about-contact__card">
         <h3>{page.labels.emailLabel}</h3>
-        <p>{page.siteConfig.email}</p>
+        <p>
+          <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+        </p>
       </article>
       {page.siteConfig.supportChannels.map((channel) => (
         <article class="about-contact__card" data-support-channel={channel.key}>
           <h3>{channel.label}</h3>
           <p>{channel.value}</p>
-          <p>{page.labels.supportStatusLabel}: {channel.status}</p>
         </article>
       ))}
       <article class="about-contact__card about-contact__card--wide">
