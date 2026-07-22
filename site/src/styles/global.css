@@ -501,6 +501,74 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.not-found-page {
+  width: min(100% - var(--space-4), var(--container-max-width));
+  margin: 0 auto;
+  padding: var(--section-space-desktop) 0;
+}
+
+.not-found-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.not-found-section__eyebrow {
+  width: max-content;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-blue-50);
+  color: var(--color-blue-700);
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.not-found-section__title {
+  max-width: 860px;
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.not-found-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.not-found-card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 10px 28px rgb(16 32 51 / 8%);
+}
+
+.not-found-card h2,
+.not-found-card p {
+  margin: 0;
+}
+
+.not-found-card h2 {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.not-found-card p {
+  color: var(--color-muted);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
 .products-page {
   background: var(--color-background);
 }
@@ -1821,6 +1889,7 @@ a {
 
   .home-hero,
   .home-section,
+  .not-found-page,
   .products-hero,
   .products-section,
   .products-contact,
@@ -1846,6 +1915,7 @@ a {
   .careers-brand,
   .careers-job__detail-grid,
   .careers-process,
+  .not-found-grid,
   .home-contact__channels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1931,6 +2001,7 @@ a {
 @media (max-width: 640px) {
   .home-hero,
   .home-section,
+  .not-found-page,
   .products-hero,
   .products-anchor-nav,
   .products-section,
@@ -1956,6 +2027,7 @@ a {
   }
 
   .home-section__title,
+  .not-found-section__title,
   .products-section__title,
   .products-contact__title,
   .about-section__title,
@@ -1984,6 +2056,7 @@ a {
   .careers-brand,
   .careers-job__detail-grid,
   .careers-process,
+  .not-found-grid,
   .home-contact__channels {
     grid-template-columns: 1fr;
   }
