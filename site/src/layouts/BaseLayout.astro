@@ -55,7 +55,7 @@ const navigation = getNavigation(locale, currentPageKey);
     ))}
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
   </head>
-  <body>
+  <body data-page={currentPageKey}>
     <SiteHeader
       locale={locale}
       currentPageKey={currentPageKey}
@@ -64,7 +64,7 @@ const navigation = getNavigation(locale, currentPageKey);
       navigation={navigation}
     />
     <slot />
-    <SiteFooter siteConfig={siteConfig} />
+    <SiteFooter locale={locale} siteConfig={siteConfig} navigation={navigation} />
     <FloatingSupport locale={locale} channels={siteConfig.supportChannels} />
   </body>
 </html>
