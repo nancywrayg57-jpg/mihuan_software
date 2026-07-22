@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { locale, siteConfig, navigation } = Astro.props;
+const buildYear = new Date().getFullYear();
+const copyrightText = `© ${buildYear} ${siteConfig.brandName}`;
 const labels: Record<Locale, { navigation: string; contact: string; compliance: string; email: string }> = {
   "zh-CN": {
     navigation: "站点导航",
@@ -68,14 +70,12 @@ const labels: Record<Locale, { navigation: string; contact: string; compliance: 
 
       <section class="site-footer__column" aria-labelledby="site-footer-compliance">
         <h2 id="site-footer-compliance" class="site-footer__heading">{labels[locale].compliance}</h2>
-        <p class="site-footer__text">{siteConfig.icpText}</p>
-        <p class="site-footer__text">{siteConfig.copyrightText}</p>
+        <p class="site-footer__text">{copyrightText}</p>
       </section>
     </div>
 
     <div class="site-footer__bottom">
-      <span>{siteConfig.copyrightText}</span>
-      <span>{siteConfig.icpText}</span>
+      <span>{copyrightText}</span>
     </div>
   </div>
 </footer>

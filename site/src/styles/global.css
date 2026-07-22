@@ -89,14 +89,12 @@ a {
 }
 
 .site-header__brand {
-  flex: 0 0 auto;
-  max-width: min(238px, 34vw);
+  flex: 0 0 min(246px, 34vw);
+  width: min(246px, 34vw);
+  height: 58px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--color-blue-600);
-  font-family: var(--font-heading);
-  font-weight: 800;
+  overflow: hidden;
   text-decoration: none;
 }
 
@@ -105,43 +103,19 @@ a {
   outline: none;
 }
 
-.site-header__brand:hover,
-.site-header__brand:focus-visible {
-  color: var(--color-blue-700);
+.site-header__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform: scale(1.08);
+  transition: transform 0.2s ease;
 }
 
-.site-header__brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  border: 2px solid currentColor;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.site-header__brand-text {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  line-height: 1.05;
-}
-
-.site-header__brand-text strong {
-  max-width: 190px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.site-header__brand-text small {
-  margin-top: 4px;
-  color: var(--color-muted);
-  font-size: 11px;
-  font-weight: 700;
+.site-header__brand:hover .site-header__logo,
+.site-header__brand:focus-visible .site-header__logo {
+  transform: scale(1.12);
 }
 
 .site-header__menu-toggle {
@@ -2062,11 +2036,13 @@ a {
   }
 
   .site-header__brand {
-    max-width: min(220px, 58vw);
+    flex-basis: min(220px, 58vw);
+    width: min(220px, 58vw);
+    height: 52px;
   }
 
   .site-header__logo {
-    max-height: 48px;
+    height: 100%;
   }
 
   .site-header__menu-toggle {
@@ -2892,7 +2868,9 @@ a {
   }
 
   .site-header__brand {
-    max-width: min(220px, 56vw);
+    flex-basis: min(220px, 56vw);
+    width: min(220px, 56vw);
+    height: 52px;
   }
 
   .site-header__menu-body {
