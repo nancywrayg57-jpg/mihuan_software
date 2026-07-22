@@ -117,7 +117,12 @@ function getProductImage(slug: string): ProductImageAsset | undefined {
               {product.scenarios.map((scenario) => <li>{scenario}</li>)}
             </ul>
           </div>
-          <a class="product-card__link" href={`#${product.anchorId}`}>{product.cta}</a>
+          <div class="products-overview-card__actions">
+            <a class="product-card__link" href={`#${product.anchorId}`}>{page.labels.inPageDetailLabel}</a>
+            <a class="product-card__link product-card__link--detail" href={product.detailHref}>
+              {page.labels.detailPageLabel}
+            </a>
+          </div>
         </article>
       ))}
     </div>

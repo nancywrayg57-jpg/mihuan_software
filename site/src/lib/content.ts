@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatDate } from "./date";
 import {
+  getProductDetailPath,
   getPagePath,
   isPageKey,
   locales,
@@ -165,6 +166,16 @@ export interface ProductsPageContent {
   routes: ProductsRoutes;
 }
 
+export interface ProductDetailPageContent {
+  locale: Locale;
+  siteConfig: SiteConfigView;
+  seo: PageSeoView;
+  breadcrumbs: BreadcrumbItemView[];
+  labels: ProductsPageLabels;
+  product: ProductDetailView;
+  routes: ProductDetailRoutes;
+}
+
 export interface AboutPageContent {
   siteConfig: SiteConfigView;
   seo: PageSeoView;
@@ -231,6 +242,7 @@ export interface ProductPreviewView {
 export interface ProductDetailView {
   slug: string;
   anchorId: string;
+  detailHref: string;
   name: string;
   summary: string;
   features: string[];
@@ -304,6 +316,12 @@ export interface ProductsRoutes {
   contact: string;
 }
 
+export interface ProductDetailRoutes {
+  products: string;
+  about: string;
+  contact: string;
+}
+
 export interface AboutRoutes {
   about: string;
   contact: string;
@@ -336,6 +354,8 @@ export interface ProductsPageLabels {
   scenariosTitle: string;
   materialTitle: string;
   materialPending: string;
+  inPageDetailLabel: string;
+  detailPageLabel: string;
   detailReturnLabel: string;
   contactTitle: string;
   contactBody: string;
@@ -456,6 +476,26 @@ export function getProductsPageContent(locale: Locale): ProductsPageContent {
   };
 }
 
+export function getProductDetailPageContent(locale: Locale, slug: string): ProductDetailPageContent {
+  const entry = getProductEntry(slug);
+  const product = getProductDetailView(entry, locale);
+  const routes = getProductDetailRoutes(locale);
+
+  return {
+    locale,
+    siteConfig: getSiteConfig(locale),
+    seo: getProductDetailSeo(entry, locale),
+    breadcrumbs: getProductDetailBreadcrumbs(product, locale),
+    labels: getProductsPageLabels(locale),
+    product,
+    routes,
+  };
+}
+
+export function getProductSlugs(): string[] {
+  return productEntries.map((entry) => entry.slug);
+}
+
 export function getAboutPageContent(locale: Locale): AboutPageContent {
   const routes = getAboutRoutes(locale);
 
@@ -553,6 +593,17 @@ function getProductsRoutes(locale: Locale): ProductsRoutes {
     products: getPagePath("products", locale),
     about: getPagePath("about", locale),
     contact: "#contact",
+  };
+}
+
+function getProductDetailRoutes(locale: Locale): ProductDetailRoutes {
+  const products = getPagePath("products", locale);
+  const about = getPagePath("about", locale);
+
+  return {
+    products,
+    about,
+    contact: `${about}#contact`,
   };
 }
 
@@ -657,28 +708,69 @@ function getProductPreviews(locale: Locale, productHref: string): ProductPreview
 }
 
 function getProductDetails(locale: Locale): ProductDetailView[] {
-  return productEntries.map((entry) => {
-    const asset = getLocalizedProductAsset(entry.assets, locale, `products.${entry.slug}.assets`);
-
-    return {
-      slug: entry.slug,
-      anchorId: getProductAnchorId(entry.slug),
-      name: getLocalizedString(entry.name, locale, `products.${entry.slug}.name`),
-      summary: getLocalizedString(entry.summary, locale, `products.${entry.slug}.summary`),
-      features: getLocalizedStringList(entry.features, locale, `products.${entry.slug}.features`),
-      scenarios: getLocalizedStringList(
-        entry.scenarios,
-        locale,
-        `products.${entry.slug}.scenarios`,
-      ),
-      cta: getLocalizedString(entry.cta, locale, `products.${entry.slug}.cta`),
-      mediaLabel: asset.media,
-    };
-  });
+  return productEntries.map((entry) => getProductDetailView(entry, locale));
 }
 
 function getProductAnchorId(slug: string): string {
   return `product-${slug}`;
+}
+
+function getProductEntry(slug: string): ProductContent {
+  const entry = productEntries.find((product) => product.slug === slug);
+  if (!entry) {
+    throw new Error(`Missing product entry for slug "${slug}"`);
+  }
+
+  return entry;
+}
+
+function getProductDetailView(entry: ProductContent, locale: Locale): ProductDetailView {
+  const asset = getLocalizedProductAsset(entry.assets, locale, `products.${entry.slug}.assets`);
+
+  return {
+    slug: entry.slug,
+    anchorId: getProductAnchorId(entry.slug),
+    detailHref: getProductDetailPath(entry.slug, locale),
+    name: getLocalizedString(entry.name, locale, `products.${entry.slug}.name`),
+    summary: getLocalizedString(entry.summary, locale, `products.${entry.slug}.summary`),
+    features: getLocalizedStringList(entry.features, locale, `products.${entry.slug}.features`),
+    scenarios: getLocalizedStringList(entry.scenarios, locale, `products.${entry.slug}.scenarios`),
+    cta: getLocalizedString(entry.cta, locale, `products.${entry.slug}.cta`),
+    mediaLabel: asset.media,
+  };
+}
+
+function getProductDetailSeo(entry: ProductContent, locale: Locale): PageSeoView {
+  const alternates = locales.reduce<Record<Locale, string>>((result, alternateLocale) => {
+    result[alternateLocale] = getProductDetailPath(entry.slug, alternateLocale);
+    return result;
+  }, {} as Record<Locale, string>);
+
+  return {
+    title: getLocalizedString(entry.name, locale, `products.${entry.slug}.name`),
+    description: getLocalizedString(entry.summary, locale, `products.${entry.slug}.summary`),
+    canonicalPath: alternates[locale],
+    alternates,
+  };
+}
+
+function getProductDetailBreadcrumbs(
+  product: ProductDetailView,
+  locale: Locale,
+): BreadcrumbItemView[] {
+  return [
+    {
+      label: getNavigationLabel("home", locale),
+      href: getPagePath("home", locale),
+    },
+    {
+      label: getNavigationLabel("products", locale),
+      href: getPagePath("products", locale),
+    },
+    {
+      label: product.name,
+    },
+  ];
 }
 
 function getNewsPreviews(locale: Locale, newsHref: string): NewsPreviewView[] {
@@ -1233,6 +1325,8 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       scenariosTitle: "场景价值",
       materialTitle: "素材展示预留",
       materialPending: "暂无授权图片资产，当前仅保留结构化素材位。",
+      inPageDetailLabel: "页内详情",
+      detailPageLabel: "查看详情",
       detailReturnLabel: "返回产品导航",
       contactTitle: "咨询产品与服务",
       contactBody: "可通过关于我们页面、页脚邮箱或全局客服浮层查看当前公开联系方式。",
@@ -1256,6 +1350,8 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       materialTitle: "Media Slot Reserved",
       materialPending:
         "No authorized image assets are available yet; this page only reserves a structured media slot.",
+      inPageDetailLabel: "In-page Details",
+      detailPageLabel: "View Details",
       detailReturnLabel: "Back to Product Navigation",
       contactTitle: "Consult Products and Services",
       contactBody:
@@ -1280,6 +1376,8 @@ function getProductsPageLabels(locale: Locale): ProductsPageLabels {
       materialTitle: "Зарезервированный медиа-блок",
       materialPending:
         "Авторизованные изображения пока отсутствуют; на странице сохранен только структурированный медиа-блок.",
+      inPageDetailLabel: "Детали на странице",
+      detailPageLabel: "Смотреть детали",
       detailReturnLabel: "Вернуться к навигации по продуктам",
       contactTitle: "Консультация по продуктам и услугам",
       contactBody:

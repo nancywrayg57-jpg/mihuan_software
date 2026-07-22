@@ -4,10 +4,11 @@ import { getLanguageSwitchLinks, type Locale, type PageKey } from "../lib/i18n";
 interface Props {
   locale: Locale;
   pageKey: PageKey;
+  paths?: Record<Locale, string>;
 }
 
-const { locale, pageKey } = Astro.props;
-const links = getLanguageSwitchLinks(pageKey);
+const { locale, pageKey, paths } = Astro.props;
+const links = getLanguageSwitchLinks(pageKey, paths);
 const labels: Record<Locale, string> = {
   "zh-CN": "语言",
   "en-US": "Language",

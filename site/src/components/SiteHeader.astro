@@ -11,9 +11,10 @@ interface Props {
   brandName: string;
   homePath: string;
   navigation: NavigationItemView[];
+  languagePaths: Record<Locale, string>;
 }
 
-const { locale, currentPageKey, brandName, homePath, navigation } = Astro.props;
+const { locale, currentPageKey, brandName, homePath, navigation, languagePaths } = Astro.props;
 const menuLabels: Record<Locale, string> = {
   "zh-CN": "菜单",
   "en-US": "Menu",
@@ -58,7 +59,7 @@ const navLabels: Record<Locale, string> = {
           </a>
         ))}
       </nav>
-      <LanguageSwitcher locale={locale} pageKey={currentPageKey} />
+      <LanguageSwitcher locale={locale} pageKey={currentPageKey} paths={languagePaths} />
     </div>
   </div>
 </header>
