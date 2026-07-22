@@ -124,7 +124,9 @@ const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA"
 
   <section id="contact" class="home-contact" aria-labelledby="contact-title">
     <div>
-      <p class="home-section__eyebrow">{page.siteConfig.email}</p>
+      <p class="home-section__eyebrow">
+        <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+      </p>
       <h2 id="contact-title" class="home-contact__title">{heroSecondaryCta}</h2>
       <p class="home-contact__body">{page.siteConfig.relationStatement}</p>
     </div>
@@ -133,7 +135,6 @@ const careersCta = requireText(page.careersPreview.cta[0], "careers preview CTA"
         <article class="home-contact__channel" data-channel-key={channel.key}>
           <h3>{channel.label}</h3>
           <p>{channel.value}</p>
-          <p>{channel.status}</p>
         </article>
       ))}
     </div>

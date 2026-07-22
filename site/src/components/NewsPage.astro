@@ -89,7 +89,9 @@ const { page } = Astro.props;
 
   <section class="news-contact" aria-labelledby="news-contact-title" data-news-module="contact">
     <div>
-      <p class="news-section__eyebrow">{page.siteConfig.email}</p>
+      <p class="news-section__eyebrow">
+        <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+      </p>
       <h2 id="news-contact-title" class="news-contact__title">{page.labels.contactTitle}</h2>
       <p class="news-contact__body">{page.labels.contactBody}</p>
     </div>

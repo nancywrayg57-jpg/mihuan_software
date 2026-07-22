@@ -10,18 +10,15 @@ interface Props {
 }
 
 const { locale, channels } = Astro.props;
-const labels: Record<Locale, { summary: string; status: string }> = {
+const labels: Record<Locale, { summary: string }> = {
   "zh-CN": {
     summary: "客服",
-    status: "状态",
   },
   "en-US": {
     summary: "Support",
-    status: "Status",
   },
   "ru-RU": {
     summary: "Поддержка",
-    status: "Статус",
   },
 };
 ---
@@ -33,10 +30,6 @@ const labels: Record<Locale, { summary: string; status: string }> = {
       <section class="floating-support__channel" data-channel-key={channel.key}>
         <h2 class="floating-support__channel-title">{channel.label}</h2>
         <p class="floating-support__channel-value">{channel.value}</p>
-        <p class="floating-support__channel-status">
-          <span>{labels[locale].status}</span>
-          <span>{channel.status}</span>
-        </p>
       </section>
     ))}
   </div>

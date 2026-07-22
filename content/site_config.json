@@ -15,14 +15,14 @@
       {
         "key": "wechat",
         "label": "微信客服",
-        "value": "账号待配置",
-        "status": "pending_confirmation"
+        "value": "zennolabchina",
+        "status": "confirmed"
       },
       {
         "key": "qq",
         "label": "QQ 客服",
-        "value": "账号待配置",
-        "status": "pending_confirmation"
+        "value": "48151650",
+        "status": "confirmed"
       },
       {
         "key": "dingtalk",
@@ -35,14 +35,14 @@
       {
         "key": "wechat",
         "label": "WeChat Support",
-        "value": "accounts pending configuration",
-        "status": "pending_confirmation"
+        "value": "zennolabchina",
+        "status": "confirmed"
       },
       {
         "key": "qq",
         "label": "QQ Support",
-        "value": "accounts pending configuration",
-        "status": "pending_confirmation"
+        "value": "48151650",
+        "status": "confirmed"
       },
       {
         "key": "dingtalk",
@@ -55,14 +55,14 @@
       {
         "key": "wechat",
         "label": "Поддержка WeChat",
-        "value": "аккаунты ожидают конфигурации",
-        "status": "pending_confirmation"
+        "value": "zennolabchina",
+        "status": "confirmed"
       },
       {
         "key": "qq",
         "label": "Поддержка QQ",
-        "value": "аккаунты ожидают конфигурации",
-        "status": "pending_confirmation"
+        "value": "48151650",
+        "status": "confirmed"
       },
       {
         "key": "dingtalk",
@@ -73,9 +73,9 @@
     ]
   },
   "email": {
-    "zh-CN": "阿里云企业邮箱账号待确认",
-    "en-US": "enterprise mailbox pending confirmation",
-    "ru-RU": "корпоративный почтовый ящик ожидает подтверждения"
+    "zh-CN": "marketing@honeybadgersoft.com",
+    "en-US": "marketing@honeybadgersoft.com",
+    "ru-RU": "marketing@honeybadgersoft.com"
   },
   "icp_text": {
     "zh-CN": "ICP 备案信息待确认",

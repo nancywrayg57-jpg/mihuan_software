@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
+import logoHoneyBadgerFull from "../assets/logo-honeybadger-full.png";
 import type { NavigationItemView } from "../lib/content";
 import type { Locale, PageKey } from "../lib/i18n";
 
@@ -26,7 +28,15 @@ const navLabels: Record<Locale, string> = {
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__brand" href={homePath}>{brandName}</a>
+    <a class="site-header__brand" href={homePath}>
+      <Image
+        class="site-header__logo"
+        src={logoHoneyBadgerFull}
+        alt={brandName}
+        loading="eager"
+        decoding="async"
+      />
+    </a>
     <button
       class="site-header__menu-toggle"
       type="button"

@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { siteConfig } = Astro.props;
+const buildYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -14,15 +15,19 @@ const { siteConfig } = Astro.props;
     <dl class="site-footer__meta">
       <div class="site-footer__meta-item">
         <dt>Email</dt>
-        <dd>{siteConfig.email}</dd>
+        <dd>
+          <a class="site-footer__link" href={siteConfig.emailHref}>{siteConfig.email}</a>
+        </dd>
       </div>
-      <div class="site-footer__meta-item">
-        <dt>ICP</dt>
-        <dd>{siteConfig.icpText}</dd>
-      </div>
+      {siteConfig.supportChannels.map((channel) => (
+        <div class="site-footer__meta-item" data-footer-channel={channel.key}>
+          <dt>{channel.label}</dt>
+          <dd>{channel.value}</dd>
+        </div>
+      ))}
       <div class="site-footer__meta-item">
         <dt>Copyright</dt>
-        <dd>{siteConfig.copyrightText}</dd>
+        <dd>© {buildYear} {siteConfig.brandName}</dd>
       </div>
     </dl>
   </div>

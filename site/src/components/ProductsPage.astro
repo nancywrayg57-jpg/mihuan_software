@@ -108,7 +108,9 @@ const totalScenarios = page.products.reduce((total, product) => total + product.
 
   <section id="contact" class="products-contact" aria-labelledby="products-contact-title">
     <div>
-      <p class="products-section__eyebrow">{page.siteConfig.email}</p>
+      <p class="products-section__eyebrow">
+        <a class="contact-email-link" href={page.siteConfig.emailHref}>{page.siteConfig.email}</a>
+      </p>
       <h2 id="products-contact-title" class="products-contact__title">{page.labels.contactTitle}</h2>
       <p class="products-contact__body">{page.labels.contactBody}</p>
     </div>
