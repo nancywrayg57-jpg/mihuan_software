@@ -62,6 +62,7 @@ const navigation = getNavigation(locale, currentPageKey);
       brandName={siteConfig.brandName}
       homePath={currentRoute.path}
       navigation={navigation}
+      languagePaths={alternates}
     />
     <slot />
     <SiteFooter locale={locale} siteConfig={siteConfig} navigation={navigation} />

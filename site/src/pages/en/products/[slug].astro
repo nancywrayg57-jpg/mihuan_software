@@ -1,0 +1,35 @@
+---
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import ProductDetailPage from "../../../components/ProductDetailPage.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getProductDetailPageContent, getProductSlugs } from "../../../lib/content";
+import type { Locale } from "../../../lib/i18n";
+
+export function getStaticPaths() {
+  return getProductSlugs().map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const locale: Locale = "en-US";
+const { slug } = Astro.params;
+
+if (!slug) {
+  throw new Error("Missing product slug for en-US product detail page.");
+}
+
+const page = getProductDetailPageContent(locale, slug);
+---
+
+<BaseLayout
+  locale={locale}
+  currentPageKey="products"
+  title={page.seo.title}
+  description={page.seo.description}
+  canonicalPath={page.seo.canonicalPath}
+  alternates={page.seo.alternates}
+  siteConfig={page.siteConfig}
+>
+  <Breadcrumb locale={locale} items={page.breadcrumbs} />
+  <ProductDetailPage page={page} />
+</BaseLayout>

@@ -65,9 +65,17 @@ export function getPagePath(pageKey: PageKey, locale: Locale): string {
   return `${localeRoot}${segment}`;
 }
 
-export function getLanguageSwitchLinks(pageKey: PageKey): LocaleRoute[] {
+export function getProductDetailPath(slug: string, locale: Locale): string {
+  const localeRoot = getLocaleRoute(locale).path;
+  return `${localeRoot}products/${slug}/`;
+}
+
+export function getLanguageSwitchLinks(
+  pageKey: PageKey,
+  paths?: Record<Locale, string>,
+): LocaleRoute[] {
   return locales.map((locale) => ({
     ...getLocaleRoute(locale),
-    path: getPagePath(pageKey, locale),
+    path: paths?.[locale] ?? getPagePath(pageKey, locale),
   }));
 }

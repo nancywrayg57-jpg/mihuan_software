@@ -1,6 +1,12 @@
 import type { APIRoute } from "astro";
-import { getPageSeo } from "../lib/content";
-import { locales, pageKeys, type Locale, type PageKey } from "../lib/i18n";
+import { getPageSeo, getProductSlugs } from "../lib/content";
+import {
+  getProductDetailPath,
+  locales,
+  pageKeys,
+  type Locale,
+  type PageKey,
+} from "../lib/i18n";
 
 const fallbackSiteUrl = "https://www.honeybadgersoft.com/";
 
@@ -16,9 +22,13 @@ interface SitemapEntry {
 
 export const GET: APIRoute = ({ site }) => {
   const origin = getSiteOrigin(site);
-  const entries = pageKeys.flatMap((pageKey) =>
+  const pageEntries = pageKeys.flatMap((pageKey) =>
     locales.map((locale) => getSitemapEntry(pageKey, locale, origin)),
   );
+  const productEntries = getProductSlugs().flatMap((slug) =>
+    locales.map((locale) => getProductSitemapEntry(slug, locale, origin)),
+  );
+  const entries = [...pageEntries, ...productEntries];
 
   return new Response(renderSitemap(entries), {
     headers: {
@@ -41,6 +51,24 @@ function getSitemapEntry(pageKey: PageKey, locale: Locale, origin: string): Site
       {
         hreflang: "x-default",
         href: toAbsoluteUrl(seo.alternates["zh-CN"], origin),
+      },
+    ],
+  };
+}
+
+function getProductSitemapEntry(slug: string, locale: Locale, origin: string): SitemapEntry {
+  const localeAlternates = locales.map<SitemapAlternate>((alternateLocale) => ({
+    hreflang: alternateLocale,
+    href: toAbsoluteUrl(getProductDetailPath(slug, alternateLocale), origin),
+  }));
+
+  return {
+    loc: toAbsoluteUrl(getProductDetailPath(slug, locale), origin),
+    alternates: [
+      ...localeAlternates,
+      {
+        hreflang: "x-default",
+        href: toAbsoluteUrl(getProductDetailPath(slug, "zh-CN"), origin),
       },
     ],
   };
