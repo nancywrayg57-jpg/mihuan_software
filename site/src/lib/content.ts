@@ -171,6 +171,7 @@ export interface AboutPageContent {
   hero: AboutSectionView;
   brandPositioning: AboutSectionView;
   companyBackground: AboutSectionView;
+  entityStatement: AboutSectionView;
   values: AboutSectionView;
   routes: AboutRoutes;
 }
@@ -462,6 +463,7 @@ export function getAboutPageContent(locale: Locale): AboutPageContent {
     hero: getAboutSection("hero", locale),
     brandPositioning: getAboutSection("brand_positioning", locale),
     companyBackground: getAboutSection("company_background", locale),
+    entityStatement: getAboutSection("entity_statement", locale),
     values: getAboutSection("values", locale),
     routes,
   };
@@ -521,16 +523,6 @@ export function getSiteConfig(locale: Locale): SiteConfigView {
 
 function isConfirmedSupportChannel(channel: SupportChannelContent): boolean {
   return channel.status === "confirmed";
-}
-
-const stalePublicMaterialPlaceholderPattern = /ICP|备案|copyright|版权|авторск/i;
-
-function filterStalePublicMaterialPlaceholders(sectionKey: HomeSectionKey, body: string[]): string[] {
-  if (sectionKey !== "brand_relationship") {
-    return body;
-  }
-
-  return body.filter((item) => !stalePublicMaterialPlaceholderPattern.test(item));
 }
 
 export function getNavigation(locale: Locale, currentPageKey: PageKey): NavigationItemView[] {
@@ -626,10 +618,7 @@ function getHomeSection(sectionKey: HomeSectionKey, locale: Locale): HomeSection
       locale,
       `home_sections.${sectionKey}.subheadline`,
     ),
-    body: filterStalePublicMaterialPlaceholders(
-      sectionKey,
-      getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
-    ),
+    body: getLocalizedText(entry.body, locale, `home_sections.${sectionKey}.body`),
     media: getLocalizedString(entry.media, locale, `home_sections.${sectionKey}.media`),
     cta: getLocalizedText(entry.cta, locale, `home_sections.${sectionKey}.cta`),
   };

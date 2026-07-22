@@ -113,18 +113,15 @@
     "body": {
       "zh-CN": [
         "产品承接：围绕智慧农业、跨境电商、AI 开发培训和海外社媒私域增长建立产品说明和咨询入口",
-        "本地支持：为中国企业、开发者和合作方提供本地语言、交付流程和问题定位支持",
-        "合规上线：备案、客服账号、企业邮箱和版权信息均保留配置位置，待管理员提供真实值后上线"
+        "本地支持：为中国企业、开发者和合作方提供本地语言、交付流程和问题定位支持"
       ],
       "en-US": [
         "Product Localization: Establish product descriptions and inquiry channels around smart agriculture, cross-border e-commerce, AI development training and overseas social private domain growth",
-        "Local Support: Provide local language, delivery workflow and troubleshooting support for Chinese enterprises, developers and partners",
-        "Compliant Launch: ICP filing, customer service accounts, corporate email and copyright information all retain configuration positions, to be updated after administrators provide real values"
+        "Local Support: Provide local language, delivery workflow and troubleshooting support for Chinese enterprises, developers and partners"
       ],
       "ru-RU": [
         "Локализация продуктов: Создание описаний продуктов и каналов консультаций вокруг умного сельского хозяйства, кроссбордерной электронной коммерции, обучения разработке ИИ и роста приватной зоны в зарубежных соцсетях",
-        "Локальная поддержка: Предоставление поддержки на местном языке, процессов доставки и диагностики проблем для китайских предприятий, разработчиков и партнеров",
-        "Запуск с соблюдением требований: Регистрация ICP, аккаунты поддержки, корпоративная почта и информация об авторских правах сохраняют позиции для конфигурации, будут обновлены после предоставления реальных значений администраторами"
+        "Локальная поддержка: Предоставление поддержки на местном языке, процессов доставки и диагностики проблем для китайских предприятий, разработчиков и партнеров"
       ]
     },
     "media": {
